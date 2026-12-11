@@ -5,7 +5,7 @@
 >
 > - **Conférence / Event :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — 15 décembre 2026 / December 15, 2026 · En ligne / Online
 > - **Conférencier / Speaker :** Stacy Véronneau
-> - **Version :** Release 19 (`2026-11-27 10:15`)
+> - **Version :** Release 20 (`2026-12-11 16:00`)
 > - **Code (Façons 2 & 3 / Ways 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** un diagramme par façon, sous les diapositives 10, 13, 15, 18 et 20 / one diagram per way, under slides 10, 13, 15, 18 and 20
 
@@ -19,7 +19,7 @@
 - **Date :** 15 décembre 2026 / December 15, 2026 · En ligne / Online
 - **Conférencier / Speaker :** Stacy Véronneau
 - **Présenté au / Presented at :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 19 (`2026-11-27 10:15`)
+- **Version :** Release 20 (`2026-12-11 16:00`)
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 
@@ -72,7 +72,7 @@
 |---|---|---|---|
 | **1** | Tout dans Google Cloud | All-in on Google Cloud | Cloud Shell Editor · Cloud Run · Gemini |
 | **2** | En local + API Gemini | Local + Gemini API | Antigravity · FastAPI · Gemini API |
-| **3** | En local + Gemma 4, sans Wi-Fi | Local + Gemma 4, no Wi-Fi | Antigravity · FastAPI · Ollama · Gemma 4 |
+| **3** | En local + Gemma 4, sans Wi-Fi | Local + Gemma 4, no Wi-Fi | Antigravity · FastAPI · Ollama / Lemonade · Gemma 4 |
 | **4** | SaaS à fond. Let's go! | Full SaaS. Let's go! | AI Studio · Build · Publish |
 | **5** | Pourquoi coder, au fond? | Why build it at all? | Gemini Notebook |
 
@@ -213,7 +213,7 @@ flowchart LR
 Bâtis une app web locale en Python (FastAPI) qui résume une vidéo.
 
 1. Deux entrées : un lien YouTube (récupère les sous-titres) OU un fichier MP4 (transcris l'audio sur la machine avec faster-whisper).
-2. Modèle au choix : Gemini 4 (Hydrogen, Argon ou Carbon) OU Gemma 4 en local via Ollama ou Lemonade.
+2. Modèle au choix : Gemini 4 (Hydrogen, Neon, Argon ou Carbon) OU Gemma 4 en local via Ollama ou Lemonade.
 3. Sortie : sommaire exécutif, points clés, plus un champ « contexte » optionnel.
 4. Un bouton pour voir la transcription envoyée au modèle.
 5. La clé API ne figure jamais dans le code.
@@ -227,7 +227,7 @@ Avant de coder, montre-moi ton plan.
 Build a local Python web app (FastAPI) that summarizes a video.
 
 1. Two inputs: a YouTube link (fetch the captions) OR an MP4 file (transcribe the audio on this machine with faster-whisper).
-2. Pick the model: Gemini 4 (Hydrogen, Argon or Carbon) OR Gemma 4 running locally through Ollama or Lemonade.
+2. Pick the model: Gemini 4 (Hydrogen, Neon, Argon or Carbon) OR Gemma 4 running locally through Ollama or Lemonade.
 3. Output: executive summary, key points, plus an optional "context" field.
 4. A button to view the transcript sent to the model.
 5. The API key is never hardcoded.
@@ -318,16 +318,16 @@ flowchart LR
 
 *Le modèle roule sur votre portable* / *The model runs on your laptop*
 
-**Pipeline :** `clip.mp4 (fichier local · local file)` → `faster-whisper (CPU)` → `Gemma 4 (gemma4:12b · Ollama)` → `Résumé · Summary (100 % local)`
+**Pipeline :** `clip.mp4 (fichier local · local file)` → `faster-whisper (CPU)` → `Gemma 4 (gemma4:12b · Ollama / Lemonade)` → `Résumé · Summary (100 % local)`
 
 | Volet | Français | English |
 |---|---|---|
-| **EN BREF / THE PITCH** | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Ollama. Rien ne sort du portable. | Same app, Upload tab: `faster-whisper` transcribes the audio, Gemma 4 summarizes via Ollama. Nothing leaves the laptop. |
+| **EN BREF / THE PITCH** | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Ollama ou Lemonade. Rien ne sort du portable. | Same app, Upload tab: `faster-whisper` transcribes the audio, Gemma 4 summarizes via Ollama or Lemonade. Nothing leaves the laptop. |
 | **IDÉAL POUR / GREAT FOR** | La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche. | Privacy, zero cost per request, and the demo that still works when the Wi-Fi dies. |
-| **LE HIC / THE CATCH** | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, MacBook Pro M2. Comptez 16 Go de RAM, ~10 Go de disque. | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: this is a MacBook Pro M2. Plan for 16 GB RAM, ~10 GB disk. |
+| **LE HIC / THE CATCH** | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (Ryzen AI 9 HX 470 processor). Comptez 16 Go de RAM, ~10 Go de disque. | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: This is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk. |
 
 ```bash
-ollama pull gemma4  ·  pip install -r requirements.txt
+ollama / Lemonade install gemma4  ·  pip install -r requirements.txt
 ```
 
 ### 🧭 Architecture *(hors diapositive / not on the slide)*
@@ -557,7 +557,7 @@ flowchart LR
 |---|---|---|---|---|---|---|---|
 | **1** | Google Cloud | Formulaire · Form | Flask | URL YouTube | `gemini-4-hydrogen` | `google-genai` | Cloud Run |
 | **2** | Antigravity + API | HTML + JS | FastAPI | CC → Whisper → images | Hydrogen · Neon · Argon · Carbon | `google-genai` | `localhost:8000` |
-| **3** | Antigravity + Gemma 4 | HTML + JS | FastAPI | MP4 → Whisper | `gemma4` | `Ollama :11434` | Portable · Laptop |
+| **3** | Antigravity + Gemma 4 | HTML + JS | FastAPI | MP4 → Whisper | `gemma4` | `Ollama / Lemonade` | Portable · Laptop |
 | **4** | AI Studio | Générée · Generated | Généré · Generated | URL YouTube | `gemini-4-hydrogen` | Gemini API | Cloud Run |
 | **5** | Gemini Notebook | `notebook.google` | — | Source YouTube | Gemini | — | SaaS Google |
 
