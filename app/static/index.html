@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -60,11 +60,11 @@
         <header class="devfest-header">
             <div class="lang-bar-container">
                 <div class="lang-pill-group" role="group" aria-labelledby="lang-group-label">
-                    <span class="lang-label" id="lang-group-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> <span data-i18n="langLabel">Langue /
-                            Language:</span></span>
-                    <button type="button" class="lang-btn" id="lang-fr" data-lang="fr" aria-pressed="false">FR</button>
-                    <button type="button" class="lang-btn active" id="lang-bi" data-lang="bi" aria-pressed="true">FR / EN</button>
+                    <span class="lang-label" id="lang-group-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> <span data-i18n="langLabel">Language /
+                            Langue:</span></span>
                     <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+                    <button type="button" class="lang-btn active" id="lang-bi" data-lang="bi" aria-pressed="true">EN / FR</button>
+                    <button type="button" class="lang-btn" id="lang-fr" data-lang="fr" aria-pressed="false">FR</button>
                 </div>
             </div>
 
@@ -79,14 +79,14 @@
             </div>
 
             <h1 class="main-title" id="main-title">
-                <span data-i18n="titlePrefix">Sommaire Vidéo</span>
+                <span data-i18n="titlePrefix">AI Video Summarizer</span>
                 <span class="accent-text">Learn, Build &amp; Jingle</span>
             </h1>
             <p class="subtitle" id="header-subtitle" data-i18n="subtitle">
-                Codelab festif / Festive Google Codelab • 15 déc. / Dec 15, 2026 • 17h–19h / 5–7 PM EST
+                Festive Google Codelab / Codelab Google festif • Dec 15 / 15 déc. 2026 • 5–7 PM / 17h–19h EST
             </p>
             <p class="event-meta-pill" data-i18n="eventMeta">
-                🎄 Atelier virtuel des Fêtes / Virtual Holiday Workshop • 15 déc. / Dec 15, 2026 • 5:00–7:00 PM EST ☕
+                🎄 Virtual Holiday Workshop / Atelier virtuel des Fêtes • Dec 15 / 15 déc. 2026 • 5:00–7:00 PM EST ☕
             </p>
         </header>
 
@@ -96,16 +96,16 @@
 
                 <!-- Source Mode Selector Tabs -->
                 <div class="source-tabs" id="source-tablist" role="tablist" focusgroup="tablist nomemory"
-                    aria-label="Source média / Media source">
+                    aria-label="Media source / Source média">
                     <button type="button" role="tab" class="tab-btn active" id="tab-yt" data-source-mode="youtube"
                         aria-selected="true" focusgroupstart>
                         <i class="fa-brands fa-youtube icon-tab-yt" aria-hidden="true"></i>
-                        <span data-i18n="tabYoutube">Lien YouTube / YouTube Link</span>
+                        <span data-i18n="tabYoutube">YouTube Link / Lien YouTube</span>
                     </button>
                     <button type="button" role="tab" class="tab-btn" id="tab-file" data-source-mode="file"
                         aria-selected="false" tabindex="-1">
                         <i class="fa-solid fa-file-video icon-tab-file" aria-hidden="true"></i>
-                        <span data-i18n="tabUpload">Fichier Vidéo ou Audio / Upload Media</span>
+                        <span data-i18n="tabUpload">Upload Media / Fichier Vidéo ou Audio</span>
                     </button>
                 </div>
 
@@ -116,7 +116,7 @@
                         <div class="form-group">
                             <label for="youtube-url" class="form-label">
                                 <i class="fa-brands fa-youtube icon-yt" aria-hidden="true"></i>
-                                <span data-i18n="labelYoutube">Lien de la vidéo YouTube / YouTube Video Link</span>
+                                <span data-i18n="labelYoutube">YouTube Video Link / Lien de la vidéo YouTube</span>
                             </label>
                             <div class="url-input-wrapper">
                                 <i class="fa-solid fa-link input-icon" aria-hidden="true"></i>
@@ -125,7 +125,7 @@
                                     autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
                                     enterkeyhint="go">
                                 <button type="button" class="btn-paste" id="btn-paste">
-                                    <i class="fa-regular fa-paste" aria-hidden="true"></i> <span data-i18n="btnPaste">Coller / Paste</span>
+                                    <i class="fa-regular fa-paste" aria-hidden="true"></i> <span data-i18n="btnPaste">Paste / Coller</span>
                                 </button>
                             </div>
 
@@ -141,7 +141,7 @@
                                         </div>
                                     </div>
                                     <span class="status-tag tag-ready"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span
-                                            data-i18n="tagVideoReady">Vidéo Prête / Video Ready</span></span>
+                                            data-i18n="tagVideoReady">Video Ready / Vidéo Prête</span></span>
                                 </div>
 
                                 <!-- Embedded Video Player -->
@@ -160,15 +160,15 @@
                         <div class="form-group">
                             <label for="video-file-input" class="form-label">
                                 <i class="fa-solid fa-cloud-arrow-up icon-upload" aria-hidden="true"></i>
-                                <span data-i18n="labelUpload">Fichier vidéo ou audio local / Local Video or Audio File</span>
+                                <span data-i18n="labelUpload">Local Video or Audio File / Fichier vidéo ou audio local</span>
                             </label>
                             <div class="file-drop-zone" id="file-drop-zone" role="button" tabindex="0"
                                 aria-describedby="drop-text-sub">
                                 <i class="fa-solid fa-file-video file-drop-icon" aria-hidden="true"></i>
                                 <div class="file-drop-text" id="drop-text-main" data-i18n="dropTextMain">
-                                    <strong>Cliquez pour parcourir</strong> ou glissez-déposez un fichier • <strong>Click to browse</strong> or drag &amp; drop
+                                    <strong>Click to browse</strong> or drag &amp; drop • <strong>Cliquez pour parcourir</strong> ou glissez-déposez un fichier
                                 </div>
-                                <span class="file-drop-sub" id="drop-text-sub" data-i18n="dropTextSub">Formats acceptés / Supported: .mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a</span>
+                                <span class="file-drop-sub" id="drop-text-sub" data-i18n="dropTextSub">Supported / Formats acceptés : .mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a</span>
                                 <input type="file" id="video-file-input" name="file" class="visually-hidden"
                                     accept="video/*,audio/*,.mp4,.mov,.mkv,.webm,.mp3,.wav,.m4a,.flac,.ogg,.aac">
                             </div>
@@ -181,7 +181,7 @@
                                         <p id="local-filesize"><i class="fa-solid fa-hard-drive" aria-hidden="true"></i> 0 MB</p>
                                     </div>
                                     <span class="status-tag tag-ready"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span
-                                            data-i18n="tagMp4Loaded">Média Prêt / Media Ready</span></span>
+                                            data-i18n="tagMp4Loaded">Media Ready / Média Prêt</span></span>
                                 </div>
                                 <div id="local-player-wrapper" class="player-wrapper">
                                     <video id="local-video-player" controls preload="metadata"></video>
@@ -198,11 +198,11 @@
                             <div class="song-mode-icon" aria-hidden="true">🎵</div>
                             <div class="song-mode-text">
                                 <div class="song-mode-title">
-                                    <span data-i18n="labelSongMode">Mode Chanson (2e passe paroles) / Song Mode (2nd-pass lyrics)</span>
-                                    <span class="model-tag tag-song" data-i18n="tagSongPass">Paroles / Lyrics</span>
+                                    <span data-i18n="labelSongMode">Song Mode (2nd-pass lyrics) / Mode Chanson (2e passe paroles)</span>
+                                    <span class="model-tag tag-song" data-i18n="tagSongPass">Lyrics / Paroles</span>
                                 </div>
                                 <p class="song-mode-desc" id="song-mode-desc" data-i18n="descSongMode">
-                                    Cochez si le lien ou le fichier est une chanson pour extraire les paroles / Check if the input is a song to extract full lyrics.
+                                    Check if the input is a song to extract full lyrics / Cochez si le lien ou le fichier est une chanson pour extraire les paroles.
                                 </p>
                             </div>
                         </label>
@@ -212,7 +212,7 @@
                     <fieldset class="form-group fieldset-reset">
                         <legend class="form-label">
                             <i class="fa-solid fa-brain icon-ai" aria-hidden="true"></i>
-                            <span data-i18n="labelModelSelect">Sélectionnez le modèle d'IA / Select AI Model</span>
+                            <span data-i18n="labelModelSelect">Select AI Model / Sélectionnez le modèle d'IA</span>
                         </legend>
                         <div class="model-cards-grid model-cards-grid-4">
                             <label for="model-lemonade" class="model-card active" id="card-lemonade">
@@ -221,10 +221,10 @@
                                     <span class="model-icon" aria-hidden="true">🍋</span>
                                     <div>
                                         <span class="model-title">Lemonade</span>
-                                        <span class="model-tag tag-lemonade" data-i18n="tagLemonade">Modèle local / Local Model</span>
+                                        <span class="model-tag tag-lemonade" data-i18n="tagLemonade">Local Model / Modèle local</span>
                                     </div>
                                 </div>
-                                <p class="model-desc" data-i18n="descLemonade">Modèle local privé via Lemonade Server / Private local model via Lemonade Server.</p>
+                                <p class="model-desc" data-i18n="descLemonade">Private local model via Lemonade Server / Modèle local privé via Lemonade Server.</p>
                             </label>
 
                             <label for="model-hydrogen" class="model-card" id="card-hydrogen">
@@ -233,10 +233,10 @@
                                     <span class="model-icon" aria-hidden="true">⚛️</span>
                                     <div>
                                         <span class="model-title">Gemini 4 Hydrogen</span>
-                                        <span class="model-tag tag-hydrogen" data-i18n="tagHydrogen">Rapide / Fast • 1M</span>
+                                        <span class="model-tag tag-hydrogen" data-i18n="tagHydrogen">Fast / Rapide • 1M</span>
                                     </div>
                                 </div>
-                                <p class="model-desc" data-i18n="descHydrogen">Vitesse élevée &amp; raisonnement efficace (1M) / Fast &amp; efficient reasoning (1M).</p>
+                                <p class="model-desc" data-i18n="descHydrogen">Fast &amp; efficient reasoning (1M) / Vitesse élevée &amp; raisonnement efficace (1M).</p>
                             </label>
 
                             <label for="model-neon" class="model-card" id="card-neon">
@@ -245,10 +245,10 @@
                                     <span class="model-icon" aria-hidden="true">✨</span>
                                     <div>
                                         <span class="model-title">Gemini 4 Neon</span>
-                                        <span class="model-tag tag-neon" data-i18n="tagNeon">Équilibré / Balanced • 1M</span>
+                                        <span class="model-tag tag-neon" data-i18n="tagNeon">Balanced / Équilibré • 1M</span>
                                     </div>
                                 </div>
-                                <p class="model-desc" data-i18n="descNeon">Intelligence quasi-pointe &amp; rapidité élevée (1M) / Near-flagship intelligence &amp; speed (1M).</p>
+                                <p class="model-desc" data-i18n="descNeon">Near-flagship intelligence &amp; speed (1M) / Intelligence quasi-pointe &amp; rapidité élevée (1M).</p>
                             </label>
 
                             <label for="model-argon" class="model-card" id="card-argon">
@@ -257,10 +257,10 @@
                                     <span class="model-icon" aria-hidden="true">🧠</span>
                                     <div>
                                         <span class="model-title">Gemini 4 Argon</span>
-                                        <span class="model-tag tag-pro" data-i18n="tagArgon">Raisonnement / Reasoning • 1M</span>
+                                        <span class="model-tag tag-pro" data-i18n="tagArgon">Reasoning / Raisonnement • 1M</span>
                                     </div>
                                 </div>
-                                <p class="model-desc" data-i18n="descArgon">Raisonnement approfondi et analyse complexe / Deep multimodal reasoning.</p>
+                                <p class="model-desc" data-i18n="descArgon">Deep multimodal reasoning / Raisonnement approfondi et analyse complexe.</p>
                             </label>
 
                             <label for="model-carbon" class="model-card" id="card-carbon">
@@ -269,10 +269,10 @@
                                     <span class="model-icon" aria-hidden="true">💎</span>
                                     <div>
                                         <span class="model-title">Gemini 4 Carbon</span>
-                                        <span class="model-tag tag-carbon" data-i18n="tagCarbon">Pointe / Frontier • 1M</span>
+                                        <span class="model-tag tag-carbon" data-i18n="tagCarbon">Frontier / Pointe • 1M</span>
                                     </div>
                                 </div>
-                                <p class="model-desc" data-i18n="descCarbon">Raisonnement de pointe maximal / Maximum frontier reasoning (1M).</p>
+                                <p class="model-desc" data-i18n="descCarbon">Maximum frontier reasoning (1M) / Raisonnement de pointe maximal (1M).</p>
                             </label>
                         </div>
 
@@ -281,20 +281,20 @@
                             <div class="variant-header">
                                 <label for="lemonade-model-select" class="variant-label">
                                     <i class="fa-solid fa-lemon icon-chip icon-chip-lemonade" aria-hidden="true"></i>
-                                    <span data-i18n="labelLemonadeVariant">Modèle chargé Lemonade / Loaded Model:</span>
+                                    <span data-i18n="labelLemonadeVariant">Loaded Model / Modèle chargé Lemonade:</span>
                                 </label>
                                 <button type="button" class="btn-refresh-models btn-refresh-lemonade" id="btn-refresh-lemonade-models">
                                     <i class="fa-solid fa-arrows-rotate" id="refresh-lemonade-icon" aria-hidden="true"></i>
-                                    <span data-i18n="btnRefreshModels">Actualiser / Refresh</span>
+                                    <span data-i18n="btnRefreshModels">Refresh / Actualiser</span>
                                 </button>
                             </div>
                             <div class="variant-select-wrapper">
                                 <select id="lemonade-model-select" name="lemonade_variant" class="form-control variant-select lemonade-select"
                                     aria-describedby="lemonade-model-note" disabled>
-                                    <option value="" data-i18n="optLemonadeEmpty" disabled selected>Aucun modèle chargé dans Lemonade / No loaded models in Lemonade</option>
+                                    <option value="" data-i18n="optLemonadeEmpty" disabled selected>No loaded models in Lemonade / Aucun modèle chargé dans Lemonade</option>
                                 </select>
                             </div>
-                            <small class="variant-note lemonade-note" id="lemonade-model-note" role="status" aria-live="polite" data-i18n="noteLemonadeServer">Vérification des modèles chargés dans Lemonade (/api/v1/health)...</small>
+                            <small class="variant-note lemonade-note" id="lemonade-model-note" role="status" aria-live="polite" data-i18n="noteLemonadeServer">Checking loaded models in Lemonade (/api/v1/health)...</small>
                         </div>
 
                         <!-- Gemini 4 Thinking Level Selector (Interactions API: Hydrogen, Neon, Argon & Carbon) -->
@@ -302,19 +302,19 @@
                             <div class="variant-header">
                                 <label for="argon-thinking-select" class="variant-label">
                                     <i class="fa-solid fa-brain icon-chip" aria-hidden="true"></i>
-                                    <span id="argon-thinking-label-text" data-i18n="labelArgonThinking">Niveau de réflexion Gemini 4 / Reasoning Depth (Interactions API):</span>
+                                    <span id="argon-thinking-label-text" data-i18n="labelArgonThinking">Reasoning Depth / Niveau de réflexion Gemini 4 (Interactions API):</span>
                                 </label>
                             </div>
                             <div class="variant-select-wrapper">
                                 <select id="argon-thinking-select" name="thinking_level" class="form-control variant-select"
                                     aria-describedby="argon-thinking-note">
-                                    <option value="xhigh" id="opt-thinking-xhigh" data-i18n="optThinkingXHigh" hidden>Très élevé / Extra High (xhigh • Hydrogen / Neon)</option>
-                                    <option value="high" data-i18n="optThinkingHigh">Élevé / High (Raisonnement approfondi / Deep Reasoning)</option>
-                                    <option value="medium" data-i18n="optThinkingMedium" selected>Moyen / Medium (Équilibré • Recommandé / Balanced • Recommended)</option>
-                                    <option value="low" data-i18n="optThinkingLow">Faible / Low (Rapide / Fast)</option>
+                                    <option value="xhigh" id="opt-thinking-xhigh" data-i18n="optThinkingXHigh" hidden>Extra High / Très élevé (xhigh • Hydrogen / Neon)</option>
+                                    <option value="high" data-i18n="optThinkingHigh">High / Élevé (Deep Reasoning / Raisonnement approfondi)</option>
+                                    <option value="medium" data-i18n="optThinkingMedium" selected>Medium / Moyen (Balanced • Recommended / Équilibré • Recommandé)</option>
+                                    <option value="low" data-i18n="optThinkingLow">Low / Faible (Fast / Rapide)</option>
                                 </select>
                             </div>
-                            <small class="variant-note" id="argon-thinking-note" data-i18n="noteArgonThinking">Contrôle la profondeur de raisonnement / Controls reasoning depth (low, medium, high) via thinking_level.</small>
+                            <small class="variant-note" id="argon-thinking-note" data-i18n="noteArgonThinking">Controls reasoning depth / Contrôle la profondeur de raisonnement (low, medium, high) via thinking_level.</small>
                         </div>
                     </fieldset>
 
@@ -322,29 +322,26 @@
                     <div class="form-group">
                         <label for="custom-context" class="form-label">
                             <i class="fa-solid fa-sliders icon-context" aria-hidden="true"></i>
-                            <span data-i18n="labelContext">Contexte additionnel et attentes / Extra Context &amp;
-                                Expectations</span>
-                            <span class="optional-tag" data-i18n="tagOptional">(Optionnel / Optional)</span>
+                            <span data-i18n="labelContext">Extra Context &amp; Expectations / Contexte additionnel et attentes</span>
+                            <span class="optional-tag" data-i18n="tagOptional">(Optional / Optionnel)</span>
                         </label>
                         <textarea id="custom-context" name="custom_context" class="form-control textarea-control" rows="3"
-                            placeholder="Ex. : Mettre l'accent sur les extraits de code, lister 5 points clés pour développeurs... / E.g. Focus on code snippets, top 5 takeaways for developers..."></textarea>
+                            placeholder="E.g. Focus on code snippets, top 5 takeaways for developers... / Ex. : Mettre l'accent sur les extraits de code, 5 points clés..."></textarea>
                     </div>
 
                     <!-- API Key Native Disclosure Accordion (<details> + <summary>) -->
                     <details id="api-key-details" class="api-key-details">
                         <summary class="btn-toggle-key">
                             <i class="fa-solid fa-key" aria-hidden="true"></i>
-                            <span id="key-toggle-text" data-i18n="toggleKeyText">Clé API
-                                Gemini personnalisée (optionnelle) / Custom Gemini API Key</span>
+                            <span id="key-toggle-text" data-i18n="toggleKeyText">Custom Gemini API Key / Clé API Gemini personnalisée (optionnelle)</span>
                         </summary>
                         <div class="api-key-drawer">
-                            <label for="user-api-key" class="visually-hidden" data-i18n="toggleKeyText">Clé API Gemini personnalisée</label>
-                            <small class="help-text help-text-top" id="api-key-help" data-i18n="helpApiKey">Optionnel. Votre clé ne sera jamais enregistrée
-                                sur le serveur.</small>
+                            <label for="user-api-key" class="visually-hidden" data-i18n="toggleKeyText">Custom Gemini API Key / Clé API Gemini personnalisée</label>
+                            <small class="help-text help-text-top" id="api-key-help" data-i18n="helpApiKey">Optional. Never stored on the server / Optionnel. Votre clé ne sera jamais enregistrée.</small>
                             <input type="password" id="user-api-key" name="api_key" class="form-control"
                                 aria-describedby="api-key-help"
                                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
-                                placeholder="AIzaSy... (Laisser vide pour utiliser la clé du serveur / Leave blank for server key)">
+                                placeholder="AIzaSy... (Leave blank for server key / Laisser vide pour la clé serveur)">
                         </div>
                     </details>
 
@@ -352,11 +349,11 @@
                     <button type="submit" id="btn-submit" class="btn-devfest">
                         <span class="btn-content">
                             <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                            <span data-i18n="btnSubmit">Générer le sommaire / Generate Summary</span>
+                            <span data-i18n="btnSubmit">Generate Summary / Générer le sommaire</span>
                         </span>
                         <span class="btn-loader hidden">
                             <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
-                            <span data-i18n="btnAnalyzing">Analyse en cours / Analyzing...</span>
+                            <span data-i18n="btnAnalyzing">Analyzing... / Analyse en cours</span>
                         </span>
                     </button>
 
@@ -369,12 +366,12 @@
                 <div class="loading-spinner" aria-hidden="true">
                     <span class="pine-spin">🎄</span>
                 </div>
-                <h2 id="loading-status" class="loading-heading" role="status" aria-live="polite" data-i18n="loadingTitle">Extraction de la transcription et génération du sommaire...</h2>
+                <h2 id="loading-status" class="loading-heading" role="status" aria-live="polite" data-i18n="loadingTitle">Extracting transcript and generating summary... / Extraction de la transcription...</h2>
                 <progress class="loading-progress" aria-labelledby="loading-status"></progress>
-                <p class="loading-sub" data-i18n="loadingSub">Magie des Fêtes GDG Ottawa / Brewing with GDG Ottawa holiday cheer ☕🎄</p>
+                <p class="loading-sub" data-i18n="loadingSub">Brewing with GDG Ottawa holiday cheer / Magie des Fêtes GDG Ottawa ☕🎄</p>
                 <button type="button" id="btn-cancel" class="btn-cancel">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                    <span data-i18n="btnCancel">Annuler / Cancel</span>
+                    <span data-i18n="btnCancel">Cancel / Annuler</span>
                 </button>
             </div>
 
@@ -383,11 +380,11 @@
                 <div class="error-header">
                     <div class="error-header-title">
                         <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-                        <h2 id="error-title" class="error-heading" data-i18n="errorTitleDefault">Impossible de générer le sommaire</h2>
+                        <h2 id="error-title" class="error-heading" data-i18n="errorTitleDefault">Unable to generate summary / Impossible de générer le sommaire</h2>
                     </div>
-                    <button type="button" class="btn-close-error" id="btn-close-error" aria-label="Fermer / Close">&times;</button>
+                    <button type="button" class="btn-close-error" id="btn-close-error" aria-label="Close / Fermer">&times;</button>
                 </div>
-                <p id="error-message">Une erreur est survenue.</p>
+                <p id="error-message">An error occurred.</p>
             </div>
 
             <!-- Result Container -->
@@ -397,19 +394,18 @@
                     <div class="result-meta">
                         <span class="model-badge" id="res-model-used">Lemonade</span>
                         <span class="transcript-badge" id="res-lang-info"><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i>
-                            Transcription</span>
+                            Transcript</span>
                     </div>
                     <div class="result-actions">
                         <button type="button" class="btn-action" id="btn-copy">
-                            <i class="fa-regular fa-copy" aria-hidden="true"></i> <span id="copy-text" data-i18n="btnCopy">Copier / Copy</span>
+                            <i class="fa-regular fa-copy" aria-hidden="true"></i> <span id="copy-text" data-i18n="btnCopy">Copy / Copier</span>
                         </button>
                         <button type="button" class="btn-action" id="btn-download">
-                            <i class="fa-solid fa-download" aria-hidden="true"></i> <span data-i18n="btnDownload">Télécharger .md / Download
-                                .md</span>
+                            <i class="fa-solid fa-download" aria-hidden="true"></i> <span data-i18n="btnDownload">Download .md / Télécharger .md</span>
                         </button>
                         <button type="button" class="btn-action btn-outline" id="btn-toggle-transcript" aria-expanded="false">
                             <i class="fa-solid fa-align-left" aria-hidden="true"></i> <span id="transcript-toggle-text"
-                                data-i18n="btnViewTranscript">Voir la transcription / View Transcript</span>
+                                data-i18n="btnViewTranscript">View Transcript / Voir la transcription</span>
                         </button>
                     </div>
                 </div>
@@ -431,7 +427,7 @@
                 <details id="transcript-drawer" class="transcript-drawer">
                     <summary class="transcript-summary">
                         <i class="fa-solid fa-closed-captioning" aria-hidden="true"></i>
-                        <span data-i18n="titleTranscript">Transcription complète / Full Transcript</span>
+                        <span data-i18n="titleTranscript">Full Transcript / Transcription complète</span>
                     </summary>
                     <pre id="transcript-text-content" class="transcript-text"></pre>
                 </details>
@@ -448,13 +444,13 @@
                 <span class="footer-badge">☕ Virtual Workshop</span>
             </div>
             <p class="footer-copy">
-                <span data-i18n="footerText">Conçu pour / Built for <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • 15 déc. / Dec 15, 2026 • <strong>Tokens &amp; Hot Cocoa</strong></span>
+                <span data-i18n="footerText">Built for / Conçu pour <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • Dec 15 / 15 déc. 2026 • <strong>Tokens &amp; Hot Cocoa</strong></span>
             </p>
         </footer>
 
     </div>
 
-    <script src="/static/app.js?v=3.4"></script>
+    <script src="/static/app.js?v=3.5"></script>
 </body>
 
 </html>

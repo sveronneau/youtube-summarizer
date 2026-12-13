@@ -10,6 +10,7 @@ from PIL import Image
 
 from app.llm_service import (
     _build_interactions_input,
+    _build_summary_prompt,
     _canonical_gemini4_model,
     _fit_transcript_to_budget,
     _format_gemini_error,
@@ -121,6 +122,21 @@ def test_model_resolution() -> None:
     mm_input = _build_interactions_input("Summarize frames", ["YWJj"])
     assert isinstance(mm_input, list) and mm_input[0]["type"] == "image"
     print("✅ Model resolution tests passed.")
+
+
+def test_bilingual_prompt_english_first() -> None:
+    """Verify bilingual prompt defaults to English first, then French."""
+    prompt, _, _, _ = _build_summary_prompt(
+        video_metadata={"title": "Demo", "author_name": "GDG Ottawa", "url": "https://youtu.be/dQw4w9WgXcQ"},
+        transcript_text="Sample transcript content.",
+        custom_context="",
+        lang="bi",
+        song_mode=False,
+        video_frames=None,
+    )
+    assert "English first, then French" in prompt
+    assert "## Executive Summary / Résumé Exécutif" in prompt
+    print("✅ Bilingual English-first prompt tests passed.")
 
 
 def test_context_budget_and_gemini_error_classification() -> None:
@@ -283,6 +299,7 @@ async def test_youtube_metadata_and_transcript() -> None:
 if __name__ == "__main__":
     test_extract_video_id()
     test_model_resolution()
+    test_bilingual_prompt_english_first()
     test_context_budget_and_gemini_error_classification()
     test_song_lyrics_detection()
     test_visual_video_frame_extraction()

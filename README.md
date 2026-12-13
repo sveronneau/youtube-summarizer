@@ -1,10 +1,10 @@
 # 🎄✨ GDG Ottawa — Learn, Build & Jingle • AI Video & Song Summarizer
 
-Bilingual (**FR / EN**) AI-powered YouTube and local media (video/audio) summarizer, updated for **"Prompt. Build. Ship."** at **GDG Ottawa — Learn, Build & Jingle** (**Dec 15, 2026 • 5:00–7:00 PM EST • Virtual Holiday Workshop**).
+Bilingual (**EN / FR**) AI-powered YouTube and local media (video/audio) summarizer, updated for **"Prompt. Build. Ship."** at **GDG Ottawa — Learn, Build & Jingle** (**Dec 15, 2026 • 5:00–7:00 PM EST • Virtual Holiday Workshop**).
 
 The talk takes one task—summarizing a video—and builds it five ways. **This repository is the app behind Ways 2 and 3.** Ways 1, 4, and 5 live elsewhere and are summarized below so you can reproduce the entire set.
 
-📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
+📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) (`Release 26`, 27 slides) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
 
 ---
 
@@ -14,7 +14,7 @@ The talk takes one task—summarizing a video—and builds it five ways. **This 
 |---|---|---|---|---|---|---|
 | 1 | All-in on Google Cloud | Web form | Flask | YouTube URL (Gemini watches it) | `gemini-4-hydrogen` via Agent Platform | Cloud Run |
 | 2 | Local + Gemini API (**this repo**) | HTML + JS | FastAPI | Captions → Whisper → keyframes | Gemini 4 Hydrogen · Neon · Argon · Carbon | `localhost:8000` |
-| 3 | Local models, no Wi-Fi (**this repo**) | HTML + JS | FastAPI | Local file → Whisper → keyframes | Loaded local models via **Lemonade Server** | Your laptop |
+| 3 | Fully local + Gemma 4 (**this repo**) | HTML + JS | FastAPI | Local file → Whisper → keyframes | Loaded local models via **Lemonade Server** | Your laptop |
 | 4 | Full SaaS | Generated | Generated | YouTube URL | `gemini-4-hydrogen` via Gemini API | Cloud Run (AI Studio) |
 | 5 | Why build it at all? | `notebook.google` | — | YouTube source | Gemini (managed) | Google SaaS |
 
@@ -54,7 +54,7 @@ The first is expected and easy to miss; the other two are not in the codelab's i
 
 An uploaded local file skips steps 1–2 and goes straight to Whisper / keyframe extraction.
 
-### Way 3 — Local app + Lemonade Server, Wi-Fi off (this repo)
+### Way 3 — Fully local + Gemma 4 via Lemonade Server (this repo)
 
 **Stack:** The same FastAPI app, `faster-whisper` (cached on disk), plus a local **Lemonade Server** runtime with **loaded-only model discovery**:
 - **Lemonade Server** (`127.0.0.1:13305`) — discovered live via `GET /api/v1/health` (`all_models_loaded` with `model_loaded` fallback; exposed at `/api/lemonade/models`), generating/streaming via `POST /api/v1/chat/completions`.
@@ -65,7 +65,7 @@ An uploaded local file skips steps 1–2 and goes straight to Whisper / keyframe
 4. It goes over localhost HTTP to whichever loaded model you picked in the **Lemonade** selector, streaming tokens back to the browser.
 5. The temporary file is deleted. Nothing leaves your machine.
 
-Offline means uploading a local file—a YouTube link still requires internet access. Before going offline, run `python run.py --warmup` once while online so the Whisper model is cached; the startup banner then shows `Whisper ASR: ✅ Cached offline`. Plan for ~16 GB RAM and ~10 GB disk when running local models like Gemma 4 (`Gemma-4-E4B-it-GGUF`).
+During the virtual presentation, Wi-Fi stays on to stream the event while live **Lemonade Server** logs prove that model inference is running 100% locally. When truly offline, local uploaded files work without any internet access once `python run.py --warmup` has cached Whisper on disk (the startup banner then shows `Whisper ASR: ✅ Cached offline`); a YouTube link still requires internet access. Plan for ~16 GB RAM and ~10 GB disk when running local models like Gemma 4 (`Gemma-4-E4B-it-GGUF`).
 
 ### Way 4 — Full SaaS (AI Studio Build)
 
@@ -99,7 +99,7 @@ Not in this repo: <https://notebook.google>.
 - **🍋 Local Lemonade Server (loaded-only discovery)**: Only currently loaded LLM/vision models appear in the dropdown (`/api/lemonade/models` via `/api/v1/health`), with long-transcript budgeting and offline-vendored `marked` + `DOMPurify`.
 - **☁️ Gemini 4 family (Interactions API)**: **Gemini 4 Hydrogen** (`gemini-4-hydrogen`), **Gemini 4 Neon** (`gemini-4-neon`), **Gemini 4 Argon** (`gemini-4-argon`), and **Gemini 4 Carbon** (`gemini-4-carbon`) with configurable `thinking_level` (`medium` default; `xhigh` unlocked on Hydrogen and Neon) and an optional per-request API key drawer. Neon, Argon, and Carbon require a paid-tier key.
 - **⚡ Live NDJSON streaming & export**: Real-time Markdown streaming (`/api/summarize/stream`, `/api/summarize-upload/stream`) with stage announcements, one-click cancel, collapsible transcript viewer, clipboard copy, and `.md` download (batch JSON routes `/api/summarize` and `/api/summarize-upload` also included).
-- **🌐 Accessible bilingual web UI (`FR` / `FR-EN` / `EN`)**: Zero-build HTML5/CSS3/ES6+ frontend with progressive enhancement (`:has()`, `appearance: base-select`, `field-sizing: content`, fluid `clamp()` typography, live status regions). In bilingual mode the model outputs French first, then English.
+- **🌐 Accessible bilingual web UI (`EN` / `EN-FR` / `FR`)**: Zero-build HTML5/CSS3/ES6+ frontend with progressive enhancement (`:has()`, `appearance: base-select`, `field-sizing: content`, fluid `clamp()` typography, live status regions). In bilingual mode the model outputs English first, then French.
 
 ---
 

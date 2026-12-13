@@ -70,6 +70,8 @@ async def run_endpoint_tests() -> None:
         assert res_index.headers.get("X-Content-Type-Options") == "nosniff"
         assert res_index.headers.get("Referrer-Policy") == "strict-origin-when-cross-origin"
         assert res_index.headers.get("X-Frame-Options") == "SAMEORIGIN"
+        assert '<html lang="en">' in res_index.text
+        assert 'id="lang-bi" data-lang="bi" aria-pressed="true">EN / FR</button>' in res_index.text
         assert 'name="text-scale" content="scale"' in res_index.text
         assert 'id="lemonade-model-note" role="status"' in res_index.text
         assert 'id="card-gemma4"' not in res_index.text
@@ -152,7 +154,7 @@ async def run_endpoint_tests() -> None:
                 "app.main.get_video_transcript",
                 return_value={
                     "success": True,
-                    "transcript_text": "Bonjour Sherbrooke DevFest!",
+                    "transcript_text": "Hello GDG Ottawa Learn, Build & Jingle!",
                     "language_name": "French",
                     "segment_count": 1,
                 },
@@ -166,7 +168,7 @@ async def run_endpoint_tests() -> None:
             body = res_sum.json()
             assert body["success"] is True
             assert body["model_used"] == "Mock (carbon)"
-            assert "TextLen=27" in body["summary"]
+            assert "TextLen=39" in body["summary"]
 
             res_stream = await client.post(
                 "/api/summarize/stream",

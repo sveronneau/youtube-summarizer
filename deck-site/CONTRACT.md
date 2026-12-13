@@ -24,7 +24,7 @@ deck-site/
   src/sections/01-title.html … 06-five-ways.html     shell
   src/sections/07-*.html … 14-*.html                  ways12
   src/sections/15-*.html … 24-*.html                  ways345
-  src/sections/25-*.html … 28-*.html                  finale
+  src/sections/25-*.html … 27-*.html                  finale
   css/base.css  js/app.js                             shell   (tokens, layout, nav, lang/theme toggles, presenter mode, progress, reveal-on-scroll)
   css/intro.css js/intro.js                           shell
   css/diagram.css js/diagram.js                       ways12  (shared pipeline + architecture step-through component)
@@ -54,17 +54,17 @@ Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data
 | # | id | owner | content (see DECK.md) | time | dur (s) |
 |---|---|---|---|---|---|
 | 1 | title | shell | Prompt. Build. Ship. title, Release 26 | 0:00 | 120 |
-| 2 | question | shell | SI ÇA MARCHE SANS CODE… / IF IT WORKS WITHOUT CODE… | 2:00 | 30 |
-| 3 | menu | shell | Au menu / On the menu | 2:30 | 30 |
-| 4 | why-me | shell | Pourquoi moi? timeline | 3:00 | 60 |
-| 5 | one-task | shell | UNE TÂCHE. CINQ FAÇONS. | 4:00 | 5 |
+| 2 | question | shell | IF IT WORKS WITHOUT CODE… / SI ÇA MARCHE SANS CODE… | 2:00 | 30 |
+| 3 | menu | shell | On the menu / Au menu | 2:30 | 30 |
+| 4 | why-me | shell | Why listen to me? / Pourquoi m'écouter? timeline | 3:00 | 60 |
+| 5 | one-task | shell | ONE TASK. FIVE WAYS. | 4:00 | 5 |
 | 6 | five-ways | shell | map + lane pills | 4:05 | 125 |
 | 7 | way1 | ways12 | divider (SHIP) | 6:10 | 5 |
 | 8 | codelab | ways12 | codelab TL;DR + mock UI | 6:10 | 90 |
 | 9 | way1-demo | ways12 | Way 1 demo + architecture | 7:40 | 300 |
 | 10 | scorecard-1 | ways12 | running scorecard upto=1 | 12:40 | 15 |
 | 11 | way2 | ways12 | divider (BUILD) | 12:55 | 5 |
-| 12 | prompt | ways12 | "Le prompt, c'est le code" (copyable FR/EN prompts) | 13:00 | 120 |
+| 12 | prompt | ways12 | "The prompt is the code" (copyable EN/FR prompts) | 13:00 | 120 |
 | 13 | way2-demo | ways12 | Way 2 demo + architecture (+ Gemini 4 model note) | 15:00 | 390 |
 | 14 | scorecard-2 | ways12 | upto=2 | 21:30 | 15 |
 | 15 | way3 | ways345 | divider (BUILD): Antigravity → PY → Lemonade → Gemma | 21:45 | 5 |
@@ -76,7 +76,7 @@ Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data
 | 21 | scorecard-4 | ways345 | upto=4 | 33:00 | 15 |
 | 22 | way5 | ways345 | divider (PROMPT) | 33:15 | 5 |
 | 23 | way5-demo | ways345 | Way 5 demo + architecture | 33:20 | 240 |
-| 24 | which-one | ways345 | CINQ FAÇONS. LAQUELLE? | 37:20 | 5 |
+| 24 | which-one | ways345 | FIVE WAYS. WHICH ONE? | 37:20 | 5 |
 | 25 | scorecard | finale | full interactive scorecard | 37:25 | 120 |
 | 26 | build-or-not | finale | Prompt. Build. Ship. decision (make it an interactive 3-question wizard that recommends a way) | 39:25 | 180 |
 | 27 | thanks | finale | Thank you! / Merci! links | 42:25 | 60 |

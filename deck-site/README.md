@@ -29,7 +29,7 @@ deck-site/
   index.html           GENERATED
   src/_head.html       <head> (CSP, all css/js), header toolbar, slide rail, presenter HUD, <main>
   src/_foot.html       </main>, footer, keyboard-shortcuts <dialog>
-  src/sections/NN-*.html   one <section class="slide"> per slide (01–28)
+  src/sections/NN-*.html   one <section class="slide"> per slide (01–27)
   css/  base.css (tokens, layout, chrome, presenter) · intro · diagram · ways12 · ways345 · scorecard · finale
   js/   app.js (shell behaviour) · intro · diagram · ways12 · ways345 · scorecard · finale
 ```
