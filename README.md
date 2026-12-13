@@ -4,7 +4,7 @@ Bilingual (**EN / FR**) AI-powered YouTube and local media (video/audio) summari
 
 The session takes one task—summarizing a video—and shows five ways builders can tackle it, ready to follow along live or afterward. **This repository is the app behind Ways 2 and 3.** Ways 1, 4, and 5 live elsewhere and are summarized below so you can reproduce the entire set.
 
-📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) (`Release 27`, 27 slides) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
+📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) (`Release 28`, 27 slides) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
 
 ---
 

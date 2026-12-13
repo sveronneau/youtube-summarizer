@@ -210,18 +210,16 @@ html[data-lang="both"] .whyme__sub > [lang="fr"]::before { content: " · "; font
 @container (min-width: 44rem) {
   .whyme__hero { grid-template-columns: auto 1fr; justify-items: start; text-align: start; }
 }
-.avatar { inline-size: 5rem; flex: none; margin: 0; }
-.avatar svg { display: block; inline-size: 100%; overflow: visible; }
-.avatar__ring { fill: none; stroke-width: 8; stroke-dasharray: 24 76; transform-box: view-box; transform-origin: 60px 60px; rotate: -90deg; }
-.avatar__ring--blue { stroke: var(--g-blue); stroke-dashoffset: 0; }
-.avatar__ring--red { stroke: var(--g-red); stroke-dashoffset: -25; }
-.avatar__ring--yellow { stroke: var(--g-yellow); stroke-dashoffset: -50; }
-.avatar__ring--green { stroke: var(--g-green); stroke-dashoffset: -75; }
-.avatar__face { fill: var(--surface-2); }
-.avatar__initials { font: 800 34px/1 var(--font-sans); fill: var(--text); letter-spacing: 1px; }
-@media (prefers-reduced-motion: no-preference) {
-  .avatar svg { animation: spin 30s linear infinite; }
-  .avatar__initials { animation: spin 30s linear infinite reverse; transform-box: view-box; transform-origin: 60px 60px; }
+.avatar {
+  inline-size: 6rem; block-size: 6rem; flex: none; margin: 0;
+  padding: 3px; border-radius: 1rem;
+  background: conic-gradient(from -45deg, var(--g-blue) 0 25%, var(--g-red) 25% 50%, var(--g-yellow) 50% 75%, var(--g-green) 75% 100%);
+  box-shadow: 0 4px 14px light-dark(rgba(60, 64, 67, 0.16), rgba(0, 0, 0, 0.4));
+}
+.avatar__photo {
+  display: block; inline-size: 100%; block-size: 100%;
+  object-fit: cover; border-radius: calc(1rem - 3px);
+  background: var(--surface-2);
 }
 .whyme__id { display: grid; gap: var(--space-1); min-inline-size: 0; }
 .whyme__name-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); }

@@ -1,7 +1,7 @@
 # Prompt. Build. Ship. — the deck as a website
 
 A **static, zero-dependency, bilingual (EN/FR)** website version of the *Story Arc* talk
-“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle — Show & Tell · Follow-Along for Builders, 2026-12-15, Release 27, 27 slides).
+“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle — Show & Tell · Follow-Along for Builders, 2026-12-15, Release 28, 27 slides).
 Content comes from [`../DECK.md`](../DECK.md).
 
 ## Build
@@ -57,7 +57,7 @@ See [`CONTRACT.md`](CONTRACT.md) for the markup conventions and file ownership.
 - **Keyboard shortcuts help** in a native modal `<dialog>` (`?`).
 - Slides 01–06 (intro): animated title hero (Google-colour orbit + play button), the
   “if it works without code…” question with a hint, a wobbly menu road, an interactive
-  *Why listen to me?* 3-act arc (scrubber, initials avatar), the one-task fan-out
+  *Why listen to me?* 3-act arc (scrubber, speaker portrait), the one-task fan-out
   divider, and the five-ways map with a **lane filter**.
 
 ## Keyboard shortcuts
