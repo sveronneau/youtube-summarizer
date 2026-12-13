@@ -14,7 +14,7 @@ The talk takes one task—summarizing a video—and builds it five ways. **This 
 |---|---|---|---|---|---|---|
 | 1 | All-in on Google Cloud | Web form | Flask | YouTube URL (Gemini watches it) | `gemini-4-hydrogen` via Agent Platform | Cloud Run |
 | 2 | Local + Gemini API (**this repo**) | HTML + JS | FastAPI | Captions → Whisper → keyframes | Gemini 4 Hydrogen · Neon · Argon · Carbon | `localhost:8000` |
-| 3 | Local models, no Wi-Fi (**this repo**) | HTML + JS | FastAPI | Local file → Whisper → keyframes | Loaded local models via **Ollama** & **Lemonade Server** | Your laptop |
+| 3 | Local models, no Wi-Fi (**this repo**) | HTML + JS | FastAPI | Local file → Whisper → keyframes | Loaded local models via **Lemonade Server** | Your laptop |
 | 4 | Full SaaS | Generated | Generated | YouTube URL | `gemini-4-hydrogen` via Gemini API | Cloud Run (AI Studio) |
 | 5 | Why build it at all? | `notebook.google` | — | YouTube source | Gemini (managed) | Google SaaS |
 
@@ -54,19 +54,18 @@ The first is expected and easy to miss; the other two are not in the codelab's i
 
 An uploaded local file skips steps 1–2 and goes straight to Whisper / keyframe extraction.
 
-### Way 3 — Local app + Ollama / Lemonade Server, Wi-Fi off (this repo)
+### Way 3 — Local app + Lemonade Server, Wi-Fi off (this repo)
 
-**Stack:** The same FastAPI app, `faster-whisper` (cached on disk), plus your choice of two local model runtimes with **loaded-only model discovery**:
-- **Ollama** (`127.0.0.1:11434`) — discovered live via `GET /api/ps` (and `/api/ollama/models`).
+**Stack:** The same FastAPI app, `faster-whisper` (cached on disk), plus a local **Lemonade Server** runtime with **loaded-only model discovery**:
 - **Lemonade Server** (`127.0.0.1:13305`) — discovered live via `GET /api/v1/health` (`all_models_loaded` with `model_loaded` fallback; exposed at `/api/lemonade/models`), generating/streaming via `POST /api/v1/chat/completions`.
 
 1. The uploaded media file is saved to a temporary file.
 2. Faster-Whisper transcribes the audio locally (or PyAV + Pillow extract up to 8 keyframes if there is no speech).
 3. The same structured prompt as Way 2 is built.
-4. It goes over localhost HTTP to whichever loaded model you picked in the **Ollama** or **Lemonade** selector, streaming tokens back to the browser.
+4. It goes over localhost HTTP to whichever loaded model you picked in the **Lemonade** selector, streaming tokens back to the browser.
 5. The temporary file is deleted. Nothing leaves your machine.
 
-Offline means uploading a local file—a YouTube link still requires internet access. Before going offline, run `python run.py --warmup` once while online so the Whisper model is cached; the startup banner then shows `Whisper ASR: ✅ Cached offline`. Plan for ~16 GB RAM and ~10 GB disk when running local models like Gemma 4 (`gemma4:12b` / `Gemma-4-E4B-it-GGUF`).
+Offline means uploading a local file—a YouTube link still requires internet access. Before going offline, run `python run.py --warmup` once while online so the Whisper model is cached; the startup banner then shows `Whisper ASR: ✅ Cached offline`. Plan for ~16 GB RAM and ~10 GB disk when running local models like Gemma 4 (`Gemma-4-E4B-it-GGUF`).
 
 ### Way 4 — Full SaaS (AI Studio Build)
 
@@ -97,7 +96,7 @@ Not in this repo: <https://notebook.google>.
 - **📺 YouTube & local media**: Any YouTube link (watch, shorts, live, youtu.be, embed) or local file (`.mp4`, `.mkv`, `.mov`, `.avi`, `.webm`, `.m4v`, `.mp3`, `.wav`, `.m4a`, `.flac`, `.ogg`, `.aac`).
 - **🎬 Audio and visual fallback**: Captions → offline speech transcription (`faster-whisper`) → up to 8 visual keyframes (`PyAV` + `Pillow`) for silent videos, plus native YouTube multimodal fallback on Gemini.
 - **🎵 Song mode**: Optional 2nd-pass lyrics extraction with `LRCLIB` lookup and a music-tuned Faster-Whisper pass when captions are missing.
-- **🦙🍋 Local Ollama & Lemonade Server (loaded-only discovery)**: Only currently loaded LLM/vision models appear in the dropdowns (`/api/ollama/models` via `/api/ps`, `/api/lemonade/models` via `/api/v1/health`), with dynamic `num_ctx` sizing, long-transcript budgeting, and offline-vendored `marked` + `DOMPurify`.
+- **🍋 Local Lemonade Server (loaded-only discovery)**: Only currently loaded LLM/vision models appear in the dropdown (`/api/lemonade/models` via `/api/v1/health`), with long-transcript budgeting and offline-vendored `marked` + `DOMPurify`.
 - **☁️ Gemini 4 family (Interactions API)**: **Gemini 4 Hydrogen** (`gemini-4-hydrogen`), **Gemini 4 Neon** (`gemini-4-neon`), **Gemini 4 Argon** (`gemini-4-argon`), and **Gemini 4 Carbon** (`gemini-4-carbon`) with configurable `thinking_level` (`medium` default; `xhigh` unlocked on Hydrogen and Neon) and an optional per-request API key drawer. Neon, Argon, and Carbon require a paid-tier key.
 - **⚡ Live NDJSON streaming & export**: Real-time Markdown streaming (`/api/summarize/stream`, `/api/summarize-upload/stream`) with stage announcements, one-click cancel, collapsible transcript viewer, clipboard copy, and `.md` download (batch JSON routes `/api/summarize` and `/api/summarize-upload` also included).
 - **🌐 Accessible bilingual web UI (`FR` / `FR-EN` / `EN`)**: Zero-build HTML5/CSS3/ES6+ frontend with progressive enhancement (`:has()`, `appearance: base-select`, `field-sizing: content`, fluid `clamp()` typography, live status regions). In bilingual mode the model outputs French first, then English.
@@ -108,7 +107,7 @@ Not in this repo: <https://notebook.google>.
 
 ### 1. Prerequisites
 - **Python 3.10+** (**3.12** recommended)
-- **Ollama** and/or **Lemonade Server** (optional, for Way 3): load a model in memory (e.g. `ollama run gemma4` or load a model in Lemonade Server on port `13305`) and click **Refresh** in the UI
+- **Lemonade Server** (optional, for Way 3): load a model in memory in Lemonade Server on port `13305` (e.g. `Gemma-4-E4B-it-GGUF`) and click **Refresh** in the UI
 - **Gemini API key** (optional, for Way 2): set `GEMINI_API_KEY` in `.env`, or paste it per request in the UI
 
 ### 2. Installation
@@ -131,9 +130,9 @@ Copy-Item .env.example .env
 
 Edit `.env` as needed (already gitignored):
 - `GEMINI_API_KEY` — Gemini API key for Way 2 (optional if entered in the UI)
-- `OLLAMA_HOST` — Ollama base URL (default `http://127.0.0.1:11434`)
 - `LEMONADE_HOST` — Lemonade Server base URL (default `http://127.0.0.1:13305`)
 - `LEMONADE_API_KEY` — Optional Bearer token if your Lemonade Server enables auth
+- `LEMONADE_DEFAULT_MODEL` — Fallback Lemonade model ID when none is selected (default `Gemma-4-E4B-it-GGUF`)
 - `HOST` / `PORT` / `DEV_RELOAD` / `MAX_CONCURRENT_TRANSCRIPTIONS` — server bind (`0.0.0.0:8000` by default), reload, and Whisper concurrency cap (`2`)
 
 **macOS / Linux:**

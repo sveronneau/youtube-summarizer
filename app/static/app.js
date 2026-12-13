@@ -7,11 +7,7 @@
     const supportsHasSelector = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('selector(:has(*))');
 
     const state = {
-        selectedModel: 'gemma4',
-        selectedOllamaVariant: '',
-        availableOllamaModels: [],
-        ollamaLoadedFetched: false,
-        ollamaOffline: false,
+        selectedModel: 'lemonade',
         selectedLemonadeVariant: '',
         availableLemonadeModels: [],
         lemonadeLoadedFetched: false,
@@ -77,8 +73,6 @@
             tagSongPass: "Paroles & Audio",
             descSongMode: "Cochez cette case si le lien ou le fichier est une chanson afin d'extraire les paroles complètes et d'analyser les thèmes musicaux.",
             labelModelSelect: "Sélectionnez le modèle d'IA",
-            tagLocalServer: "Modèle local",
-            descGemma4: "Modèle local privé via Ollama.",
             tagLemonade: "Modèle local",
             descLemonade: "Modèle local privé via Lemonade Server.",
             tagHydrogen: "Rapide • 1M",
@@ -89,12 +83,7 @@
             descArgon: "Raisonnement approfondi et analyse multimodale.",
             tagCarbon: "Pointe • 1M",
             descCarbon: "Raisonnement de pointe maximal (1M contexte).",
-            labelLocalVariant: "Modèle chargé Ollama :",
-            optOllamaEmpty: "Aucun modèle actuellement chargé dans Ollama",
-            optOllamaOffline: "Serveur Ollama hors ligne (http://127.0.0.1:11434)",
             btnRefreshModels: "Actualiser",
-            noteLocalServer: "Vérification des modèles chargés dans Ollama (/api/ps)...",
-            noteOllamaEmpty: "Aucun modèle chargé en mémoire. Chargez un modèle dans Ollama (ex. `ollama run <modèle>`) puis cliquez sur Actualiser.",
             labelLemonadeVariant: "Modèle chargé Lemonade :",
             optLemonadeEmpty: "Aucun modèle actuellement chargé dans Lemonade",
             optLemonadeOffline: "Lemonade Server hors ligne (http://127.0.0.1:13305)",
@@ -157,8 +146,6 @@
             tagSongPass: "Lyrics & Audio",
             descSongMode: "Check this box when the link or file is a song to extract the full lyrics and analyze the musical themes.",
             labelModelSelect: "Select AI Model",
-            tagLocalServer: "Local Model",
-            descGemma4: "Private local model via Ollama.",
             tagLemonade: "Local Model",
             descLemonade: "Private local model via Lemonade Server.",
             tagHydrogen: "Fast • 1M",
@@ -169,12 +156,7 @@
             descArgon: "Deep reasoning and multimodal analysis.",
             tagCarbon: "Frontier • 1M",
             descCarbon: "Maximum frontier reasoning depth (1M context).",
-            labelLocalVariant: "Loaded Ollama Model:",
-            optOllamaEmpty: "No models currently loaded in Ollama",
-            optOllamaOffline: "Ollama server offline (http://127.0.0.1:11434)",
             btnRefreshModels: "Refresh",
-            noteLocalServer: "Checking loaded models in Ollama (/api/ps)...",
-            noteOllamaEmpty: "No models loaded in memory. Load a model in Ollama (e.g. `ollama run <model>`), then click Refresh.",
             labelLemonadeVariant: "Loaded Lemonade Model:",
             optLemonadeEmpty: "No models currently loaded in Lemonade",
             optLemonadeOffline: "Lemonade Server offline (http://127.0.0.1:13305)",
@@ -237,8 +219,6 @@
             tagSongPass: "Paroles / Lyrics",
             descSongMode: "Cochez si le lien ou le fichier est une chanson pour extraire les paroles / Check if the input is a song to extract full lyrics.",
             labelModelSelect: "Sélectionnez le modèle d'IA / Select AI Model",
-            tagLocalServer: "Modèle local / Local Model",
-            descGemma4: "Modèle local privé via Ollama / Private local model via Ollama.",
             tagLemonade: "Modèle local / Local Model",
             descLemonade: "Modèle local privé via Lemonade Server / Private local model via Lemonade Server.",
             tagHydrogen: "Rapide / Fast • 1M",
@@ -249,12 +229,7 @@
             descArgon: "Raisonnement approfondi &amp; analyse complexe / Deep multimodal reasoning.",
             tagCarbon: "Pointe / Frontier • 1M",
             descCarbon: "Raisonnement de pointe maximal / Maximum frontier reasoning (1M).",
-            labelLocalVariant: "Modèle chargé Ollama / Loaded Model:",
-            optOllamaEmpty: "Aucun modèle chargé dans Ollama / No loaded models in Ollama",
-            optOllamaOffline: "Ollama hors ligne / Ollama server offline (http://127.0.0.1:11434)",
             btnRefreshModels: "Actualiser / Refresh",
-            noteLocalServer: "Vérification des modèles chargés dans Ollama (/api/ps)...",
-            noteOllamaEmpty: "Aucun modèle chargé en mémoire. Chargez un modèle dans Ollama puis Actualiser / Load a model in Ollama, then Refresh.",
             labelLemonadeVariant: "Modèle chargé Lemonade / Loaded Model:",
             optLemonadeEmpty: "Aucun modèle chargé dans Lemonade / No loaded models in Lemonade",
             optLemonadeOffline: "Lemonade hors ligne / Lemonade Server offline (http://127.0.0.1:13305)",
@@ -298,91 +273,6 @@
             ytPlaceholder: "https://www.youtube.com/watch?v=..."
         }
     };
-
-    function formatOllamaOptionLabel(m) {
-        let labelText = m.name;
-        const meta = [];
-        if (m.parameter_size) meta.push(m.parameter_size);
-        if (m.size_vram_gb) {
-            const unitLabel = state.currentLang === 'fr' ? 'Go' : 'GB';
-            meta.push(`${m.size_vram_gb} ${unitLabel} VRAM`);
-        } else if (m.size_gb) {
-            const unitLabel = state.currentLang === 'fr' ? 'Go' : 'GB';
-            meta.push(`${m.size_gb} ${unitLabel}`);
-        }
-        if (meta.length > 0) {
-            labelText += ` (${meta.join(' • ')})`;
-        }
-        return labelText;
-    }
-
-    function renderOllamaSelectOptions() {
-        const selectEl = document.getElementById('ollama-model-select');
-        if (!selectEl) return;
-
-        const dict = translations[state.currentLang] || translations.bi;
-        if (state.availableOllamaModels.length === 0) {
-            const emptyOpt = document.createElement('option');
-            emptyOpt.value = '';
-            emptyOpt.disabled = true;
-            emptyOpt.selected = true;
-            emptyOpt.textContent = state.ollamaOffline ? dict.optOllamaOffline : dict.optOllamaEmpty;
-            selectEl.replaceChildren(emptyOpt);
-            selectEl.disabled = true;
-            state.selectedOllamaVariant = '';
-            return;
-        }
-
-        const currentVal = state.selectedOllamaVariant || selectEl.value;
-        selectEl.disabled = false;
-        let preferredFound = false;
-
-        const options = state.availableOllamaModels.map(m => {
-            const opt = document.createElement('option');
-            opt.value = m.name;
-            opt.textContent = formatOllamaOptionLabel(m);
-            if (m.name === currentVal) {
-                opt.selected = true;
-                state.selectedOllamaVariant = m.name;
-                preferredFound = true;
-            }
-            return opt;
-        });
-
-        selectEl.replaceChildren(...options);
-
-        if (!preferredFound && state.availableOllamaModels.length > 0) {
-            selectEl.selectedIndex = 0;
-            state.selectedOllamaVariant = state.availableOllamaModels[0].name;
-        }
-    }
-
-    function updateOllamaModelNote(modelName) {
-        const noteEl = document.getElementById('ollama-model-note');
-        if (!noteEl) return;
-
-        const dict = translations[state.currentLang] || translations.bi;
-        const found = state.availableOllamaModels.find(m => m.name === modelName);
-        const isEn = state.currentLang === 'en';
-        const isFr = state.currentLang === 'fr';
-
-        if (found) {
-            const prefix = isEn ? "Loaded in Ollama: " : (isFr ? "Chargé dans Ollama : " : "Chargé / Loaded in Ollama: ");
-            const sizeLabel = isEn ? "Size:" : (isFr ? "Taille :" : "Taille / Size:");
-            const unitLabel = isFr ? "Go" : "GB";
-            let text = `${prefix}<strong>${escapeHtml(found.name)}</strong>`;
-            if (found.parameter_size) text += ` • ${sizeLabel} ${escapeHtml(found.parameter_size)}`;
-            if (found.size_vram_gb) text += ` (${escapeHtml(found.size_vram_gb)} ${unitLabel} VRAM)`;
-            else if (found.size_gb) text += ` (${escapeHtml(found.size_gb)} ${unitLabel})`;
-            noteEl.innerHTML = text;
-        } else if (!state.ollamaLoadedFetched) {
-            noteEl.textContent = dict.noteLocalServer;
-        } else if (state.ollamaOffline) {
-            noteEl.textContent = dict.optOllamaOffline;
-        } else {
-            noteEl.textContent = dict.noteOllamaEmpty;
-        }
-    }
 
     function formatLemonadeOptionLabel(m) {
         let labelText = m.name;
@@ -532,43 +422,10 @@
             apiKeyInput.placeholder = dict.apiKeyPlaceholder;
         }
 
-        renderOllamaSelectOptions();
-        updateOllamaModelNote(state.selectedOllamaVariant);
         renderLemonadeSelectOptions();
         updateLemonadeModelNote(state.selectedLemonadeVariant);
         updateThinkingContainer();
         syncTranscriptToggleText();
-    }
-
-    async function loadOllamaModels(isManualRefresh = false) {
-        const refreshIcon = document.getElementById('refresh-icon');
-        if (refreshIcon && isManualRefresh) {
-            refreshIcon.classList.add('fa-spin');
-        }
-
-        try {
-            const res = await fetch('/api/ollama/models');
-            state.ollamaLoadedFetched = true;
-            if (res.ok) {
-                const data = await res.json();
-                state.ollamaOffline = !data.success;
-                state.availableOllamaModels = data.success && Array.isArray(data.models) ? data.models : [];
-            } else {
-                state.ollamaOffline = true;
-                state.availableOllamaModels = [];
-            }
-        } catch (err) {
-            state.ollamaLoadedFetched = true;
-            state.ollamaOffline = true;
-            state.availableOllamaModels = [];
-            console.warn("Could not load local Ollama models:", err);
-        } finally {
-            renderOllamaSelectOptions();
-            updateOllamaModelNote(state.selectedOllamaVariant);
-            if (refreshIcon) {
-                refreshIcon.classList.remove('fa-spin');
-            }
-        }
     }
 
     async function loadLemonadeModels(isManualRefresh = false) {
@@ -746,6 +603,10 @@
     }
 
     function selectModel(modelKey) {
+        // Unknown or retired provider keys (e.g. restored form state) fall back to local Lemonade
+        if (!modelKey || !document.getElementById(`card-${modelKey}`)) {
+            modelKey = 'lemonade';
+        }
         state.selectedModel = modelKey;
 
         if (!supportsHasSelector) {
@@ -758,11 +619,6 @@
             }
             const radio = activeCard.querySelector('input[type="radio"]');
             if (radio && !radio.checked) radio.checked = true;
-        }
-
-        const ollamaVariantBox = document.getElementById('ollama-variant-container');
-        if (ollamaVariantBox) {
-            ollamaVariantBox.classList.toggle('hidden', modelKey !== 'gemma4');
         }
 
         const lemonadeVariantBox = document.getElementById('lemonade-variant-container');
@@ -939,10 +795,8 @@
             errTitle = state.currentLang === 'en'
                 ? "Offline Speech Model Not Cached (Whisper)"
                 : "Modèle Vocal Hors-Ligne Non Mis en Cache (Whisper)";
-        } else if (errMsg.includes("Lemonade")) {
+        } else if (errMsg.includes("Lemonade") || errMsg.includes("Local")) {
             errTitle = state.currentLang === 'en' ? "Local Model Error (Lemonade)" : "Erreur Modèle Local (Lemonade)";
-        } else if (errMsg.includes("Ollama") || errMsg.includes("Local")) {
-            errTitle = state.currentLang === 'en' ? "Local Model Error (Ollama)" : "Erreur Modèle Local (Ollama)";
         } else if (errMsg.includes("Gemini") || errMsg.includes("Remote")) {
             errTitle = state.currentLang === 'en' ? "Remote Model Error (Gemini)" : "Erreur Modèle Distant (Gemini)";
         } else if (errMsg.includes("transcript") || errMsg.includes("Captions")) {
@@ -1044,16 +898,6 @@
         const btnContent = btnSubmit.querySelector('.btn-content');
         const btnLoader = btnSubmit.querySelector('.btn-loader');
 
-        if (state.selectedModel === 'gemma4' && !state.selectedOllamaVariant) {
-            const ollamaSelect = document.getElementById('ollama-model-select');
-            if (ollamaSelect) ollamaSelect.focus();
-            showError(
-                state.currentLang === 'en'
-                    ? "No loaded models found in Ollama. Load a model in Ollama and click Refresh."
-                    : "Aucun modèle chargé détecté dans Ollama. Chargez un modèle dans Ollama puis cliquez sur Actualiser."
-            );
-            return;
-        }
         if (state.selectedModel === 'lemonade' && !state.selectedLemonadeVariant) {
             const lemonadeSelect = document.getElementById('lemonade-model-select');
             if (lemonadeSelect) lemonadeSelect.focus();
@@ -1065,12 +909,10 @@
             return;
         }
 
-        const effectiveModel = (state.selectedModel === 'gemma4')
-            ? state.selectedOllamaVariant
-            : (state.selectedModel === 'lemonade')
-                ? `lemonade:${state.selectedLemonadeVariant}`
-                : state.selectedModel;
-        const effectiveApiKey = (state.selectedModel === 'lemonade' || state.selectedModel === 'gemma4')
+        const effectiveModel = (state.selectedModel === 'lemonade')
+            ? `lemonade:${state.selectedLemonadeVariant}`
+            : state.selectedModel;
+        const effectiveApiKey = (state.selectedModel === 'lemonade')
             ? null
             : (apiKey || null);
         const thinkingSelect = document.getElementById('argon-thinking-select');
@@ -1209,7 +1051,7 @@
         state.currentSummaryMarkdown = data.summary || '';
         state.currentVideoData = data;
 
-        populateResultHeader(data.metadata, data.transcript_info, data.model_used || 'Ollama');
+        populateResultHeader(data.metadata, data.transcript_info, data.model_used || 'Lemonade');
         renderMarkdownIntoSummary(state.currentSummaryMarkdown);
 
         const drawer = document.getElementById('transcript-drawer');
@@ -1315,8 +1157,12 @@
             savedLang = 'bi';
         }
         setLanguage(savedLang);
-        loadOllamaModels();
-        loadLemonadeModels();
+        // Sync provider with the checked radio (browser form-state restore); unknown values fall back to Lemonade
+        const checkedModelRadio = document.querySelector('input[name="model"]:checked');
+        selectModel(checkedModelRadio ? checkedModelRadio.value : 'lemonade');
+        if (state.selectedModel !== 'lemonade') {
+            loadLemonadeModels();
+        }
 
         // Language switcher buttons
         document.querySelectorAll('.lang-btn[data-lang]').forEach(btn => {
@@ -1460,20 +1306,6 @@
                 }
             });
         });
-
-        // Ollama variant select & manual refresh
-        const ollamaSelect = document.getElementById('ollama-model-select');
-        if (ollamaSelect) {
-            ollamaSelect.addEventListener('change', () => {
-                state.selectedOllamaVariant = ollamaSelect.value;
-                updateOllamaModelNote(ollamaSelect.value);
-            });
-        }
-
-        const refreshBtn = document.getElementById('btn-refresh-models');
-        if (refreshBtn) {
-            refreshBtn.addEventListener('click', () => loadOllamaModels(true));
-        }
 
         // Lemonade variant select & manual refresh
         const lemonadeSelect = document.getElementById('lemonade-model-select');

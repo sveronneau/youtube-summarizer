@@ -7,7 +7,6 @@ from app.llm_service import (
     close_llm_client,
     generate_summary_with_gemini,
     generate_summary_with_lemonade,
-    generate_summary_with_ollama,
 )
 
 
@@ -22,17 +21,19 @@ async def test_error_handling() -> None:
     assert "Gemini API key is missing" in res_gemini["error"]
     print("✅ Missing Gemini API key caught cleanly.")
 
-    print("\n--- Testing Local Model with invalid model name ---")
-    res_ollama_404 = await generate_summary_with_ollama(
-        "test prompt", "non_existent_model_12345"
+    print("\n--- Testing Local Lemonade Server with invalid model name ---")
+    res_local_404 = await generate_summary_with_lemonade(
+        "test prompt", "lemonade:non_existent_model_12345"
     )
-    print("Ollama 404 result:", res_ollama_404)
-    assert not res_ollama_404["success"]
+    print("Lemonade invalid-model result:", res_local_404)
+    assert not res_local_404["success"]
     assert (
-        "not installed in Ollama" in res_ollama_404["error"]
-        or "HTTP 404" in res_ollama_404["error"]
-        or "Connection Error" in res_ollama_404["error"]
-        or "Unexpected Error" in res_ollama_404["error"]
+        "not loaded in Lemonade" in res_local_404["error"]
+        or "Lemonade Server Error" in res_local_404["error"]
+        or "Authentication Error" in res_local_404["error"]
+        or "Connection Error" in res_local_404["error"]
+        or "Timeout" in res_local_404["error"]
+        or "Unexpected Error" in res_local_404["error"]
     )
     print("✅ Model not found error caught cleanly.")
 

@@ -23,7 +23,7 @@
         integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0"
         crossorigin="anonymous"
         referrerpolicy="no-referrer">
-    <!-- Locally vendored Marked.js & DOMPurify for 100% offline Ollama Markdown rendering -->
+    <!-- Locally vendored Marked.js & DOMPurify for 100% offline local Markdown rendering -->
     <script src="/static/vendor/marked.min.js?v=15.0.7"></script>
     <script src="/static/vendor/purify.min.js?v=3.2.4"></script>
     <link rel="stylesheet" href="/static/style.css?v=3.3">
@@ -215,20 +215,8 @@
                             <span data-i18n="labelModelSelect">Sélectionnez le modèle d'IA / Select AI Model</span>
                         </legend>
                         <div class="model-cards-grid model-cards-grid-4">
-                            <label for="model-gemma4" class="model-card active" id="card-gemma4">
-                                <input type="radio" id="model-gemma4" name="model" value="gemma4" class="visually-hidden" checked>
-                                <div class="model-card-header">
-                                    <span class="model-icon" aria-hidden="true">🦙</span>
-                                    <div>
-                                        <span class="model-title">Ollama</span>
-                                        <span class="model-tag tag-ollama" data-i18n="tagLocalServer">Modèle local / Local Model</span>
-                                    </div>
-                                </div>
-                                <p class="model-desc" data-i18n="descGemma4">Modèle local privé via Ollama / Private local model via Ollama.</p>
-                            </label>
-
-                            <label for="model-lemonade" class="model-card" id="card-lemonade">
-                                <input type="radio" id="model-lemonade" name="model" value="lemonade" class="visually-hidden">
+                            <label for="model-lemonade" class="model-card active" id="card-lemonade">
+                                <input type="radio" id="model-lemonade" name="model" value="lemonade" class="visually-hidden" checked>
                                 <div class="model-card-header">
                                     <span class="model-icon" aria-hidden="true">🍋</span>
                                     <div>
@@ -288,29 +276,8 @@
                             </label>
                         </div>
 
-                        <!-- Dynamic Local Ollama Model Variant Selector -->
-                        <div id="ollama-variant-container" class="ollama-variant-box">
-                            <div class="variant-header">
-                                <label for="ollama-model-select" class="variant-label">
-                                    <i class="fa-solid fa-microchip icon-chip" aria-hidden="true"></i>
-                                    <span data-i18n="labelLocalVariant">Modèle chargé Ollama / Loaded Model:</span>
-                                </label>
-                                <button type="button" class="btn-refresh-models" id="btn-refresh-models">
-                                    <i class="fa-solid fa-arrows-rotate" id="refresh-icon" aria-hidden="true"></i>
-                                    <span data-i18n="btnRefreshModels">Actualiser / Refresh</span>
-                                </button>
-                            </div>
-                            <div class="variant-select-wrapper">
-                                <select id="ollama-model-select" name="ollama_variant" class="form-control variant-select"
-                                    aria-describedby="ollama-model-note" disabled>
-                                    <option value="" data-i18n="optOllamaEmpty" disabled selected>Aucun modèle chargé dans Ollama / No loaded models in Ollama</option>
-                                </select>
-                            </div>
-                            <small class="variant-note" id="ollama-model-note" role="status" aria-live="polite" data-i18n="noteLocalServer">Vérification des modèles chargés dans Ollama (/api/ps)...</small>
-                        </div>
-
                         <!-- Dynamic Local Lemonade Server Model Variant Selector -->
-                        <div id="lemonade-variant-container" class="ollama-variant-box lemonade-variant-box hidden">
+                        <div id="lemonade-variant-container" class="variant-box lemonade-variant-box">
                             <div class="variant-header">
                                 <label for="lemonade-model-select" class="variant-label">
                                     <i class="fa-solid fa-lemon icon-chip icon-chip-lemonade" aria-hidden="true"></i>
@@ -331,7 +298,7 @@
                         </div>
 
                         <!-- Gemini 4 Thinking Level Selector (Interactions API: Hydrogen, Neon, Argon & Carbon) -->
-                        <div id="argon-thinking-container" class="ollama-variant-box hidden">
+                        <div id="argon-thinking-container" class="variant-box hidden">
                             <div class="variant-header">
                                 <label for="argon-thinking-select" class="variant-label">
                                     <i class="fa-solid fa-brain icon-chip" aria-hidden="true"></i>
@@ -428,7 +395,7 @@
 
                 <div class="result-header">
                     <div class="result-meta">
-                        <span class="model-badge" id="res-model-used">Ollama</span>
+                        <span class="model-badge" id="res-model-used">Lemonade</span>
                         <span class="transcript-badge" id="res-lang-info"><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i>
                             Transcription</span>
                     </div>

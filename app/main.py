@@ -21,7 +21,6 @@ from app.llm_service import (
     close_llm_client,
     generate_youtube_summary,
     get_lemonade_models,
-    get_ollama_models,
     stream_youtube_summary,
 )
 from app.transcription_service import (
@@ -65,7 +64,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="Video Summarizer • GDG Ottawa — Learn, Build & Jingle",
     description=(
-        "Summarize YouTube videos & local media files using Ollama, Lemonade Server & Gemini 4 models "
+        "Summarize YouTube videos & local media files using Lemonade Server & Gemini 4 models "
         "- GDG Ottawa Festive Google Codelab & Holiday Celebration (Dec 15, 2026)"
     ),
     version="2.2.0",
@@ -100,10 +99,10 @@ class SummarizeRequest(BaseModel):
 
     url: str = Field(..., max_length=2048)
     model: str = Field(
-        default="gemma4",
+        default="lemonade",
         max_length=128,
         description=(
-            "Choice of model: 'gemma4' (Ollama Local), 'lemonade:<model_id>' (Lemonade Server Local), "
+            "Choice of model: 'lemonade' or 'lemonade:<model_id>' (Lemonade Server Local), "
             "'hydrogen' (Gemini 4 Hydrogen), 'neon' (Gemini 4 Neon), 'argon' (Gemini 4 Argon), or 'carbon' (Gemini 4 Carbon)"
         ),
     )
@@ -174,12 +173,6 @@ async def serve_favicon() -> Any:
     if os.path.exists(favicon_path):
         return FileResponse(favicon_path, media_type="image/x-icon")
     raise HTTPException(status_code=404, detail="Favicon not found")
-
-
-@app.get("/api/ollama/models")
-async def list_ollama_models() -> Dict[str, Any]:
-    """List models currently loaded in memory on the local Ollama server."""
-    return await get_ollama_models()
 
 
 @app.get("/api/lemonade/models")
@@ -386,7 +379,7 @@ async def summarize_video_stream(req: SummarizeRequest) -> StreamingResponse:
 @app.post("/api/summarize-upload")
 async def summarize_uploaded_file(
     file: UploadFile = File(...),
-    model: str = Form("gemma4"),
+    model: str = Form("lemonade"),
     custom_context: Optional[str] = Form(""),
     api_key: Optional[str] = Form(None),
     thinking_level: Optional[str] = Form("medium"),
@@ -504,7 +497,7 @@ async def summarize_uploaded_file(
 @app.post("/api/summarize-upload/stream")
 async def summarize_uploaded_file_stream(
     file: UploadFile = File(...),
-    model: str = Form("gemma4"),
+    model: str = Form("lemonade"),
     custom_context: Optional[str] = Form(""),
     api_key: Optional[str] = Form(None),
     thinking_level: Optional[str] = Form("medium"),

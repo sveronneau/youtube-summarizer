@@ -34,7 +34,7 @@ def _make_silent_mp4_bytes() -> bytes:
 async def _fake_summary(
     video_metadata: Dict[str, Any],
     transcript_text: str,
-    model_choice: str = "gemma4",
+    model_choice: str = "lemonade",
     video_frames: Optional[List[str]] = None,
     **_kwargs: Any,
 ) -> Dict[str, Any]:
@@ -48,7 +48,7 @@ async def _fake_summary(
 
 
 async def _fake_stream_summary(
-    model_choice: str = "gemma4",
+    model_choice: str = "lemonade",
     **_kwargs: Any,
 ) -> AsyncIterator[Dict[str, Any]]:
     yield {"type": "chunk", "delta": "## Live "}
@@ -71,7 +71,9 @@ async def run_endpoint_tests() -> None:
         assert res_index.headers.get("Referrer-Policy") == "strict-origin-when-cross-origin"
         assert res_index.headers.get("X-Frame-Options") == "SAMEORIGIN"
         assert 'name="text-scale" content="scale"' in res_index.text
-        assert 'id="ollama-model-note" role="status"' in res_index.text
+        assert 'id="lemonade-model-note" role="status"' in res_index.text
+        assert 'id="card-gemma4"' not in res_index.text
+        assert 'id="model-lemonade" name="model" value="lemonade" class="visually-hidden" checked' in res_index.text
         assert 'value="Gemma-4-E4B-it-GGUF"' not in res_index.text
         assert "/static/vendor/marked.min.js" in res_index.text
         assert 'id="card-hydrogen"' in res_index.text
@@ -80,7 +82,6 @@ async def run_endpoint_tests() -> None:
         assert 'value="neon"' in res_index.text
         assert 'id="card-lemonade"' in res_index.text
         assert 'value="lemonade"' in res_index.text
-        assert 'Ollama Gemma 4' not in res_index.text
         assert 'Lemonade Gemma 4' not in res_index.text
         assert 'data-i18n="tagArgon"' in res_index.text
         assert 'id="card-flash"' not in res_index.text
@@ -88,6 +89,7 @@ async def run_endpoint_tests() -> None:
         assert 'value="carbon"' in res_index.text
         assert 'value="medium" data-i18n="optThinkingMedium" selected' in res_index.text
         assert main_mod.SummarizeRequest(url="https://youtu.be/dQw4w9WgXcQ").thinking_level == "medium"
+        assert main_mod.SummarizeRequest(url="https://youtu.be/dQw4w9WgXcQ").model == "lemonade"
         print("✅ Index route & security headers verified.")
 
         # 1b. /api/lemonade/models discovery endpoint
@@ -119,6 +121,14 @@ async def run_endpoint_tests() -> None:
             assert lem_json["success"] is True
             assert lem_json["models"][0]["name"] == "Gemma-4-E4B-it-GGUF"
         print("✅ /api/lemonade/models discovery endpoint verified.")
+
+        # 1c. Retired local-provider model discovery route is gone
+        res_legacy_models = await client.get("/api/gemma4/models")
+        assert res_legacy_models.status_code == 404
+        assert not any(
+            getattr(r, "path", "").endswith("/models") and "lemonade" not in getattr(r, "path", "")
+            for r in main_mod.app.routes
+        )
 
         # 2. Strict /api/video-info validation
         bad_info = await client.post(
@@ -160,7 +170,7 @@ async def run_endpoint_tests() -> None:
 
             res_stream = await client.post(
                 "/api/summarize/stream",
-                json={"url": "https://youtu.be/dQw4w9WgXcQ", "model": "gemma4:12b"},
+                json={"url": "https://youtu.be/dQw4w9WgXcQ", "model": "lemonade:Gemma-4-E4B-it-GGUF"},
             )
             assert res_stream.status_code == 200
             events = [
@@ -176,7 +186,7 @@ async def run_endpoint_tests() -> None:
             assert events[-1]["summary"] == "## Live Streamed Summary"
         print("✅ /api/summarize (JSON & NDJSON stream) verified.")
 
-        # 3b. Lemonade routing dispatch (must go to Lemonade, NOT Ollama)
+        # 3b. Lemonade routing dispatch (must go to Lemonade, NOT Gemini)
         async def _fake_lemonade_batch(
             prompt: str,
             model_name: str = "Gemma-4-E4B-it-GGUF",
@@ -203,13 +213,18 @@ async def run_endpoint_tests() -> None:
                 "model_used": f"Lemonade ({model_name})",
             }
 
-        async def _fail_if_ollama(*_args: Any, **_kwargs: Any) -> Dict[str, Any]:
-            raise AssertionError("Lemonade request erroneously routed to Ollama!")
+        async def _fail_if_gemini(*_args: Any, **_kwargs: Any) -> Dict[str, Any]:
+            raise AssertionError("Lemonade request erroneously routed to Gemini!")
+
+        async def _fail_if_gemini_stream(*_args: Any, **_kwargs: Any) -> AsyncIterator[Dict[str, Any]]:
+            raise AssertionError("Lemonade stream erroneously routed to Gemini!")
+            yield {}  # pragma: no cover
 
         with (
             patch("app.llm_service.generate_summary_with_lemonade", new=_fake_lemonade_batch),
             patch("app.llm_service._stream_summary_with_lemonade", new=_fake_lemonade_stream),
-            patch("app.llm_service.generate_summary_with_ollama", new=_fail_if_ollama),
+            patch("app.llm_service.generate_summary_with_gemini", new=_fail_if_gemini),
+            patch("app.llm_service._stream_summary_with_gemini", new=_fail_if_gemini_stream),
             patch(
                 "app.main.get_video_transcript",
                 return_value={
@@ -243,6 +258,15 @@ async def run_endpoint_tests() -> None:
             assert lem_events[-1]["type"] == "done"
             assert lem_events[-1]["summary"] == "## Lemonade Live Stream"
             assert "Lemonade" in lem_events[-1]["model_used"]
+
+            # Legacy local alias (old default) must also route to Lemonade's default model
+            res_legacy = await client.post(
+                "/api/summarize",
+                json={"url": "https://youtu.be/dQw4w9WgXcQ", "model": "gemma4"},
+            )
+            legacy_body = res_legacy.json()
+            assert legacy_body["success"] is True
+            assert "Lemonade" in legacy_body["model_used"]
         print("✅ Lemonade routing dispatch (batch & NDJSON stream) verified.")
 
         # 4. /api/summarize-upload: unsupported extension, size limit, and silent MP4 visual fallback
@@ -276,7 +300,7 @@ async def run_endpoint_tests() -> None:
             silent_res = await client.post(
                 "/api/summarize-upload",
                 files={"file": ("silent.mp4", mp4_bytes, "video/mp4")},
-                data={"model": "gemma4:12b", "lang": "fr"},
+                data={"model": "lemonade:Gemma-4-E4B-it-GGUF", "lang": "fr"},
             )
             silent_json = silent_res.json()
             assert silent_json["success"] is True
@@ -295,7 +319,7 @@ async def run_endpoint_tests() -> None:
             missing_whisper_res = await client.post(
                 "/api/summarize-upload",
                 files={"file": ("talk_with_speech.mp4", mp4_bytes, "video/mp4")},
-                data={"model": "gemma4:12b", "lang": "fr"},
+                data={"model": "lemonade:Gemma-4-E4B-it-GGUF", "lang": "fr"},
             )
             mw_json = missing_whisper_res.json()
             assert mw_json["success"] is False
@@ -304,7 +328,7 @@ async def run_endpoint_tests() -> None:
             missing_whisper_stream = await client.post(
                 "/api/summarize-upload/stream",
                 files={"file": ("talk_with_speech.mp4", mp4_bytes, "video/mp4")},
-                data={"model": "gemma4:12b", "lang": "fr"},
+                data={"model": "lemonade:Gemma-4-E4B-it-GGUF", "lang": "fr"},
             )
             stream_events = [
                 json.loads(line)
