@@ -35,7 +35,7 @@
     return n;
   }
 
-  /** Two sibling spans, lang="fr" + lang="en" (shell's CSS hides the inactive language). */
+  /** Two sibling spans, lang="en" + lang="fr" (shell's CSS hides the inactive language). */
   function bi(fr, en) {
     var frag = document.createDocumentFragment();
     var a = el('span');
@@ -44,7 +44,7 @@
     var b = el('span');
     b.lang = 'en';
     b.textContent = en;
-    frag.append(a, b);
+    frag.append(b, a);
     return frag;
   }
 

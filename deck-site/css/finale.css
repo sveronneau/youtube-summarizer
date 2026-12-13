@@ -36,14 +36,14 @@
 }
 .fin-num--xl { inline-size: 4.5rem; block-size: 4.5rem; font-size: var(--step-3); }
 
-/* stacked bilingual helper used inside small widgets: FR line, smaller EN line below */
-html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel, .wiz__ans, .wiz__qtext, .wiz__name, .next-title, .bon-step__q, .res__name) > [lang="en"] {
+/* stacked bilingual helper used inside small widgets: EN line, smaller FR line below */
+html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel, .wiz__ans, .wiz__qtext, .wiz__name, .next-title, .bon-step__q, .res__name) > [lang="fr"] {
   display: block;
   font-size: 0.82em;
   font-weight: 500;
   color: var(--muted);
 }
-html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel, .wiz__ans, .wiz__qtext, .wiz__name, .next-title, .bon-step__q, .res__name) > [lang="en"]::before {
+html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel, .wiz__ans, .wiz__qtext, .wiz__name, .next-title, .bon-step__q, .res__name) > [lang="fr"]::before {
   content: none;
 }
 
@@ -375,8 +375,8 @@ html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel
 .fin-thanks .slide__inner { position: relative; z-index: 1; }
 .thanks-title { font-size: var(--step-5); margin-block: var(--space-2); }
 .thanks-title > [lang] { inline-size: fit-content; margin-inline: auto; }
-.thanks-title > [lang="fr"] { background: linear-gradient(90deg, var(--way1), var(--way2), var(--way3), var(--way4)) no-repeat 0 100% / 100% 0.12em; padding-block-end: 0.08em; }
-html[data-lang="en"] .thanks-title > [lang="en"] { background: linear-gradient(90deg, var(--way1), var(--way2), var(--way3), var(--way4)) no-repeat 0 100% / 100% 0.12em; }
+.thanks-title > [lang="en"] { background: linear-gradient(90deg, var(--way1), var(--way2), var(--way3), var(--way4)) no-repeat 0 100% / 100% 0.12em; padding-block-end: 0.08em; }
+html[data-lang="fr"] .thanks-title > [lang="fr"] { background: linear-gradient(90deg, var(--way1), var(--way2), var(--way3), var(--way4)) no-repeat 0 100% / 100% 0.12em; }
 
 .fin-badge { inline-size: clamp(6rem, 5rem + 5vw, 9rem); block-size: auto; overflow: visible; }
 .gb-ball { fill: #1A63D2; }
@@ -429,8 +429,8 @@ html[data-lang="en"] .thanks-title > [lang="en"] { background: linear-gradient(9
 .thanks-foot p { margin: 0; }
 .thanks-gdg { font-size: var(--step-2); }
 .thanks-who { color: var(--muted); font-size: var(--step--1); max-inline-size: 52rem; }
-html[data-lang="both"] .fin-slide .thanks-who > [lang="en"] { display: block; }
-html[data-lang="both"] .fin-slide .thanks-who > [lang="en"]::before { content: none; }
+html[data-lang="both"] .fin-slide .thanks-who > [lang="fr"] { display: block; }
+html[data-lang="both"] .fin-slide .thanks-who > [lang="fr"]::before { content: none; }
 .snow-toggle {
   display: none;
   min-block-size: 2.25rem;

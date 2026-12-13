@@ -110,13 +110,13 @@
     if (attrs) for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
     return e;
   }
-  /* Bilingual text: two sibling spans (or a single text node when identical). */
+  /* Bilingual text: two sibling spans, English first (or a single text node when identical). */
   function bi(fr, en) {
-    if (fr === en) return document.createTextNode(fr);
+    if (fr === en) return document.createTextNode(en);
     var f = document.createDocumentFragment();
     var a = el('span', null, { lang: 'fr' }); a.textContent = fr;
     var b = el('span', null, { lang: 'en' }); b.textContent = en;
-    f.appendChild(a); f.appendChild(b);
+    f.appendChild(b); f.appendChild(a);
     return f;
   }
   function biSep(fr, en) { /* wrapper: CSS adds a " / " separator when both languages are shown */
@@ -146,7 +146,7 @@
 
     /* progress dots (running scorecards) */
     if (!interactive) {
-      var prog = el('ol', 'sc-progress', { 'aria-label': 'Façons / Ways' });
+      var prog = el('ol', 'sc-progress', { 'aria-label': 'Ways / Façons' });
       WAYS.forEach(function (w) {
         var li = el('li', 'sc-progress__dot sc-way' + w.n + (w.n <= upto ? ' is-done' : '') + (w.n === upto ? ' is-current' : ''));
         var num = el('span', null, { 'aria-hidden': 'true' }); num.textContent = String(w.n);
@@ -193,7 +193,7 @@
     table.appendChild(cap);
 
     function sortButton(key, fr, en) {
-      var b = el('button', 'sc-sort', { type: 'button', 'data-sort': key, 'aria-description': 'Triable / Sortable' });
+      var b = el('button', 'sc-sort', { type: 'button', 'data-sort': key, 'aria-description': 'Sortable / Triable' });
       if (hasInvokers) { b.setAttribute('commandfor', tableId); b.setAttribute('command', '--sort'); }
       b.appendChild(bi(fr, en));
       var icon = el('span', 'sc-sort__icon', { 'aria-hidden': 'true' });

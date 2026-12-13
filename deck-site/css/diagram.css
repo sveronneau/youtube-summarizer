@@ -290,10 +290,10 @@
 }
 
 .diagram__steps > li > * { grid-column: 2; }
-/* FR / EN on their own lines inside a step (no inline " / " separator) */
+/* EN / FR on their own lines inside a step (no inline " / " separator) */
 .diagram .diagram__steps > li > span[lang] { display: block; }
-html[data-lang="both"] .diagram .diagram__steps > li > span[lang="en"]::before { content: none; }
-html[data-lang="both"] .diagram .diagram__steps > li > span[lang="en"] { color: var(--muted, GrayText); }
+html[data-lang="both"] .diagram .diagram__steps > li > span[lang="fr"]::before { content: none; }
+html[data-lang="both"] .diagram .diagram__steps > li > span[lang="fr"] { color: var(--muted, GrayText); }
 
 .diagram__steps > li::before {
   content: attr(data-step);

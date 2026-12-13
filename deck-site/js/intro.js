@@ -12,7 +12,7 @@
 
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
   function lang() { return document.documentElement.getAttribute("data-lang") || "both"; }
-  function t(fr, en) { var l = lang(); return l === "fr" ? fr : l === "en" ? en : fr + " / " + en; }
+  function t(fr, en) { var l = lang(); return l === "fr" ? fr : l === "en" ? en : en + " / " + fr; }
   function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
@@ -51,7 +51,7 @@
         var what = eras[i].querySelector(".era__what");
         var pick = function (el) {
           if (!el) return "";
-          var l = lang() === "en" ? "en" : "fr";
+          var l = lang() === "fr" ? "fr" : "en";
           var s = el.querySelector('[lang="' + l + '"]');
           return (s || el).textContent.trim();
         };
@@ -143,11 +143,11 @@
       bars = NAMES.map(function (nm, i) {
         var li = mk("li", "poll__bar slide--way" + (i + 1));
         var name = mk("span", "poll__bar-name");
-        var fr = mk("span", null, "Façon " + (i + 1)); fr.lang = "fr";
         var en = mk("span", null, "Way " + (i + 1)); en.lang = "en";
-        name.append(fr, en);
+        var fr = mk("span", null, "Façon " + (i + 1)); fr.lang = "fr";
+        name.append(en, fr);
         name.classList.add("bi-stack");
-        name.title = nm[0] + " / " + nm[1];
+        name.title = nm[1] + " / " + nm[0];
         var track = mk("span", "poll__bar-track");
         track.setAttribute("aria-hidden", "true");
         track.append(mk("span", "poll__bar-fill"));
@@ -155,10 +155,10 @@
         var btns = mk("span", "poll__bar-btns");
         var minus = mk("button", "poll__step", "−");
         minus.type = "button";
-        minus.setAttribute("aria-label", "−1 · " + nm[0] + " / " + nm[1]);
+        minus.setAttribute("aria-label", "−1 · " + nm[1] + " / " + nm[0]);
         var plus = mk("button", "poll__step", "+");
         plus.type = "button";
-        plus.setAttribute("aria-label", "+1 · " + nm[0] + " / " + nm[1]);
+        plus.setAttribute("aria-label", "+1 · " + nm[1] + " / " + nm[0]);
         minus.addEventListener("click", function () { bump(i, -1); });
         plus.addEventListener("click", function () { bump(i, 1); });
         btns.append(minus, plus);

@@ -1,7 +1,7 @@
 # Prompt. Build. Ship. — the deck as a website
 
-A **static, zero-dependency, bilingual (FR/EN)** website version of the *Story Arc* talk
-“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 22, 28 slides).
+A **static, zero-dependency, bilingual (EN/FR)** website version of the *Story Arc* talk
+“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 23, 28 slides).
 Content comes from [`../DECK.md`](../DECK.md).
 
 ## Build
@@ -38,8 +38,8 @@ See [`CONTRACT.md`](CONTRACT.md) for the markup conventions and file ownership.
 
 ## Features
 
-- **Bilingual**: every string exists as `<span lang="fr">` + `<span lang="en">` siblings.
-  Toolbar toggle **FR+EN / FR / EN** (`html[data-lang]`); default is both on wide screens,
+- **Bilingual**: every string exists as `<span lang="en">` + `<span lang="fr">` siblings.
+  Toolbar toggle **EN+FR / EN / FR** (`html[data-lang]`); default is both on wide screens,
   otherwise the browser language. Persisted in `localStorage` (`pbs.lang`).
 - **Light / dark**: `color-scheme: light dark` + `light-dark()` tokens; the theme button
   cycles **Auto → Light → Dark** by updating `<meta name="color-scheme">` (stored as
@@ -73,7 +73,7 @@ See [`CONTRACT.md`](CONTRACT.md) for the markup conventions and file ownership.
 | `F` | Fullscreen (presenter mode) |
 | `R` | Reset the timer (presenter mode) |
 | `Esc` | Exit presenter mode |
-| `L` | Language: FR+EN → FR → EN |
+| `L` | Language: EN+FR → EN → FR |
 | `T` | Theme: Auto → Light → Dark |
 | `?` | Shortcuts help |
 

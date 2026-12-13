@@ -16,7 +16,7 @@
     var b = document.createElement('span');
     b.lang = 'en';
     b.textContent = en;
-    frag.append(a, b);
+    frag.append(b, a);
     return frag;
   }
 

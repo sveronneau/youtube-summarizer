@@ -128,19 +128,19 @@ button { cursor: pointer; }
 /* ---------- Bilingual (html[data-lang]) ---------- */
 html[data-lang="fr"] [lang="en"]:not(.seg__btn),
 html[data-lang="en"] [lang="fr"]:not(.seg__btn) { display: none !important; }
-/* Inline pairs in "both" mode: "FR / EN" with the EN half slightly muted */
-html[data-lang="both"] span[lang="fr"] + span[lang="en"]::before {
+/* Inline pairs in "both" mode: "EN / FR" with the FR half slightly muted */
+html[data-lang="both"] span[lang="en"] + span[lang="fr"]::before {
   content: " / "; color: var(--muted); font-weight: 400;
 }
-html[data-lang="both"] span[lang="en"] { color: color-mix(in srgb, currentColor 80%, var(--muted)); }
-/* Stack variant (FR on top, EN smaller below) and separator opt-out */
+html[data-lang="both"] span[lang="fr"] { color: color-mix(in srgb, currentColor 80%, var(--muted)); }
+/* Stack variant (EN on top, FR smaller below) and separator opt-out */
 html[data-lang="both"] .bi-stack > [lang] { display: block; }
-html[data-lang="both"] :is(.bi-stack, .no-sep) > span[lang="fr"] + span[lang="en"]::before,
-html[data-lang="both"] :is(.bi-stack, .no-sep) > [lang="en"]::before { content: none; }
-html[data-lang="both"] .bi-stack > [lang="en"] { font-size: 0.85em; color: var(--muted); margin-block-start: 0.2em; }
-html[data-lang="both"] :is(h1, h2).bi-stack > [lang="en"] { font-size: 0.6em; font-weight: 600; }
-/* Block-level EN siblings in both mode get a subtle cue */
-html[data-lang="both"] :is(p, li, figcaption, blockquote)[lang="en"] { color: var(--muted); }
+html[data-lang="both"] :is(.bi-stack, .no-sep) > span[lang="en"] + span[lang="fr"]::before,
+html[data-lang="both"] :is(.bi-stack, .no-sep) > [lang="fr"]::before { content: none; }
+html[data-lang="both"] .bi-stack > [lang="fr"] { font-size: 0.85em; color: var(--muted); margin-block-start: 0.2em; }
+html[data-lang="both"] :is(h1, h2).bi-stack > [lang="fr"] { font-size: 0.6em; font-weight: 600; }
+/* Block-level FR siblings in both mode get a subtle cue */
+html[data-lang="both"] :is(p, li, figcaption, blockquote)[lang="fr"] { color: var(--muted); }
 
 /* ---------- Header / toolbar ---------- */
 .site-header {
@@ -357,8 +357,8 @@ html:not([data-lang="both"]) .two-col { grid-template-columns: 1fr; }
 /* ---------- Footer ---------- */
 .site-footer { padding: var(--space-5) var(--space-4); color: var(--muted); font-size: var(--step--1); text-align: center; }
 .site-footer p { max-inline-size: 60rem; margin-inline: auto; }
-.site-footer [lang="en"] { display: block; }
-html[data-lang="both"] .site-footer span[lang="en"]::before { content: none !important; }
+.site-footer [lang="fr"] { display: block; }
+html[data-lang="both"] .site-footer span[lang="fr"]::before { content: none !important; }
 
 /* ---------- Help dialog (MWG dialog) ---------- */
 .help-dialog {

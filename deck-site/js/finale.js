@@ -33,7 +33,7 @@
     var f = document.createDocumentFragment();
     var a = el('span', null, { lang: 'fr' }); a.textContent = fr;
     var b = el('span', null, { lang: 'en' }); b.textContent = en;
-    f.appendChild(a); f.appendChild(b);
+    f.appendChild(b); f.appendChild(a);
     return f;
   }
   function clear(node) { node.replaceChildren(); }

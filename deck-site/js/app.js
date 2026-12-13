@@ -41,16 +41,16 @@
   }
 
   /* ---------------- Language ---------------- */
-  var LANGS = ["both", "fr", "en"];
+  var LANGS = ["both", "en", "fr"];
   function defaultLang() {
     if (matchMedia("(min-width: 60em)").matches) return "both";
-    var nav = (navigator.language || "fr").toLowerCase();
+    var nav = (navigator.language || "en").toLowerCase();
     return nav.indexOf("fr") === 0 ? "fr" : "en";
   }
   function setLang(lang, persist) {
     if (LANGS.indexOf(lang) < 0) lang = "both";
     root.setAttribute("data-lang", lang);
-    root.setAttribute("lang", lang === "en" ? "en-CA" : "fr-CA");
+    root.setAttribute("lang", lang === "fr" ? "fr-CA" : "en-CA");
     $$("[data-set-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang));
     });
@@ -80,11 +80,11 @@
     var label = document.querySelector("[data-theme-label]");
     var l = THEME_LABEL[theme];
     var shown = theme === "system" ? (systemScheme() === "dark" ? THEME_LABEL.dark : THEME_LABEL.light) : l;
-    if (label) label.textContent = l.fr === l.en ? l.fr : l.fr + " / " + l.en;
+    if (label) label.textContent = l.en === l.fr ? l.en : l.en + " / " + l.fr;
     if (btn) {
       btn.setAttribute("aria-label",
-        "Thème : " + l.fr + (theme === "system" ? " (" + shown.fr.toLowerCase() + ")" : "") +
-        " / Theme: " + l.en + (theme === "system" ? " (currently " + shown.en.toLowerCase() + ")" : ""));
+        "Theme: " + l.en + (theme === "system" ? " (currently " + shown.en.toLowerCase() + ")" : "") +
+        " / Thème : " + l.fr + (theme === "system" ? " (" + shown.fr.toLowerCase() + ")" : ""));
     }
   }
   function cycleTheme() {
@@ -166,9 +166,9 @@
       var fr = h && h.querySelector('[lang="fr"]');
       var en = h && h.querySelector('[lang="en"]');
       if (fr && en) {
-        var sf = document.createElement("span"); sf.lang = "fr"; sf.textContent = fr.textContent.replace(/\s+/g, " ").trim();
         var se = document.createElement("span"); se.lang = "en"; se.textContent = en.textContent.replace(/\s+/g, " ").trim();
-        label.append(sf, se);
+        var sf = document.createElement("span"); sf.lang = "fr"; sf.textContent = fr.textContent.replace(/\s+/g, " ").trim();
+        label.append(se, sf);
       } else {
         var s = document.createElement("span");
         s.textContent = h ? h.textContent.replace(/\s+/g, " ").trim() : sec.id;
@@ -272,15 +272,15 @@
         );
       }
       if (!btn.textContent.trim()) {
-        var fr = document.createElement("span"); fr.lang = "fr"; fr.textContent = "Copier";
         var en = document.createElement("span"); en.lang = "en"; en.textContent = "Copy";
-        btn.append(fr, en);
+        var fr = document.createElement("span"); fr.lang = "fr"; fr.textContent = "Copier";
+        btn.append(en, fr);
         btn.classList.add("no-sep");
       }
       if (!btn.hasAttribute("aria-label")) {
         var target = document.getElementById(btn.getAttribute("data-copy-target"));
         var what = target && target.getAttribute("data-copy-label");
-        btn.setAttribute("aria-label", "Copier / Copy" + (what ? " — " + what : ""));
+        btn.setAttribute("aria-label", "Copy / Copier" + (what ? " — " + what : ""));
       }
       // Wrap in a positioning context with a role=status bubble (outside the button).
       var wrap = btn.parentElement;
@@ -329,8 +329,8 @@
     btn.removeAttribute("data-failed");
     var lang = root.getAttribute("data-lang");
     var msg = ok
-      ? (lang === "fr" ? "Copié" : lang === "en" ? "Copied" : "Copié / Copied")
-      : (lang === "fr" ? "Échec de la copie" : lang === "en" ? "Copy failed" : "Échec / Copy failed");
+      ? (lang === "fr" ? "Copié" : lang === "en" ? "Copied" : "Copied / Copié")
+      : (lang === "fr" ? "Échec de la copie" : lang === "en" ? "Copy failed" : "Copy failed / Échec");
     if (msg === lastMessage) msg += "\u00A0";
     lastMessage = msg;
     if (tip) tip.textContent = "";
@@ -407,7 +407,7 @@
     hudDelta.textContent = (delta > 0 ? "+" : delta < 0 ? "" : "±") + fmt(delta);
     var state = delta <= 0 ? "ok" : delta < 60 ? "warn" : "late";
     hudDelta.setAttribute("data-state", state);
-    hudDelta.title = delta < 0 ? "En avance / Ahead" : delta > 0 ? "En retard / Behind" : "Dans les temps / On time";
+    hudDelta.title = delta < 0 ? "Ahead / En avance" : delta > 0 ? "Behind / En retard" : "On time / Dans les temps";
     hud.style.setProperty("--budget", String(Math.min(1, elapsed / BUDGET_S)));
     hud.style.setProperty("--budget-c", elapsed > BUDGET_S ? "#F28B82" : "#81C995");
   }

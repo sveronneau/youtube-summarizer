@@ -1,152 +1,152 @@
 # 📊 Prompt. Build. Ship. — Talk Slides / Diapositives de la conférence
 
-> **Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.**
 > **Five Ways to Build a Gemini-Powered YouTube Summarizer and More.**
+> **Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.**
 >
-> - **Conférence / Event :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — 15 décembre 2026 / December 15, 2026 · En ligne / Online
-> - **Conférencier / Speaker :** Stacy Véronneau
-> - **Version :** Release 22 (`2026-12-12 19:30`) — version *Story Arc* (question d'ouverture, tableau de pointage progressif, sondages / opening question, running scorecard, polls)
-> - **Code (Façons 2 & 3 / Ways 2 & 3) :** [README.md](./README.md)
-> - **Architecture :** un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23 / one diagram per way, under slides 9, 13, 16, 20 and 23
+> - **Event / Conférence :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — December 15, 2026 / 15 décembre 2026 · Online / En ligne
+> - **Speaker / Conférencier :** Stacy Véronneau
+> - **Version :** Release 23 (`2026-12-13 07:31`) — *Story Arc* (opening question, running scorecard, polls, English-first / question d'ouverture, tableau de pointage progressif, sondages, anglais d'abord)
+> - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
+> - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
 ---
 
 ## Slide 1 — Prompt. Build. Ship.
 
-**Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.**
-*Five Ways to Build a Gemini-Powered YouTube Summarizer and More.*
+**Five Ways to Build a Gemini-Powered YouTube Summarizer and More.**
+*Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.*
 
-- **Date :** 15 décembre 2026 / December 15, 2026 · En ligne / Online
-- **Conférencier / Speaker :** Stacy Véronneau
-- **Présenté au / Presented at :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 22 (`2026-12-12 19:30`)
-- **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
+- **Date :** December 15, 2026 / 15 décembre 2026 · Online / En ligne
+- **Speaker / Conférencier :** Stacy Véronneau
+- **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
+- **Version :** Release 23 (`2026-12-13 07:31`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
+- **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
 ---
 
-## Slide 2 — SI ÇA MARCHE SANS CODE… / IF IT WORKS WITHOUT CODE…
+## Slide 2 — IF IT WORKS WITHOUT CODE… / SI ÇA MARCHE SANS CODE…
 
-- **FR :** …pourquoi en écrire? La réponse à la fin, en trois questions.
 - **EN :** …why write any? The answer comes at the end, in three questions.
+- **FR :** …pourquoi en écrire? La réponse à la fin, en trois questions.
 
 ---
 
-## Slide 3 — Au menu / On the menu
+## Slide 3 — On the menu / Au menu
 
-*À peu près dans cet ordre. À peu près.* / *Roughly in this order. Roughly.*
+*Roughly in this order. Roughly.* / *À peu près dans cet ordre. À peu près.*
 
-| Section (FR) | Détails (FR) | Section (EN) | Details (EN) |
+| Section (EN) | Details (EN) | Section (FR) | Détails (FR) |
 |---|---|---|---|
-| **Intro** | Qui parle et pourquoi écouter (un peu) | **Intro** | Who's talking and why you should (kinda) listen |
-| **Une tâche, cinq façons** | Cloud, local, 100 % local, SaaS, zéro code | **One task, five ways** | Cloud, local, 100% local, SaaS, zero code |
-| **Alors, on code ou pas?** | *Prompt. Build. Ship* — quelle approche, quand, et la suite | **So, build it or not?** | *Prompt. Build. Ship* — when each approach wins, and what's next |
+| **Intro** | Who's talking and why you should (kinda) listen | **Intro** | Qui parle et pourquoi écouter (un peu) |
+| **One task, five ways** | Cloud, local, 100% local, SaaS, zero code | **Une tâche, cinq façons** | Cloud, local, 100 % local, SaaS, zéro code |
+| **So, build it or not?** | *Prompt. Build. Ship* — when each approach wins, and what's next | **Alors, on code ou pas?** | *Prompt. Build. Ship* — quelle approche, quand, et la suite |
 
 ---
 
-## Slide 4 — Pourquoi moi? / Why me?
+## Slide 4 — Why me? / Pourquoi moi?
 
 **Stacy Véronneau**
-- **FR :** Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique. *Survivant de la bulle Dot-com, de la Grande Migration infonuagique et d'une installation d'OS sur 20+ disquettes. Aujourd'hui? Un agent écrit le code.*
 - **EN :** Senior Technical Solutions Advisor & Google Cloud Ambassador (Infra · Security) @ TELUS Digital. *Survivor of the Dot-com Bubble, the Great Cloud Migration, and 20+ floppy-disk OS installs. Today? An agent writes the code.*
+- **FR :** Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique. *Survivant de la bulle Dot-com, de la Grande Migration infonuagique et d'une installation d'OS sur 20+ disquettes. Aujourd'hui? Un agent écrit le code.*
 
-| Période / Era | Parcours (FR) | Journey (EN) |
+| Era / Période | Journey (EN) | Parcours (FR) |
 |---|---|---|
-| **Milieu '80 · Mid-80s** | Accro à la techno | Hooked on tech |
-| **1995** | Pro en TI : infra, sécurité, DevOps/Platform Engineering | Pro in tech: Infra, Security, DevOps/Platform Engineering |
-| **2006** | Premiers pas dans le cloud (S3 + EC2, c'est tout) | Playing in the cloud (S3 + EC2, that was it) |
-| **2018** | Évangéliste Google Cloud | Google Cloud Advocate |
-| **Oct. 2020** | Organisateur, GDG Cloud Montréal | Organizer, GDG Cloud Montréal |
-| **2022** | Accro à l'IA générative | GenAI addict |
-| **2026** | GDE (Cloud) et mentor GDG (Est du Canada) | GDE (Cloud) & GDG Mentor (Eastern Canada) |
+| **Mid-80s · Milieu '80** | Hooked on tech | Accro à la techno |
+| **1995** | Pro in tech: Infra, Security, DevOps/Platform Engineering | Pro en TI : infra, sécurité, DevOps/Platform Engineering |
+| **2006** | Playing in the cloud (S3 + EC2, that was it) | Premiers pas dans le cloud (S3 + EC2, c'est tout) |
+| **2018** | Google Cloud Advocate | Évangéliste Google Cloud |
+| **Oct. 2020** | Organizer, GDG Cloud Montréal | Organisateur, GDG Cloud Montréal |
+| **2022** | GenAI addict | Accro à l'IA générative |
+| **2026** | GDE (Cloud) & GDG Mentor (Eastern Canada) | GDE (Cloud) et mentor GDG (Est du Canada) |
 
 ---
 
-## Slide 5 — UNE TÂCHE. CINQ FAÇONS. / ONE TASK. FIVE WAYS.
+## Slide 5 — ONE TASK. FIVE WAYS. / UNE TÂCHE. CINQ FAÇONS.
 
-- **FR :** Même vidéo. Même prompt. Choisissez votre niveau de paresse.
 - **EN :** Same video. Same prompt. Pick your level of laziness.
+- **FR :** Même vidéo. Même prompt. Choisissez votre niveau de paresse.
 
 ---
 
-## Slide 6 — Même tâche. Cinq façons. / Same task. Five ways.
+## Slide 6 — Same task. Five ways. / Même tâche. Cinq façons.
 
-*Un lien entre, un résumé sort. Le reste? À vous de voir.* / *Link in, summary out. The rest? Your call.*
+*Link in, summary out. The rest? Your call.* / *Un lien entre, un résumé sort. Le reste? À vous de voir.*
 
-**Pipeline :** `Lien · Link (YouTube)` → `App (votre choix · your call)` → `Modèle · Model (Gemini · Gemma)` → `Résumé · Summary (texte · text)`
+**Pipeline :** `Link · Lien (YouTube)` → `App (your call · votre choix)` → `Model · Modèle (Gemini · Gemma)` → `Summary · Résumé (text · texte)`
 
-| # | Voie / Lane | Façon (FR) | Way (EN) | Stack |
+| # | Lane / Voie | Way (EN) | Façon (FR) | Stack |
 |---|---|---|---|---|
-| **1** | `SHIP` | Tout dans Google Cloud | All-in on Google Cloud | Cloud Shell Editor · Cloud Run · Gemini |
-| **2** | `BUILD` | En local + API Gemini | Local + Gemini API | Antigravity · FastAPI · Gemini API |
-| **3** | `BUILD` | Tout en local + Gemma 4 | Fully local + Gemma 4 | Antigravity · FastAPI · Lemonade · Gemma 4 |
-| **4** | `PROMPT` `SHIP` | SaaS à fond. Let's go! | Full SaaS. Let's go! | AI Studio · Build · Publish |
-| **5** | `PROMPT` | Pourquoi coder, au fond? | Why build it at all? | Gemini Notebook |
+| **1** | `SHIP` | All-in on Google Cloud | Tout dans Google Cloud | Cloud Shell Editor · Cloud Run · Gemini |
+| **2** | `BUILD` | Local + Gemini API | En local + API Gemini | Antigravity · FastAPI · Gemini API |
+| **3** | `BUILD` | Fully local + Gemma 4 | Tout en local + Gemma 4 | Antigravity · FastAPI · Lemonade · Gemma 4 |
+| **4** | `PROMPT` `SHIP` | Full SaaS. Let's go! | SaaS à fond. Let's go! | AI Studio · Build · Publish |
+| **5** | `PROMPT` | Why build it at all? | Pourquoi coder, au fond? | Gemini Notebook |
 
-> **FR :** *Prompt · Build · Ship* : trois questions — réponse à la fin. 📊 Sondage : laquelle choisiriez-vous?
 > **EN :** *Prompt · Build · Ship*: three questions — answer at the end. 📊 Poll: which one would you pick?
+> **FR :** *Prompt · Build · Ship* : trois questions — réponse à la fin. 📊 Sondage : laquelle choisiriez-vous?
 
 ---
 
-## Slide 7 — Façon 1 · Way 1 (`SHIP`)
+## Slide 7 — Way 1 · Façon 1 (`SHIP`)
 
-### 1 · Tout dans Google Cloud / All-in on Google Cloud
-*Le codelab, version terminée* / *The codelab, finished*
+### 1 · All-in on Google Cloud / Tout dans Google Cloud
+*The codelab, finished* / *Le codelab, version terminée*
 
 ---
 
-## Slide 8 — Le codelab en bref / The codelab · TL;DR
+## Slide 8 — The codelab · TL;DR / Le codelab en bref
 
-*Collez un lien YouTube. Gemini s'occupe du reste.* / *Paste a YouTube link. Gemini does the rest.*
+*Paste a YouTube link. Gemini does the rest.* / *Collez un lien YouTube. Gemini s'occupe du reste.*
 
-**Aperçu de l'interface / UI Preview (`amazing-gemini-app-….run.app`) :**
+**UI Preview / Aperçu de l'interface (`amazing-gemini-app-….run.app`) :**
 - **Title:** YouTube Summarizer
 - **Input:** `youtube.com/watch?v=…`
 - **Model:** `Gemini 4 Hydrogen`
 - **Prompt:** `Additional prompt… e.g., "explain it to me like I am five years old"` → `[Summarize]`
 
-| Point clé (FR) | Key Point (EN) |
+| Key Point (EN) | Point clé (FR) |
 |---|---|
-| **≈ 40 minutes** — Chez vous, à votre rythme | **~40 minutes** — At home, at your own pace |
-| **Python + Flask + un soupçon de HTML** — Tout dans Cloud Shell, rien à installer | **Python + Flask + a pinch of HTML** — All in Cloud Shell, nothing to install |
-| **Une URL en ligne à la fin** — Sur Cloud Run, à partager avec vos collègues | **A live URL at the end** — On Cloud Run, ready to share with colleagues |
+| **~40 minutes** — At home, at your own pace | **≈ 40 minutes** — Chez vous, à votre rythme |
+| **Python + Flask + a pinch of HTML** — All in Cloud Shell, nothing to install | **Python + Flask + un soupçon de HTML** — Tout dans Cloud Shell, rien à installer |
+| **A live URL at the end** — On Cloud Run, ready to share with colleagues | **Une URL en ligne à la fin** — Sur Cloud Run, à partager avec vos collègues |
 
 - **Codelab :** <https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer>
-- ⚠️ **Changez une ligne / Change one line :** `gemini-2.0-flash-001` → `gemini-4-hydrogen` *(voir aussi [README.md](./README.md#way-1--all-in-on-google-cloud-the-codelab-finished) pour les 3 ajustements complets / see README for all 3 required edits).*
+- ⚠️ **Change one line / Changez une ligne :** `gemini-2.0-flash-001` → `gemini-4-hydrogen` *(see [README.md](./README.md#way-1--all-in-on-google-cloud-the-codelab-finished) for all 3 required edits / voir aussi le README pour les 3 ajustements complets).*
 
 ---
 
-## Slide 9 — 1 · Tout dans Google Cloud / All-in on Google Cloud (`Ship@GDG` · `DÉMO LIVE · LIVE DEMO`)
+## Slide 9 — 1 · All-in on Google Cloud / Tout dans Google Cloud (`Ship@GDG` · `LIVE DEMO · DÉMO LIVE`)
 
-*Le codelab, version terminée* / *The codelab, finished*
+*The codelab, finished* / *Le codelab, version terminée*
 
-**Pipeline :** `YouTube (watch?v=…)` → `Cloud Run (Flask · Python)` → `Gemini (gemini-4-hydrogen)` → `Résumé · Summary (*.run.app)`
+**Pipeline :** `YouTube (watch?v=…)` → `Cloud Run (Flask · Python)` → `Gemini (gemini-4-hydrogen)` → `Summary · Résumé (*.run.app)`
 
-| Volet | Français | English |
+| Section / Volet | English | Français |
 |---|---|---|
-| **EN BREF / THE PITCH** | Juste un navigateur. Cloud Shell Editor pour coder, Cloud Run pour héberger, et Gemini regarde la vidéo à votre place. | Browser only. Cloud Shell Editor to code, Cloud Run to serve, Gemini watches the video for you. |
-| **IDÉAL POUR / GREAT FOR** | Une URL publique à partager, rien à installer, les accès et la sécurité de Google Cloud inclus. | A shareable public URL, nothing to install, Google Cloud access control and security baked in. |
-| **LE HIC / THE CATCH** | Il faut un projet avec la facturation activée. Et pensez à tout supprimer après la démo. | Needs a project with billing. And remember to delete everything after the demo. |
+| **THE PITCH / EN BREF** | Browser only. Cloud Shell Editor to code, Cloud Run to serve, Gemini watches the video for you. | Juste un navigateur. Cloud Shell Editor pour coder, Cloud Run pour héberger, et Gemini regarde la vidéo à votre place. |
+| **GREAT FOR / IDÉAL POUR** | A shareable public URL, nothing to install, Google Cloud access control and security baked in. | Une URL publique à partager, rien à installer, les accès et la sécurité de Google Cloud inclus. |
+| **THE CATCH / LE HIC** | Needs a project with billing. And remember to delete everything after the demo. | Il faut un projet avec la facturation activée. Et pensez à tout supprimer après la démo. |
 
 ```bash
 gcloud run deploy --source .
 ```
 
-### 🧭 Architecture *(hors diapositive / not on the slide)*
+### 🧭 Architecture *(not on the slide / hors diapositive)*
 
 ```mermaid
 flowchart LR
-  subgraph B["Navigateur · Browser"]
-    F["Formulaire web · Web form<br/>lien YouTube + prompt"]
+  subgraph B["Browser · Navigateur"]
+    F["Web form · Formulaire web<br/>YouTube link + prompt · lien YouTube + prompt"]
   end
   subgraph GC["Google Cloud"]
-    CR["Cloud Run<br/>Flask · app.py · /summarize<br/>SDK google-genai"]
+    CR["Cloud Run<br/>Flask · app.py · /summarize<br/>google-genai SDK"]
     AP["Agent Platform<br/>gemini-4-hydrogen<br/>location: global"]
-    CB["Cloud Build<br/>buildpacks · sans / no Dockerfile"]
+    CB["Cloud Build<br/>buildpacks · no / sans Dockerfile"]
     CS["Cloud Shell Editor<br/>gcloud run deploy --source ."]
   end
   subgraph NET["Internet"]
-    YT["YouTube<br/>vidéo · video"]
+    YT["YouTube<br/>video · vidéo"]
   end
   F -->|"1"| CR
   CR -->|"2"| AP
@@ -163,51 +163,37 @@ flowchart LR
   style NET fill:#F1F3F4,stroke:#1E1E1E,color:#1E1E1E
 ```
 
-| # | Français | English |
+| # | English | Français |
 |---|---|---|
-| **1** | Le formulaire envoie le lien et le prompt (`POST /summarize`). | The form posts the link and the prompt (`POST /summarize`). |
-| **2** | Flask passe le lien à Gemini comme une vidéo. | Flask hands the link to Gemini as a video part. |
-| **3** | Gemini va chercher la vidéo : il voit les images, il entend le son. | Gemini fetches the video: it sees the frames and hears the audio. |
-| **4** | Le résumé revient à Flask. | The summary comes back to Flask. |
-| **5** | Flask affiche le résumé dans la page. | Flask renders the summary in the page. |
-| **A** | Déploiement : une seule commande dans Cloud Shell. | Deploy: one command from Cloud Shell. |
-| **B** | Cloud Build bâtit le conteneur, Cloud Run le sert. | Cloud Build builds the container, Cloud Run serves it. |
+| **1** | The form posts the link and the prompt (`POST /summarize`). | Le formulaire envoie le lien et le prompt (`POST /summarize`). |
+| **2** | Flask hands the link to Gemini as a video part. | Flask passe le lien à Gemini comme une vidéo. |
+| **3** | Gemini fetches the video: it sees the frames and hears the audio. | Gemini va chercher la vidéo : il voit les images, il entend le son. |
+| **4** | The summary comes back to Flask. | Le résumé revient à Flask. |
+| **5** | Flask renders the summary in the page. | Flask affiche le résumé dans la page. |
+| **A** | Deploy: one command from Cloud Shell. | Déploiement : une seule commande dans Cloud Shell. |
+| **B** | Cloud Build builds the container, Cloud Run serves it. | Cloud Build bâtit le conteneur, Cloud Run le sert. |
 
 ---
 
-## Slide 10 — Le pointage / The scorecard *(Façon 1 sur 5 / Way 1 of 5)*
+## Slide 10 — The scorecard / Le pointage *(Way 1 of 5 / Façon 1 sur 5)*
 
-*On remplit au fur et à mesure.* / *Filling it in as we go.*
+*Filling it in as we go.* / *On remplit au fur et à mesure.*
 
-Tableau de pointage progressif : seule la rangée 1 est remplie; les rangées 2 à 5 sont grisées. Le tableau complet est à la [diapositive 25](#slide-25--le-pointage--the-scorecard).
-*Running scorecard: only row 1 is filled in; rows 2–5 are grayed out. The full table is on [slide 25](#slide-25--le-pointage--the-scorecard).*
-
----
-
-## Slide 11 — Façon 2 · Way 2 (`BUILD`)
-
-### 2 · En local + API Gemini / Local + Gemini API
-*Code dans Antigravity, modèle chez Google* / *Code in Antigravity, model at Google*
+Running scorecard: only row 1 is filled in; rows 2–5 are grayed out. The full table is on [slide 25](#slide-25--the-scorecard--le-pointage).
+*Tableau de pointage progressif : seule la rangée 1 est remplie; les rangées 2 à 5 sont grisées. Le tableau complet est à la [diapositive 25](#slide-25--the-scorecard--le-pointage).*
 
 ---
 
-## Slide 12 — Le prompt, c'est le code / The prompt is the code (`Build@GDG`)
+## Slide 11 — Way 2 · Façon 2 (`BUILD`)
 
-*Ce que j'ai demandé à l'agent d'Antigravity (façons 2 et 3).* / *What I asked the Antigravity agent (ways 2 and 3).*
+### 2 · Local + Gemini API / En local + API Gemini
+*Code in Antigravity, model at Google* / *Code dans Antigravity, modèle chez Google*
 
-### Prompt (FR)
-```text
-Bâtis une app web locale en Python (FastAPI) qui résume une vidéo.
+---
 
-1. Deux entrées : un lien YouTube (récupère les sous-titres) OU un fichier MP4 (transcris l'audio sur la machine avec faster-whisper).
-2. Modèle au choix : Gemini 4 (Hydrogen, Neon, Argon ou Carbon) OU Gemma 4 en local via Lemonade.
-3. Sortie : sommaire exécutif, points clés, plus un champ « contexte » optionnel.
-4. Un bouton pour voir la transcription envoyée au modèle.
-5. La clé API ne figure jamais dans le code.
-6. Sans paroles : envoie des images clés.
+## Slide 12 — The prompt is the code / Le prompt, c'est le code (`Build@GDG`)
 
-Avant de coder, montre-moi ton plan.
-```
+*What I asked the Antigravity agent (ways 2 and 3).* / *Ce que j'ai demandé à l'agent d'Antigravity (façons 2 et 3).*
 
 ### Prompt (EN)
 ```text
@@ -223,45 +209,59 @@ Build a local Python web app (FastAPI) that summarizes a video.
 Before you code, show me your plan.
 ```
 
-> 💡 **Astuce :** lisez le plan de l'agent avant de dire oui. C'est là que se décident « regarder ou lire » et « cloud ou local ».
+### Prompt (FR)
+```text
+Bâtis une app web locale en Python (FastAPI) qui résume une vidéo.
+
+1. Deux entrées : un lien YouTube (récupère les sous-titres) OU un fichier MP4 (transcris l'audio sur la machine avec faster-whisper).
+2. Modèle au choix : Gemini 4 (Hydrogen, Neon, Argon ou Carbon) OU Gemma 4 en local via Lemonade.
+3. Sortie : sommaire exécutif, points clés, plus un champ « contexte » optionnel.
+4. Un bouton pour voir la transcription envoyée au modèle.
+5. La clé API ne figure jamais dans le code.
+6. Sans paroles : envoie des images clés.
+
+Avant de coder, montre-moi ton plan.
+```
+
 > 💡 **Tip:** read the agent's plan before you say yes. That's where "watch or read" and "cloud or local" get decided.
+> 💡 **Astuce :** lisez le plan de l'agent avant de dire oui. C'est là que se décident « regarder ou lire » et « cloud ou local ».
 
 ---
 
-## Slide 13 — 2 · En local + API Gemini / Local + Gemini API (`Build@GDG` · `Wi-Fi ON` · `DÉMO LIVE · LIVE DEMO`)
+## Slide 13 — 2 · Local + Gemini API / En local + API Gemini (`Build@GDG` · `Wi-Fi ON` · `LIVE DEMO · DÉMO LIVE`)
 
-*Code dans Antigravity, modèle chez Google* / *Code in Antigravity, model at Google*
+*Code in Antigravity, model at Google* / *Code dans Antigravity, modèle chez Google*
 
-**Pipeline :** `YouTube · clip.mp4 (URL ou fichier · URL or file)` → `Transcription (CC → Whisper → images)` → `Gemini API (4 modèles · 4 models)` → `Résumé · Summary (Machine)`
+**Pipeline :** `YouTube · clip.mp4 (URL or file · URL ou fichier)` → `Transcription (CC → Whisper → images)` → `Gemini API (4 models · 4 modèles)` → `Summary · Résumé (Machine)`
 
-| Volet | Français | English |
+| Section / Volet | English | Français |
 |---|---|---|
-| **EN BREF / THE PITCH** | Code local, modèle dans le cloud. Lien YouTube ou fichier local : l'app en tire une transcription pour Gemini. | Local code, model in the cloud. YouTube link or local file: the app turns it into a transcript for Gemini. |
-| **IDÉAL POUR / GREAT FOR** | Itérer et déboguer en local avec la puissance de Gemini. Hydrogen, Neon, Argon ou Carbon d'un clic (Neon, Argon, Carbon : clé payante). | Iterating and debugging locally with Gemini's horsepower. Hydrogen, Neon, Argon or Carbon in one click (Neon, Argon, Carbon: paid key). |
-| **LE HIC / THE CATCH** | La transcription part chez Google et chaque requête coûte des jetons. Gemini lit le texte; l'écran, seulement si la vidéo est muette. | The transcript goes to Google, and every request costs tokens. Gemini reads the text; the screen only if the video is silent. |
+| **THE PITCH / EN BREF** | Local code, model in the cloud. YouTube link or local file: the app turns it into a transcript for Gemini. | Code local, modèle dans le cloud. Lien YouTube ou fichier local : l'app en tire une transcription pour Gemini. |
+| **GREAT FOR / IDÉAL POUR** | Iterating and debugging locally with Gemini's horsepower. Hydrogen, Neon, Argon or Carbon in one click (Neon, Argon, Carbon: paid key). | Itérer et déboguer en local avec la puissance de Gemini. Hydrogen, Neon, Argon ou Carbon d'un clic (Neon, Argon, Carbon : clé payante). |
+| **THE CATCH / LE HIC** | The transcript goes to Google, and every request costs tokens. Gemini reads the text; the screen only if the video is silent. | La transcription part chez Google et chaque requête coûte des jetons. Gemini lit le texte; l'écran, seulement si la vidéo est muette. |
 
 ```bash
 echo GEMINI_API_KEY=… > .env && python run.py
 ```
 
-> *Modèles Gemini 4 (dans l'app, niveau de réflexion « medium » par défaut) / Gemini 4 models (in the app, "medium" thinking level by default):* **Hydrogen** (`gemini-4-hydrogen`, rapide · fast), **Neon** (`gemini-4-neon`, quasi-Carbon à la vitesse Hydrogen · near-Carbon at Hydrogen speed), **Argon** (`gemini-4-argon`, raisonnement · deep reasoning), **Carbon** (`gemini-4-carbon`, frontière · frontier).
+> *Gemini 4 models (in the app, "medium" thinking level by default) / Modèles Gemini 4 (dans l'app, niveau de réflexion « medium » par défaut) :* **Hydrogen** (`gemini-4-hydrogen`, fast · rapide), **Neon** (`gemini-4-neon`, near-Carbon at Hydrogen speed · quasi-Carbon à la vitesse Hydrogen), **Argon** (`gemini-4-argon`, deep reasoning · raisonnement), **Carbon** (`gemini-4-carbon`, frontier · frontière).
 
-### 🧭 Architecture *(hors diapositive / not on the slide)*
+### 🧭 Architecture *(not on the slide / hors diapositive)*
 
 ```mermaid
 flowchart LR
   subgraph LAP["Machine — Wi-Fi ON"]
-    UI["Navigateur · Browser<br/>HTML + JS · localhost:8000"]
-    MP4["clip.mp4<br/>fichier local · local file"]
+    UI["Browser · Navigateur<br/>HTML + JS · localhost:8000"]
+    MP4["clip.mp4<br/>local file · fichier local"]
     subgraph API["FastAPI + uvicorn · python run.py"]
       YS["youtube_service<br/>youtube-transcript-api · yt-dlp"]
       TS["transcription_service<br/>faster-whisper · PyAV + Pillow"]
-      LS["llm_service<br/>prompt structuré · structured prompt<br/>google-genai"]
+      LS["llm_service<br/>structured prompt · prompt structuré<br/>google-genai"]
       ENV[".env → GEMINI_API_KEY"]
     end
   end
   subgraph NET["Internet"]
-    YT["YouTube<br/>titre · sous-titres · audio<br/>title · captions · audio"]
+    YT["YouTube<br/>title · captions · audio<br/>titre · sous-titres · audio"]
   end
   subgraph G["Google"]
     GA["Gemini API<br/>Gemini 4 Hydrogen · Neon · Argon · Carbon"]
@@ -284,71 +284,71 @@ flowchart LR
   style G fill:#F1F3F4,stroke:#1E1E1E,color:#1E1E1E
 ```
 
-| # | Français | English |
+| # | English | Français |
 |---|---|---|
-| **1** | Un lien YouTube ou un fichier part vers l'app (`/api/summarize/stream`). | A YouTube link or a file goes to the app (`/api/summarize/stream`). |
-| **2** | L'app récupère le titre et les sous-titres; sinon, l'audio. | The app fetches the title and captions; failing that, the audio. |
-| **3** | Sans sous-titres : Whisper transcrit. Sans paroles : 8 images clés. | No captions: Whisper transcribes. No speech: 8 keyframes. |
-| **4** | La transcription entre dans un prompt structuré. | The transcript goes into one structured prompt. |
-| **5** | Appel à Gemini 4, avec la clé du fichier `.env`. | Call to Gemini 4, with the key from the `.env` file. |
-| **6** | La réponse revient en streaming. | The answer streams back. |
-| **7** | Le navigateur affiche le résumé au fil des mots. | The browser renders the summary as the words arrive. |
+| **1** | A YouTube link or a file goes to the app (`/api/summarize/stream`). | Un lien YouTube ou un fichier part vers l'app (`/api/summarize/stream`). |
+| **2** | The app fetches the title and captions; failing that, the audio. | L'app récupère le titre et les sous-titres; sinon, l'audio. |
+| **3** | No captions: Whisper transcribes. No speech: 8 keyframes. | Sans sous-titres : Whisper transcrit. Sans paroles : 8 images clés. |
+| **4** | The transcript goes into one structured prompt. | La transcription entre dans un prompt structuré. |
+| **5** | Call to Gemini 4, with the key from the `.env` file. | Appel à Gemini 4, avec la clé du fichier `.env`. |
+| **6** | The answer streams back. | La réponse revient en streaming. |
+| **7** | The browser renders the summary as the words arrive. | Le navigateur affiche le résumé au fil des mots. |
 
 ---
 
-## Slide 14 — Le pointage / The scorecard *(Façon 2 sur 5 / Way 2 of 5)*
+## Slide 14 — The scorecard / Le pointage *(Way 2 of 5 / Façon 2 sur 5)*
 
-Rangées 1 et 2 remplies; rangées 3 à 5 grisées. / *Rows 1–2 filled in; rows 3–5 grayed out.*
-
----
-
-## Slide 15 — Façon 3 · Way 3 (`BUILD`)
-
-### 3 · Tout en local + Gemma 4 / Fully local + Gemma 4
-*Le modèle roule sur votre machine* / *The model runs on your machine*
-
-**Visuel / Visual :** `Google Antigravity` → `PY` → `Lemonade` → `Gemma`
+Rows 1–2 filled in; rows 3–5 grayed out. / *Rangées 1 et 2 remplies; rangées 3 à 5 grisées.*
 
 ---
 
-## Slide 16 — 3 · Tout en local + Gemma 4 / Fully local + Gemma 4 (`Build@GDG` · `100 % local` · `DÉMO LIVE · LIVE DEMO`)
+## Slide 15 — Way 3 · Façon 3 (`BUILD`)
 
-*Le modèle roule sur votre machine* / *The model runs on your machine*
+### 3 · Fully local + Gemma 4 / Tout en local + Gemma 4
+*The model runs on your machine* / *Le modèle roule sur votre machine*
 
-**Pipeline :** `clip.mp4 (fichier local · local file)` → `faster-whisper (CPU)` → `Gemma 4 (Lemonade Server)` → `Résumé · Summary (sur la machine · on device)`
+**Visual / Visuel :** `Google Antigravity` → `PY` → `Lemonade` → `Gemma`
 
-| Volet | Français | English |
+---
+
+## Slide 16 — 3 · Fully local + Gemma 4 / Tout en local + Gemma 4 (`Build@GDG` · `100% local` · `LIVE DEMO · DÉMO LIVE`)
+
+*The model runs on your machine* / *Le modèle roule sur votre machine*
+
+**Pipeline :** `clip.mp4 (local file · fichier local)` → `faster-whisper (CPU)` → `Gemma 4 (Lemonade Server)` → `Summary · Résumé (on device · sur la machine)`
+
+| Section / Volet | English | Français |
 |---|---|---|
-| **EN BREF / THE PITCH** | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine. | Same app, Upload tab: `faster-whisper` transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine. |
-| **IDÉAL POUR / GREAT FOR** | La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche. | Privacy, zero cost per request, and the demo that still works when the Wi-Fi dies. |
-| **LE HIC / THE CATCH** | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (processeur Ryzen AI 9 HX 470). Comptez 16 Go de RAM, ~10 Go de disque. | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: this is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk. |
+| **THE PITCH / EN BREF** | Same app, Upload tab: `faster-whisper` transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine. | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine. |
+| **GREAT FOR / IDÉAL POUR** | Privacy, zero cost per request, and the demo that still works when the Wi-Fi dies. | La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche. |
+| **THE CATCH / LE HIC** | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: this is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk. | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (processeur Ryzen AI 9 HX 470). Comptez 16 Go de RAM, ~10 Go de disque. |
 
 ```bash
 lemonade-server serve  ·  pip install -r requirements.txt
 ```
 
-> *Démo / Demo :* le Wi-Fi reste allumé (la machine diffuse aussi l'événement); la preuve que le modèle roule en local, ce sont les journaux de Lemonade Server affichés à côté de l'app. / *Wi-Fi stays on (the same machine streams the event); the proof that the model runs locally is the Lemonade Server log shown next to the app.*
+> *Demo / Démo :* Wi-Fi stays on (the same machine streams the event); the proof that the model runs locally is the Lemonade Server log shown next to the app. / *Le Wi-Fi reste allumé (la machine diffuse aussi l'événement); la preuve que le modèle roule en local, ce sont les journaux de Lemonade Server affichés à côté de l'app.*
 >
-> *Note d'implémentation / Repo implementation note:* l'app ne liste que les modèles chargés en mémoire dans **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`). / *The app lists only models currently loaded in **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`).*
+> *Repo implementation note / Note d'implémentation :* The app lists only models currently loaded in **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`). / *L'app ne liste que les modèles chargés en mémoire dans **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`).*
 
-### 🧭 Architecture *(hors diapositive / not on the slide)*
+### 🧭 Architecture *(not on the slide / hors diapositive)*
 
 ```mermaid
 flowchart LR
-  subgraph LAP["Machine — 100 % local"]
-    UI["Navigateur · Browser<br/>HTML + JS · localhost:8000"]
-    MP4["clip.mp4<br/>fichier local · local file"]
+  subgraph LAP["Machine — 100% local"]
+    UI["Browser · Navigateur<br/>HTML + JS · localhost:8000"]
+    MP4["clip.mp4<br/>local file · fichier local"]
     subgraph API["FastAPI + uvicorn"]
-      TMP["fichier temporaire · temp file"]
+      TMP["temp file · fichier temporaire"]
       TS["transcription_service<br/>faster-whisper (cache) · CPU"]
       LS["llm_service<br/>prompt · httpx"]
     end
     subgraph LOC["Lemonade Server (loaded-only)"]
       LM["127.0.0.1:13305<br/>/api/v1/health + /chat/completions"]
-      GM["Modèle local · Local Model<br/>Gemma 4"]
+      GM["Local Model · Modèle local<br/>Gemma 4"]
     end
   end
-  subgraph NET["Internet — non requis · not needed"]
+  subgraph NET["Internet — not needed · non requis"]
     X["YouTube · Gemini API"]
   end
   MP4 --> UI
@@ -370,74 +370,74 @@ flowchart LR
   style NET fill:#F8F9FA,stroke:#9AA0A6,stroke-dasharray:4 3,color:#5F6368
 ```
 
-| # | Français | English |
+| # | English | Français |
 |---|---|---|
-| **1** | Le fichier part vers l'app (`/api/summarize-upload/stream`). | The file goes to the app (`/api/summarize-upload/stream`). |
-| **2** | Il est sauvegardé le temps du traitement. | It is saved for the duration of the job. |
-| **3** | Whisper transcrit sur la machine (images clés si muet), puis le prompt. | Whisper transcribes on the machine (keyframes if silent), then the prompt. |
-| **4** | Appel HTTP local à Lemonade Server. | Local HTTP call to Lemonade Server. |
-| **5** | Le modèle chargé (Gemma 4) génère le résumé. | The loaded model (Gemma 4) generates the summary. |
-| **6** | Les mots reviennent en streaming. | The words stream back. |
-| **7** | Le navigateur affiche le résumé; le fichier temporaire est supprimé. | The browser renders the summary; the temp file is deleted. |
+| **1** | The file goes to the app (`/api/summarize-upload/stream`). | Le fichier part vers l'app (`/api/summarize-upload/stream`). |
+| **2** | It is saved for the duration of the job. | Il est sauvegardé le temps du traitement. |
+| **3** | Whisper transcribes on the machine (keyframes if silent), then the prompt. | Whisper transcrit sur la machine (images clés si muet), puis le prompt. |
+| **4** | Local HTTP call to Lemonade Server. | Appel HTTP local à Lemonade Server. |
+| **5** | The loaded model (Gemma 4) generates the summary. | Le modèle chargé (Gemma 4) génère le résumé. |
+| **6** | The words stream back. | Les mots reviennent en streaming. |
+| **7** | The browser renders the summary; the temp file is deleted. | Le navigateur affiche le résumé; le fichier temporaire est supprimé. |
 
 ---
 
-## Slide 17 — Le pointage / The scorecard *(Façon 3 sur 5 / Way 3 of 5)*
+## Slide 17 — The scorecard / Le pointage *(Way 3 of 5 / Façon 3 sur 5)*
 
-Rangées 1 à 3 remplies (la case verte : Wi-Fi requis · needed = Non · No); rangées 4 et 5 grisées. / *Rows 1–3 filled in (the green cell: Wi-Fi needed = No); rows 4–5 grayed out.*
-
----
-
-## Slide 18 — Façon 4 · Way 4 (`PROMPT` `SHIP`)
-
-### 4 · SaaS à fond. Let's go! / Full SaaS. Let's go!
-*AI Studio Build : un prompt, une app, une URL* / *AI Studio Build: one prompt, one app, one URL*
+Rows 1–3 filled in (the green cell: Wi-Fi needed = No); rows 4–5 grayed out. / *Rangées 1 à 3 remplies (la case verte : Wi-Fi requis = Non); rangées 4 et 5 grisées.*
 
 ---
 
-## Slide 19 — Un prompt, une app / One prompt, one app (`Prompt@GDG`)
+## Slide 18 — Way 4 · Façon 4 (`PROMPT` `SHIP`)
 
-*Ce que j'ai demandé à AI Studio Build (façon 4).* / *What I asked AI Studio Build (way 4).*
+### 4 · Full SaaS. Let's go! / SaaS à fond. Let's go!
+*AI Studio Build: one prompt, one app, one URL* / *AI Studio Build : un prompt, une app, une URL*
 
-- **Prompt (FR) :**
-  > Bâtis une app web qui résume une vidéo YouTube à partir d'un lien, avec un choix de style : court, détaillé, ou comme si j'avais 5 ans.
+---
+
+## Slide 19 — One prompt, one app / Un prompt, une app (`Prompt@GDG`)
+
+*What I asked AI Studio Build (way 4).* / *Ce que j'ai demandé à AI Studio Build (façon 4).*
+
 - **Prompt (EN) :**
   > Build a web app that summarizes a YouTube video from a link, with a choice of style: short, detailed, or like I'm five.
+- **Prompt (FR) :**
+  > Bâtis une app web qui résume une vidéo YouTube à partir d'un lien, avec un choix de style : court, détaillé, ou comme si j'avais 5 ans.
 
-> 💡 **Astuce :** une phrase suffit pour démarrer. Le reste se règle en conversant, puis on clique sur *Publish*.
 > 💡 **Tip:** one sentence is enough to start. Refine by chatting, then hit *Publish*.
+> 💡 **Astuce :** une phrase suffit pour démarrer. Le reste se règle en conversant, puis on clique sur *Publish*.
 
 ---
 
-## Slide 20 — 4 · SaaS à fond. Let's go! / Full SaaS. Let's go! (`Prompt@GDG · Ship@GDG` · `DÉMO LIVE · LIVE DEMO`)
+## Slide 20 — 4 · Full SaaS. Let's go! / SaaS à fond. Let's go! (`Prompt@GDG · Ship@GDG` · `LIVE DEMO · DÉMO LIVE`)
 
-*AI Studio Build : un prompt, une app, une URL* / *AI Studio Build: one prompt, one app, one URL*
+*AI Studio Build: one prompt, one app, one URL* / *AI Studio Build : un prompt, une app, une URL*
 
-**Pipeline :** `Prompt (mode Build · Build mode)` → `AI Studio (code généré · generated code)` → `Gemini API (gemini-4-hydrogen)` → `Publish (Cloud Run)`
+**Pipeline :** `Prompt (Build mode · mode Build)` → `AI Studio (generated code · code généré)` → `Gemini API (gemini-4-hydrogen)` → `Publish (Cloud Run)`
 
-| Volet | Français | English |
+| Section / Volet | English | Français |
 |---|---|---|
-| **EN BREF / THE PITCH** | On décrit l'app en une phrase dans le mode Build. AI Studio écrit le code, on teste, on clique sur *Publish*. | Describe the app in one sentence in Build mode. AI Studio writes the code, you test it, you hit *Publish*. |
-| **IDÉAL POUR / GREAT FOR** | Un prototype en quelques minutes. Le *Starter Tier* permet de publier jusqu'à 2 apps sur Cloud Run, sans projet ni facturation. | A prototype in minutes. *Starter Tier* publishes up to 2 apps on Cloud Run, no project or billing needed. |
-| **LE HIC / THE CATCH** | Moins de contrôle sur l'architecture. Pour la prod, récupérez le code ou passez au déploiement standard. | Less control over the architecture. For prod, grab the code or move to a standard deployment. |
+| **THE PITCH / EN BREF** | Describe the app in one sentence in Build mode. AI Studio writes the code, you test it, you hit *Publish*. | On décrit l'app en une phrase dans le mode Build. AI Studio écrit le code, on teste, on clique sur *Publish*. |
+| **GREAT FOR / IDÉAL POUR** | A prototype in minutes. *Starter Tier* publishes up to 2 apps on Cloud Run, no project or billing needed. | Un prototype en quelques minutes. Le *Starter Tier* permet de publier jusqu'à 2 apps sur Cloud Run, sans projet ni facturation. |
+| **THE CATCH / LE HIC** | Less control over the architecture. For prod, grab the code or move to a standard deployment. | Moins de contrôle sur l'architecture. Pour la prod, récupérez le code ou passez au déploiement standard. |
 
-**Flux / Flow :** `aistudio.google.com` → `Build` → `Publish`
+**Flow / Flux :** `aistudio.google.com` → `Build` → `Publish`
 
-### 🧭 Architecture *(hors diapositive / not on the slide)*
+### 🧭 Architecture *(not on the slide / hors diapositive)*
 
 ```mermaid
 flowchart LR
-  subgraph B["Navigateur · Browser"]
-    ME["Vous · You<br/>une phrase · one sentence"]
-    US["Utilisateurs · Users<br/>URL publique · public URL"]
+  subgraph B["Browser · Navigateur"]
+    ME["You · Vous<br/>one sentence · une phrase"]
+    US["Users · Utilisateurs<br/>public URL · URL publique"]
   end
   subgraph G["Google"]
-    AS["AI Studio · Build<br/>l'agent écrit le code<br/>the agent writes the code"]
-    CR["Cloud Run<br/>app générée · generated app<br/>Starter Tier"]
+    AS["AI Studio · Build<br/>the agent writes the code<br/>l'agent écrit le code"]
+    CR["Cloud Run<br/>generated app · app générée<br/>Starter Tier"]
     GA["Gemini API<br/>gemini-4-hydrogen"]
   end
   subgraph NET["Internet"]
-    YT["YouTube<br/>vidéo · video"]
+    YT["YouTube<br/>video · vidéo"]
   end
   ME -->|"1"| AS
   AS -->|"2"| CR
@@ -454,60 +454,60 @@ flowchart LR
   style NET fill:#F1F3F4,stroke:#1E1E1E,color:#1E1E1E
 ```
 
-| # | Français | English |
+| # | English | Français |
 |---|---|---|
-| **1** | On décrit l'app en une phrase; on ajuste en conversant. | Describe the app in one sentence; refine by chatting. |
-| **2** | Publish déploie l'app générée sur Cloud Run. | Publish deploys the generated app to Cloud Run. |
-| **3** | Un utilisateur ouvre l'URL publique et colle un lien YouTube. | A user opens the public URL and pastes a YouTube link. |
-| **4** | L'app appelle l'API Gemini. | The app calls the Gemini API. |
-| **5** | Gemini va chercher la vidéo. | Gemini fetches the video. |
-| **6** | Le résumé revient à l'app. | The summary comes back to the app. |
-| **7** | L'app l'affiche à l'utilisateur. | The app shows it to the user. |
+| **1** | Describe the app in one sentence; refine by chatting. | On décrit l'app en une phrase; on ajuste en conversant. |
+| **2** | Publish deploys the generated app to Cloud Run. | Publish déploie l'app générée sur Cloud Run. |
+| **3** | A user opens the public URL and pastes a YouTube link. | Un utilisateur ouvre l'URL publique et colle un lien YouTube. |
+| **4** | The app calls the Gemini API. | L'app appelle l'API Gemini. |
+| **5** | Gemini fetches the video. | Gemini va chercher la vidéo. |
+| **6** | The summary comes back to the app. | Le résumé revient à l'app. |
+| **7** | The app shows it to the user. | L'app l'affiche à l'utilisateur. |
 
 ---
 
-## Slide 21 — Le pointage / The scorecard *(Façon 4 sur 5 / Way 4 of 5)*
+## Slide 21 — The scorecard / Le pointage *(Way 4 of 5 / Façon 4 sur 5)*
 
-Rangées 1 à 4 remplies; rangée 5 grisée. / *Rows 1–4 filled in; row 5 grayed out.*
-
----
-
-## Slide 22 — Façon 5 · Way 5 (`PROMPT`)
-
-### 5 · Pourquoi coder, au fond? / Why build it at all?
-*Gemini Notebook (anciennement NotebookLM)* / *Gemini Notebook (formerly NotebookLM)*
+Rows 1–4 filled in; row 5 grayed out. / *Rangées 1 à 4 remplies; rangée 5 grisée.*
 
 ---
 
-## Slide 23 — 5 · Pourquoi coder, au fond? / Why build it at all? (`Prompt@GDG` · `DÉMO LIVE · LIVE DEMO`)
+## Slide 22 — Way 5 · Façon 5 (`PROMPT`)
 
-*Gemini Notebook (anciennement NotebookLM)* / *Gemini Notebook (formerly NotebookLM)*
+### 5 · Why build it at all? / Pourquoi coder, au fond?
+*Gemini Notebook (formerly NotebookLM)* / *Gemini Notebook (anciennement NotebookLM)*
 
-**Pipeline :** `YouTube (+ Source)` → `Gemini Notebook (notebook.google)` → `Résumé · Summary (avec sources · cited)` → `Audio Overview (balado · podcast)`
+---
 
-| Volet | Français | English |
+## Slide 23 — 5 · Why build it at all? / Pourquoi coder, au fond? (`Prompt@GDG` · `LIVE DEMO · DÉMO LIVE`)
+
+*Gemini Notebook (formerly NotebookLM)* / *Gemini Notebook (anciennement NotebookLM)*
+
+**Pipeline :** `YouTube (+ Source)` → `Gemini Notebook (notebook.google)` → `Summary · Résumé (cited · avec sources)` → `Audio Overview (podcast · balado)`
+
+| Section / Volet | English | Français |
 |---|---|---|
-| **EN BREF / THE PITCH** | On colle l'URL comme source. Résumé, guide d'étude, *Audio Overview*. Zéro code, zéro déploiement, zéro honte. | Paste the URL as a source. Summary, study guide, *Audio Overview*. Zero code, zero deploy, zero shame. |
-| **IDÉAL POUR / GREAT FOR** | Apprendre, réviser, préparer une réunion. Des réponses avec citations, et une version gratuite. | Learning, studying, prepping for a meeting. Cited answers, and there's a free tier. |
-| **LE HIC / THE CATCH** | Ça s'appuie surtout sur la transcription. Et c'est un outil pour vous, pas une app pour vos utilisateurs. | It leans mostly on the transcript. And it's a tool for you, not an app you ship. |
+| **THE PITCH / EN BREF** | Paste the URL as a source. Summary, study guide, *Audio Overview*. Zero code, zero deploy, zero shame. | On colle l'URL comme source. Résumé, guide d'étude, *Audio Overview*. Zéro code, zéro déploiement, zéro honte. |
+| **GREAT FOR / IDÉAL POUR** | Learning, studying, prepping for a meeting. Cited answers, and there's a free tier. | Apprendre, réviser, préparer une réunion. Des réponses avec citations, et une version gratuite. |
+| **THE CATCH / LE HIC** | It leans mostly on the transcript. And it's a tool for you, not an app you ship. | Ça s'appuie surtout sur la transcription. Et c'est un outil pour vous, pas une app pour vos utilisateurs. |
 
-**Flux / Flow :** `notebook.google` → `+ Source` → `YouTube`
+**Flow / Flux :** `notebook.google` → `+ Source` → `YouTube`
 
-### 🧭 Architecture *(hors diapositive / not on the slide)*
+### 🧭 Architecture *(not on the slide / hors diapositive)*
 
 ```mermaid
 flowchart LR
-  subgraph B["Navigateur · Browser"]
-    ME["Vous · You<br/>notebook.google"]
+  subgraph B["Browser · Navigateur"]
+    ME["You · Vous<br/>notebook.google"]
   end
   subgraph NB["Gemini Notebook · SaaS Google"]
-    SRC["Sources<br/>lien YouTube · YouTube link<br/>transcription · transcript"]
-    GM["Gemini<br/>géré · managed<br/>ancré sur les sources · grounded"]
-    SUM["Résumé · Summary<br/>avec citations · cited"]
-    AO["Audio Overview<br/>balado · podcast"]
+    SRC["Sources<br/>YouTube link · lien YouTube<br/>transcript · transcription"]
+    GM["Gemini<br/>managed · géré<br/>grounded · ancré sur les sources"]
+    SUM["Summary · Résumé<br/>cited · avec citations"]
+    AO["Audio Overview<br/>podcast · balado"]
   end
   subgraph NET["Internet"]
-    YT["YouTube<br/>vidéo · video"]
+    YT["YouTube<br/>video · vidéo"]
   end
   ME -->|"1"| SRC
   SRC -->|"2"| YT
@@ -523,97 +523,97 @@ flowchart LR
   style NET fill:#FFFFFF,stroke:#1E1E1E,color:#1E1E1E
 ```
 
-| # | Français | English |
+| # | English | Français |
 |---|---|---|
-| **1** | On ajoute le lien YouTube comme source. | Add the YouTube link as a source. |
-| **2** | Notebook importe la vidéo, surtout sa transcription. | Notebook ingests the video, mostly its transcript. |
-| **3** | On demande un résumé; Gemini répond à partir des sources. | Ask for a summary; Gemini answers from the sources. |
-| **4** | Le résumé cite ses sources. | The summary cites its sources. |
-| **5** | On le lit dans le navigateur. Rien à déployer. | Read it in the browser. Nothing to deploy. |
-| **6** | En option : Audio Overview en fait un balado à deux voix. | Optional: Audio Overview turns it into a two-host podcast. |
+| **1** | Add the YouTube link as a source. | On ajoute le lien YouTube comme source. |
+| **2** | Notebook ingests the video, mostly its transcript. | Notebook importe la vidéo, surtout sa transcription. |
+| **3** | Ask for a summary; Gemini answers from the sources. | On demande un résumé; Gemini répond à partir des sources. |
+| **4** | The summary cites its sources. | Le résumé cite ses sources. |
+| **5** | Read it in the browser. Nothing to deploy. | On le lit dans le navigateur. Rien à déployer. |
+| **6** | Optional: Audio Overview turns it into a two-host podcast. | En option : Audio Overview en fait un balado à deux voix. |
 
 ---
 
-## Slide 24 — CINQ FAÇONS. LAQUELLE? / FIVE WAYS. WHICH ONE?
+## Slide 24 — FIVE WAYS. WHICH ONE? / CINQ FAÇONS. LAQUELLE?
 
-- **FR :** On les met côte à côte, puis on tranche.
 - **EN :** Side by side, then a verdict.
+- **FR :** On les met côte à côte, puis on tranche.
 
 ---
 
-## Slide 25 — Le pointage / The scorecard
+## Slide 25 — The scorecard / Le pointage
 
-*Aucune option ne gagne sur toute la ligne.* / *No single way wins everywhere.*
+*No single way wins everywhere.* / *Aucune option ne gagne sur toute la ligne.*
 
-| # | Approche / Way | Où ça roule · Runs on | Wi-Fi requis · needed | Voit la vidéo? · Sees the video? | Qui code? · Who codes? | Coût · Cost | Idéal pour · Best for |
+| # | Way / Approche | Runs on · Où ça roule | Wi-Fi needed · requis | Sees the video? · Voit la vidéo? | Who codes? · Qui code? | Cost · Coût | Best for · Idéal pour |
 |---|---|---|---|---|---|---|---|
-| **1** | Google Cloud | Cloud Run | Oui · Yes | Oui · Yes *(Selon le code · Depends on code)* | Vous · You | Facturation GCP · GCP billing | Livrer · Shipping |
-| **2** | Antigravity + API | Machine + API | Oui · Yes | Si muet · If silent | L'agent · The agent | À l'usage · Pay per use | Itérer · Iterating |
-| **3** | Antigravity + Gemma 4 | Machine | Non · No | Si muet · If silent | L'agent · The agent | Votre RAM · Your RAM | Confidentialité · Privacy |
-| **4** | AI Studio | Cloud Run | Oui · Yes | Oui · Yes | AI Studio | Starter Tier\* | Prototyper · Prototyping |
-| **5** | Gemini Notebook | SaaS Google | Oui · Yes | Non · No | Personne · Nobody | Gratuit\* · Free\* | Apprendre · Learning |
+| **1** | Google Cloud | Cloud Run | Yes · Oui | Yes · Oui *(Depends on code · Selon le code)* | You · Vous | GCP billing · Facturation GCP | Shipping · Livrer |
+| **2** | Antigravity + API | Machine + API | Yes · Oui | If silent · Si muet | The agent · L'agent | Pay per use · À l'usage | Iterating · Itérer |
+| **3** | Antigravity + Gemma 4 | Machine | No · Non | If silent · Si muet | The agent · L'agent | Your RAM · Votre RAM | Privacy · Confidentialité |
+| **4** | AI Studio | Cloud Run | Yes · Oui | Yes · Oui | AI Studio | Starter Tier\* | Prototyping · Prototyper |
+| **5** | Gemini Notebook | SaaS Google | Yes · Oui | No · Non | Nobody · Personne | Free\* · Gratuit\* | Learning · Apprendre |
 
-*\* Offres, prix et limites susceptibles de changer. / \* Offers, prices, and limits may change.*
+*\* Offers, prices, and limits may change. / \* Offres, prix et limites susceptibles de changer.*
 
-> 📊 **Sondage, 2e tour : avez-vous changé d'avis? / Poll, round two: did you change your mind?**
+> 📊 **Poll, round two: did you change your mind? / Sondage, 2e tour : avez-vous changé d'avis?**
 
 ---
 
-## Slide 26 — Et après? / What's next?
+## Slide 26 — What's next? / Et après?
 
-*Ce qui s'en vient, et quoi bâtir ensuite.* / *What's coming, and what to build next.*
+*What's coming, and what to build next.* / *Ce qui s'en vient, et quoi bâtir ensuite.*
 
-1. **Les modèles vont regarder ET lire / Models will watch AND read**
-   - **FR :** Gemini 4 peut parcourir la vidéo et demander lui-même la transcription, des images ou l'audio.
+1. **Models will watch AND read / Les modèles vont regarder ET lire**
    - **EN :** Gemini 4 can move through the video and ask for the transcript, frames, or audio on its own.
-2. **1 000 vidéos, pas une / 1,000 videos, not one**
-   - **FR :** Une playlist, une session de cours au complet, en lot : même app, autre échelle.
+   - **FR :** Gemini 4 peut parcourir la vidéo et demander lui-même la transcription, des images ou l'audio.
+2. **1,000 videos, not one / 1 000 vidéos, pas une**
    - **EN :** A playlist, a whole semester of lectures, in batch: same app, different scale.
-3. **Posez des questions à vos vidéos / Ask your videos questions**
-   - **FR :** Du résumé au RAG multimodal, avec citations. Votre prochain projet de fin de semaine.
+   - **FR :** Une playlist, une session de cours au complet, en lot : même app, autre échelle.
+3. **Ask your videos questions / Posez des questions à vos vidéos**
    - **EN :** From summaries to multimodal RAG, with citations. Your next weekend project.
+   - **FR :** Du résumé au RAG multimodal, avec citations. Votre prochain projet de fin de semaine.
 
 ---
 
-## Slide 27 — Alors… on code ou pas? / So… build it or not?
+## Slide 27 — So… build it or not? / Alors… on code ou pas?
 
-*Trois questions. On avance seulement avec une raison.* / *Three questions. Only move on when you have a reason.*
+*Three questions. Only move on when you have a reason.* / *Trois questions. On avance seulement avec une raison.*
 
-### 1. `PROMPT.` *(Façons / Ways 5, 4)*
-- **FR — Le modèle fait-il la job?**
-  Validez avec Notebook ou AI Studio avant d'écrire une ligne. Pour vous, une fois? C'est réglé.
-  *→ Étape suivante si c'est pour d'autres ou à répéter.*
+### 1. `PROMPT.` *(Ways / Façons 5, 4)*
 - **EN — Can the model do the job?**
   Validate in Notebook or AI Studio before writing a line. For you, just once? You're done.
   *→ Move on when others need it, or when it's recurring.*
+- **FR — Le modèle fait-il la job?**
+  Validez avec Notebook ou AI Studio avant d'écrire une ligne. Pour vous, une fois? C'est réglé.
+  *→ Étape suivante si c'est pour d'autres ou à répéter.*
 
-### 2. `BUILD.` *(Façons / Ways 2, 3)*
-- **FR — Que voit le modèle, et où roule-t-il?**
-  L'agent écrit le code, vous prenez les décisions : regarder ou lire, cloud ou local, quelles données sortent.
-  *→ Étape suivante si quelqu'un d'autre doit l'utiliser.*
+### 2. `BUILD.` *(Ways / Façons 2, 3)*
 - **EN — What does it see, and where does it run?**
   The agent writes the code, you make the calls: watch or read, cloud or local, what data leaves.
   *→ Move on when someone else has to use it.*
+- **FR — Que voit le modèle, et où roule-t-il?**
+  L'agent écrit le code, vous prenez les décisions : regarder ou lire, cloud ou local, quelles données sortent.
+  *→ Étape suivante si quelqu'un d'autre doit l'utiliser.*
 
-### 3. `SHIP.` *(Façons / Ways 1, 4)*
-- **FR — Où ça vit, et qui paie?**
-  Cloud Run pour partager et réduire à zéro instance, AI Studio pour publier vite, la machine locale quand rien ne doit sortir.
-  *→ Sans oublier : clé API hors de Git, alerte de budget, ménage.*
+### 3. `SHIP.` *(Ways / Façons 1, 4)*
 - **EN — Where does it live, and who pays?**
   Cloud Run to share and scale to zero, AI Studio to publish fast, the local machine when nothing can leave.
   *→ And don't forget: keys out of Git, a budget alert, cleanup.*
+- **FR — Où ça vit, et qui paie?**
+  Cloud Run pour partager et réduire à zéro instance, AI Studio pour publier vite, la machine locale quand rien ne doit sortir.
+  *→ Sans oublier : clé API hors de Git, alerte de budget, ménage.*
 
-> **FR :** Aujourd'hui, une seule façon sur cinq nous a fait écrire du code nous-mêmes. Le métier glisse : moins taper, plus décider.
 > **EN :** Today, only one way in five had us writing code ourselves. The job is shifting: less typing, more deciding.
+> **FR :** Aujourd'hui, une seule façon sur cinq nous a fait écrire du code nous-mêmes. Le métier glisse : moins taper, plus décider.
 
 ---
 
-## Slide 28 — Merci! / Thank you!
+## Slide 28 — Thank you! / Merci!
 
-*Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.*
 *Go summarize responsibly. And clean up your Cloud Run!*
+*Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.*
 
-| Ressource / Resource | Lien / Link |
+| Resource / Ressource | Link / Lien |
 |---|---|
 | **Codelab** | <https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer> |
 | **Antigravity** | <https://antigravity.google> |
@@ -622,6 +622,5 @@ flowchart LR
 | **Gemini Notebook** | <https://notebook.google> |
 | **Code · GitHub** | <https://github.com/sveronneau/youtube-summarizer> |
 
-**Merci au GDG Ottawa! / Thanks, GDG Ottawa! ❄️**
-*Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Est du Canada · Eastern Canada)*
-
+**Thanks, GDG Ottawa! / Merci au GDG Ottawa! ❄️**
+*Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Eastern Canada · Est du Canada)*

@@ -1,6 +1,6 @@
 # deck-site — build contract (read this first)
 
-Goal: turn the **Story Arc** talk deck ("Prompt. Build. Ship." — GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 22, 28 slides) into a **highly visual, highly interactive, bilingual FR/EN static website** that follows **Modern Web Guidance (MWG)**.
+Goal: turn the **Story Arc** talk deck ("Prompt. Build. Ship." — GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 23, 28 slides) into a **highly visual, highly interactive, bilingual EN/FR static website** that follows **Modern Web Guidance (MWG)**.
 
 Source of truth for all slide content: [`../DECK.md`](../DECK.md) (28 slides, already bilingual). Do not invent facts; reuse its wording. Event theme: Google colours (blue `#4285F4`, red `#EA4335`, yellow `#FBBC04`, green `#34A853`), dark `#1E1E1E` panels, light `#F1F3F4`, festive touches (❄ snowflakes, ornaments) used sparingly. Fonts: system stack + `"Google Sans", "Google Sans Text", Roboto` if available (no web-font downloads), monospace `"Google Sans Code", ui-monospace`.
 
@@ -9,7 +9,7 @@ Source of truth for all slide content: [`../DECK.md`](../DECK.md) (28 slides, al
 2. **MWG first.** Before writing HTML/CSS/JS, run `npx -y modern-web-guidance@latest search "<2–5 word query>"` then `retrieve "<id>"` for each pattern you build (it needs network: if the sandbox blocks it, re-run the same command with BypassSandbox). Relevant topics: dark mode, respect OS text scale, scroll-driven animations, view transitions, reduced motion, tabs, dialog, copy button, accessible tables, popover/tooltips, container queries, accessibility, forms, security. Follow Baseline-widely-available features; use the guide's fallbacks for newer ones.
 3. **Security:** never use `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`. Build DOM with `createElement`/`textContent`/`<template>` cloning. A strict CSP `<meta>` lives in `_head.html` (owned by `shell`): `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'` → **no inline `<script>`, no inline `style=""` attributes, no `on*=` handlers.** Use classes and CSS custom properties set from JS via `el.style.setProperty` (allowed) only when needed.
 4. **Accessibility:** semantic landmarks, one `<h1>` (title slide), `<h2>` per section, keyboard-operable everything, visible focus, `prefers-reduced-motion` respected (all animation off/reduced), colour contrast AA in both themes, `rem`-based sizing (respect OS text scale), native `<dialog>` without `role="dialog"`/`aria-modal`, real `<button>`s.
-5. **Bilingual:** every human-readable string exists in both languages as sibling elements: `<span lang="fr">…</span><span lang="en">…</span>` (or block elements). `shell` implements the toggle via `<html data-lang="both|fr|en">` (default `both` on wide screens, otherwise browser language) and the CSS that hides the other language. Don't implement your own toggle.
+5. **Bilingual:** every human-readable string exists in both languages as sibling elements: `<span lang="en">…</span><span lang="fr">…</span>` (or block elements). `shell` implements the toggle via `<html data-lang="both|en|fr">` (default `both` on wide screens, otherwise browser language) and the CSS that hides the other language. Don't implement your own toggle.
 6. **Light + dark** via `color-scheme: light dark` and `light-dark()` tokens from `css/base.css` (owned by `shell`). Use the tokens, don't hard-code page background/text colours.
 
 ## Files & ownership (only edit what you own; ask on the board for anything else)
@@ -36,13 +36,13 @@ deck-site/
 `shell` pre-wires `<link>`/`<script defer>` tags for **all** files above in `_head.html`; owners create their files (an empty placeholder is fine until filled). Section file names: two-digit slide number + slug, e.g. `09-way1-demo.html`.
 
 ## Section markup convention
-Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data-time="M:SS" data-dur="seconds" aria-labelledby="sNN-title">` with an `<h2 id="sNN-title">` (title slide uses `<h1>`). Optional classes: `slide--divider` (big way-divider cards), `slide--dark`, `slide--way1` … `slide--way5` (accent colour: way1 blue, way2 red, way3 yellow, way4 green, way5 neutral/dark). Lane pills: `<span class="lane lane--prompt|lane--build|lane--ship">PROMPT</span>`. Live-demo badge: `<span class="badge badge--demo">…</span>`. Shared helpers in `base.css` (owned by `shell`): `.slide`, `.slide__inner`, `.two-col` (FR | EN columns), `.card`, `.lane`, `.badge`, `.pill`, `.kbd`, `.code-block` + copy button (`<button class="copy-btn" data-copy-target="ID">`, behaviour in `app.js`), `.reveal` (scroll-reveal, behaviour in `app.js`).
+Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data-time="M:SS" data-dur="seconds" aria-labelledby="sNN-title">` with an `<h2 id="sNN-title">` (title slide uses `<h1>`). Optional classes: `slide--divider` (big way-divider cards), `slide--dark`, `slide--way1` … `slide--way5` (accent colour: way1 blue, way2 red, way3 yellow, way4 green, way5 neutral/dark). Lane pills: `<span class="lane lane--prompt|lane--build|lane--ship">PROMPT</span>`. Live-demo badge: `<span class="badge badge--demo">…</span>`. Shared helpers in `base.css` (owned by `shell`): `.slide`, `.slide__inner`, `.two-col` (EN | FR columns), `.card`, `.lane`, `.badge`, `.pill`, `.kbd`, `.code-block` + copy button (`<button class="copy-btn" data-copy-target="ID">`, behaviour in `app.js`), `.reveal` (scroll-reveal, behaviour in `app.js`).
 
 ### Shared components (contract — implement to this markup)
 - **Pipeline / architecture step-through** (`ways12` implements `diagram.css/js`; `ways345` and others just write the markup):
   ```html
   <figure class="diagram" data-diagram>
-    <ol class="diagram__steps"> <li data-step="1"><span lang="fr">…</span><span lang="en">…</span></li> … </ol>
+    <ol class="diagram__steps"> <li data-step="1"><span lang="en">…</span><span lang="fr">…</span></li> … </ol>
     <svg class="diagram__svg" viewBox="…" role="img" aria-labelledby="…"> … nodes with data-node="ID", edges with data-edge="1" (step number) … </svg>
     <div class="diagram__controls"> (buttons injected by diagram.js: ◀ step / ▶ step / ▶ play) </div>
   </figure>
@@ -53,7 +53,7 @@ Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data
 ## Slide map & timing (45 min talk; `data-time` / `data-dur`)
 | # | id | owner | content (see DECK.md) | time | dur (s) |
 |---|---|---|---|---|---|
-| 1 | title | shell | Prompt. Build. Ship. title, Release 22 | 0:00 | 120 |
+| 1 | title | shell | Prompt. Build. Ship. title, Release 23 | 0:00 | 120 |
 | 2 | question | shell | SI ÇA MARCHE SANS CODE… / IF IT WORKS WITHOUT CODE… | 2:00 | 30 |
 | 3 | menu | shell | Au menu / On the menu | 2:30 | 30 |
 | 4 | why-me | shell | Pourquoi moi? timeline | 3:00 | 60 |

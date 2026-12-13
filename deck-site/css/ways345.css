@@ -54,8 +54,8 @@
   margin: 0; font-size: var(--step-1); font-style: italic; color: var(--muted);
 }
 html[data-lang="both"] .w345-divider__sub > [lang] { display: block; }
-html[data-lang="both"] .w345-divider__sub > [lang="en"]::before { content: none; }
-html[data-lang="both"] .w345-divider__sub > [lang="en"] { font-size: 0.85em; }
+html[data-lang="both"] .w345-divider__sub > [lang="fr"]::before { content: none; }
+html[data-lang="both"] .w345-divider__sub > [lang="fr"] { font-size: 0.85em; }
 
 /* ------------------------------------------------------------------ divider flow art */
 .w345-flow { margin: var(--space-4) 0 0; inline-size: min(100%, 52rem); }
@@ -175,7 +175,7 @@ html[data-lang="both"] .w345-divider__sub > [lang="en"] { font-size: 0.85em; }
 .w345-volet dd { margin: 0; }
 .w345-volet p { margin-block-end: var(--space-2); }
 .w345-volet p:last-child { margin-block-end: 0; }
-html[data-lang="both"] .w345-volet p[lang="en"] { font-size: 0.94em; }
+html[data-lang="both"] .w345-volet p[lang="fr"] { font-size: 0.94em; }
 
 .w345-split {
   display: grid; gap: var(--space-4); align-items: start;
@@ -353,8 +353,8 @@ html[data-lang="both"] .w345-volet p[lang="en"] { font-size: 0.94em; }
 .w345-out__title { font-weight: 700; margin-block-end: var(--space-2); }
 .w345-out__panel p:last-child { margin-block-end: 0; }
 .w345-out__list { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.2rem; }
-html[data-lang="both"] .w345-out__list span[lang="en"] { display: block; font-size: 0.92em; }
-html[data-lang="both"] .w345-out__list span[lang="en"]::before { content: none; }
+html[data-lang="both"] .w345-out__list span[lang="fr"] { display: block; font-size: 0.92em; }
+html[data-lang="both"] .w345-out__list span[lang="fr"]::before { content: none; }
 @media (prefers-reduced-motion: no-preference) {
   .w345-out__panel { animation: w345-fade 0.3s var(--ease-out, ease-out); }
 }
@@ -381,7 +381,7 @@ html[data-lang="both"] .w345-out__list span[lang="en"]::before { content: none; 
 }
 .w345-zero b { font-size: var(--step-4); line-height: 1; color: var(--text); }
 html[data-lang="both"] .w345-zero > [lang] { display: block; }
-html[data-lang="both"] .w345-zero > [lang="en"]::before { content: none; }
+html[data-lang="both"] .w345-zero > [lang="fr"]::before { content: none; }
 
 .w345-audio {
   margin: 0; display: grid; gap: var(--space-3);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr-CA" data-lang="both" data-theme="system">
+<html lang="en-CA" data-lang="both" data-theme="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Prompt. Build. Ship. — Une tâche, cinq façons / One task, five ways. GDG Ottawa · Learn, Build &amp; Jingle 2026.">
+<meta name="description" content="Prompt. Build. Ship. — One task, five ways / Une tâche, cinq façons. GDG Ottawa · Learn, Build &amp; Jingle 2026.">
 <title>Prompt. Build. Ship. — GDG Ottawa 2026</title>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/intro.css">
@@ -25,7 +25,7 @@
 <script defer src="js/finale.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+<a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
 <header class="site-header">
   <a class="brand" href="#s01" aria-label="Prompt. Build. Ship.">
     <svg class="brand__logo" viewBox="0 0 48 24" aria-hidden="true" focusable="false">
@@ -37,12 +37,12 @@
     <span class="brand__text">Prompt. Build. Ship.</span>
   </a>
   <div class="toolbar" role="toolbar" aria-label="Options">
-    <div class="seg" role="group" aria-label="Langue / Language">
-      <button type="button" class="seg__btn" data-set-lang="both" aria-pressed="true">FR+EN</button>
-      <button type="button" class="seg__btn" data-set-lang="fr" aria-pressed="false" lang="fr">FR</button>
+    <div class="seg" role="group" aria-label="Language / Langue">
+      <button type="button" class="seg__btn" data-set-lang="both" aria-pressed="true">EN+FR</button>
       <button type="button" class="seg__btn" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" class="seg__btn" data-set-lang="fr" aria-pressed="false" lang="fr">FR</button>
     </div>
-    <button type="button" class="tool-btn" data-theme-toggle aria-label="Thème / Theme">
+    <button type="button" class="tool-btn" data-theme-toggle aria-label="Theme / Thème">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon icon--system"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon icon--light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon icon--dark"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -50,27 +50,27 @@
     </button>
     <button type="button" class="tool-btn" data-presenter-toggle aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="icon"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3M8 21h8"/><path d="M10 8l5 2.5-5 2.5z" class="icon--fill"/></svg>
-      <span class="tool-btn__label"><span lang="fr">Présenter</span><span lang="en">Present</span></span>
+      <span class="tool-btn__label"><span lang="en">Present</span><span lang="fr">Présenter</span></span>
     </button>
     <button type="button" class="tool-btn" data-help-open command="show-modal" commandfor="help-dialog">
       <span class="kbd" aria-hidden="true">?</span>
-      <span class="visually-hidden"><span lang="fr">Raccourcis clavier</span><span lang="en">Keyboard shortcuts</span></span>
+      <span class="visually-hidden"><span lang="en">Keyboard shortcuts</span><span lang="fr">Raccourcis clavier</span></span>
     </button>
   </div>
   <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
 </header>
-<nav class="rail" aria-label="Diapositives / Slides">
+<nav class="rail" aria-label="Slides / Diapositives">
   <ol class="rail__list" data-rail></ol>
 </nav>
 <div class="presenter-hud" data-presenter-hud hidden>
   <span class="presenter-hud__count" data-hud-count>1 / 28</span>
-  <span class="presenter-hud__timer" data-hud-timer title="Écoulé / Elapsed">0:00</span>
+  <span class="presenter-hud__timer" data-hud-timer title="Elapsed / Écoulé">0:00</span>
   <span class="presenter-hud__plan" data-hud-plan>plan 0:00</span>
   <span class="presenter-hud__delta" data-hud-delta>±0:00</span>
-  <button type="button" class="presenter-hud__btn" data-hud-prev aria-label="Précédente / Previous">◀</button>
-  <button type="button" class="presenter-hud__btn" data-hud-next aria-label="Suivante / Next">▶</button>
-  <button type="button" class="presenter-hud__btn" data-hud-reset aria-label="Réinitialiser le chrono / Reset timer">⟲</button>
-  <button type="button" class="presenter-hud__btn" data-presenter-exit aria-label="Quitter / Exit">✕</button>
+  <button type="button" class="presenter-hud__btn" data-hud-prev aria-label="Previous / Précédente">◀</button>
+  <button type="button" class="presenter-hud__btn" data-hud-next aria-label="Next / Suivante">▶</button>
+  <button type="button" class="presenter-hud__btn" data-hud-reset aria-label="Reset timer / Réinitialiser le chrono">⟲</button>
+  <button type="button" class="presenter-hud__btn" data-presenter-exit aria-label="Exit / Quitter">✕</button>
 </div>
 <main id="main" tabindex="-1">
 <!-- ===== 01-title.html ===== -->
@@ -87,27 +87,27 @@
         <span class="hero__word hero__word--3">Ship.</span>
       </h1>
       <p class="hero__lede bi-stack">
-        <span lang="fr">Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.</span>
         <span lang="en">Five Ways to Build a Gemini-Powered YouTube Summarizer and More.</span>
+        <span lang="fr">Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.</span>
       </p>
       <dl class="hero__meta">
         <div>
           <dt>Date</dt>
-          <dd><span lang="fr">15 décembre 2026 · En ligne</span><span lang="en">December 15, 2026 · Online</span></dd>
+          <dd><span lang="en">December 15, 2026 · Online</span><span lang="fr">15 décembre 2026 · En ligne</span></dd>
         </div>
         <div>
-          <dt><span lang="fr">Conférencier</span><span lang="en">Speaker</span></dt>
+          <dt><span lang="en">Speaker</span><span lang="fr">Conférencier</span></dt>
           <dd>Stacy Véronneau</dd>
         </div>
         <div>
           <dt>Version</dt>
-          <dd><span class="pill">Release 22</span> <code>2026-12-12 19:30</code></dd>
+          <dd><span class="pill">Release 23</span> <code>2026-12-13 07:31</code></dd>
         </div>
       </dl>
       <p class="hero__disclosure">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
-        <span lang="fr">Mention d'IA : Claude et Gemini ont été utilisés pour générer cette présentation.</span>
         <span lang="en">AI Disclosure: Claude and Gemini were used to generate this presentation.</span>
+        <span lang="fr">Mention d'IA : Claude et Gemini ont été utilisés pour générer cette présentation.</span>
       </p>
     </div>
 
@@ -157,22 +157,22 @@
       </svg>
     </figure>
     <h2 id="s02-title" class="question__title bi-stack">
-      <span lang="fr">SI ÇA MARCHE SANS CODE…</span>
       <span lang="en">IF IT WORKS WITHOUT CODE…</span>
+      <span lang="fr">SI ÇA MARCHE SANS CODE…</span>
     </h2>
     <p class="question__answer bi-stack reveal">
-      <span lang="fr">…pourquoi en écrire? La réponse à la fin, en trois questions.</span>
       <span lang="en">…why write any? The answer comes at the end, in three questions.</span>
+      <span lang="fr">…pourquoi en écrire? La réponse à la fin, en trois questions.</span>
     </p>
     <div class="question__teaser">
       <button type="button" class="btn btn--ghost question__hint" aria-expanded="false" aria-controls="s02-qs" data-q-hint>
-        <span lang="fr">Un indice?</span><span lang="en">A hint?</span>
+        <span lang="en">A hint?</span><span lang="fr">Un indice?</span>
       </button>
       <ol class="question__qs" id="s02-qs" data-q-list>
         <li class="question__q question__q--1"><span class="lane lane--prompt">Prompt</span> <span class="question__qm">?</span></li>
         <li class="question__q question__q--2"><span class="lane lane--build">Build</span> <span class="question__qm">?</span></li>
         <li class="question__q question__q--3"><span class="lane lane--ship">Ship</span> <span class="question__qm">?</span></li>
-        <li class="question__q question__q--go"><a href="#s27"><span lang="fr">Réponse : diapo 27 →</span><span lang="en">Answer: slide 27 →</span></a></li>
+        <li class="question__q question__q--go"><a href="#s27"><span lang="en">Answer: slide 27 →</span><span lang="fr">Réponse : diapo 27 →</span></a></li>
       </ol>
     </div>
   </div>
@@ -181,8 +181,8 @@
 <!-- ===== 03-menu.html ===== -->
 <section class="slide slide--menu" id="s03" data-slide="03" data-time="2:30" data-dur="30" aria-labelledby="s03-title">
   <div class="slide__inner menu">
-    <h2 id="s03-title"><span lang="fr">Au menu</span><span lang="en">On the menu</span></h2>
-    <p class="slide__sub"><span lang="fr">À peu près dans cet ordre. À peu près.</span><span lang="en">Roughly in this order. Roughly.</span></p>
+    <h2 id="s03-title"><span lang="en">On the menu</span><span lang="fr">Au menu</span></h2>
+    <p class="slide__sub"><span lang="en">Roughly in this order. Roughly.</span><span lang="fr">À peu près dans cet ordre. À peu près.</span></p>
 
     <div class="menu__track">
       <svg class="menu__road" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -197,7 +197,7 @@
             </span>
             <span class="menu__num" aria-hidden="true">1</span>
             <strong class="menu__name">Intro</strong>
-            <span class="menu__detail bi-stack no-sep"><span lang="fr">Qui parle et pourquoi écouter (un peu)</span><span lang="en">Who's talking and why you should (kinda) listen</span></span>
+            <span class="menu__detail bi-stack no-sep"><span lang="en">Who's talking and why you should (kinda) listen</span><span lang="fr">Qui parle et pourquoi écouter (un peu)</span></span>
           </a>
         </li>
         <li class="menu__stop menu__stop--2 reveal">
@@ -211,8 +211,8 @@
               </svg>
             </span>
             <span class="menu__num" aria-hidden="true">2</span>
-            <strong class="menu__name"><span lang="fr">Une tâche, cinq façons</span><span lang="en">One task, five ways</span></strong>
-            <span class="menu__detail bi-stack no-sep"><span lang="fr">Cloud, local, 100 % local, SaaS, zéro code</span><span lang="en">Cloud, local, 100% local, SaaS, zero code</span></span>
+            <strong class="menu__name"><span lang="en">One task, five ways</span><span lang="fr">Une tâche, cinq façons</span></strong>
+            <span class="menu__detail bi-stack no-sep"><span lang="en">Cloud, local, 100% local, SaaS, zero code</span><span lang="fr">Cloud, local, 100% local, SaaS, zéro code</span></span>
           </a>
         </li>
         <li class="menu__stop menu__stop--3 reveal">
@@ -221,8 +221,8 @@
               <svg viewBox="0 0 48 48" focusable="false"><path d="M24 6v36M24 14h14l4 5-4 5H24M24 26H10l-4 5 4 5h14"/></svg>
             </span>
             <span class="menu__num" aria-hidden="true">3</span>
-            <strong class="menu__name"><span lang="fr">Alors, on code ou pas?</span><span lang="en">So, build it or not?</span></strong>
-            <span class="menu__detail bi-stack no-sep"><span lang="fr"><em>Prompt. Build. Ship</em> — quelle approche, quand, et la suite</span><span lang="en"><em>Prompt. Build. Ship</em> — when each approach wins, and what's next</span></span>
+            <strong class="menu__name"><span lang="en">So, build it or not?</span><span lang="fr">Alors, on code ou pas?</span></strong>
+            <span class="menu__detail bi-stack no-sep"><span lang="en"><em>Prompt. Build. Ship</em> — when each approach wins, and what's next</span><span lang="fr"><em>Prompt. Build. Ship</em> — quelle approche, quand, et la suite</span></span>
           </a>
         </li>
       </ol>
@@ -233,7 +233,7 @@
 <!-- ===== 04-why-me.html ===== -->
 <section class="slide slide--whyme" id="s04" data-slide="04" data-time="3:00" data-dur="60" aria-labelledby="s04-title">
   <div class="slide__inner whyme">
-    <h2 id="s04-title"><span lang="fr">Pourquoi moi?</span><span lang="en">Why me?</span></h2>
+    <h2 id="s04-title"><span lang="en">Why me?</span><span lang="fr">Pourquoi moi?</span></h2>
 
     <div class="whyme__grid">
       <div class="whyme__bio card">
@@ -248,10 +248,10 @@
           </svg>
         </div>
         <h3 class="whyme__name">Stacy Véronneau</h3>
-        <p lang="fr" class="whyme__role">Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique.</p>
         <p lang="en" class="whyme__role">Senior Technical Solutions Advisor &amp; Google Cloud Ambassador (Infra · Security) @ TELUS Digital.</p>
-        <p lang="fr" class="whyme__quip"><em>Survivant de la bulle Dot-com, de la Grande Migration infonuagique et d'une installation d'OS sur 20+ disquettes. Aujourd'hui? Un agent écrit le code.</em></p>
         <p lang="en" class="whyme__quip"><em>Survivor of the Dot-com Bubble, the Great Cloud Migration, and 20+ floppy-disk OS installs. Today? An agent writes the code.</em></p>
+        <p lang="fr" class="whyme__role">Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique.</p>
+        <p lang="fr" class="whyme__quip"><em>Survivant de la bulle Dot-com, de la Grande Migration infonuagique et d'une installation d'OS sur 20+ disquettes. Aujourd'hui? Un agent écrit le code.</em></p>
         <div class="floppies" aria-hidden="true">
           <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
           <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
@@ -264,57 +264,57 @@
 
       <div class="whyme__timeline" data-era-timeline>
         <div class="era-scrub" data-era-scrub hidden>
-          <label for="s04-era-range" class="era-scrub__label"><span lang="fr">Remonter le temps</span><span lang="en">Scrub through time</span></label>
+          <label for="s04-era-range" class="era-scrub__label"><span lang="en">Scrub through time</span><span lang="fr">Remonter le temps</span></label>
           <input type="range" id="s04-era-range" min="0" max="6" step="1" value="6" class="era-scrub__range" data-era-range>
         </div>
         <ol class="eras">
           <li class="era" data-era="0">
             <button type="button" class="era__btn" aria-pressed="false">
               <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4M6 8h5"/></svg>
-              <span class="era__when"><span lang="fr">Milieu '80</span><span lang="en">Mid-80s</span></span>
-              <span class="era__what"><span lang="fr">Accro à la techno</span><span lang="en">Hooked on tech</span></span>
+              <span class="era__when"><span lang="en">Mid-80s</span><span lang="fr">Milieu '80</span></span>
+              <span class="era__what"><span lang="en">Hooked on tech</span><span lang="fr">Accro à la techno</span></span>
             </button>
           </li>
           <li class="era" data-era="1">
             <button type="button" class="era__btn" aria-pressed="false">
               <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
               <span class="era__when">1995</span>
-              <span class="era__what"><span lang="fr">Pro en TI : infra, sécurité, DevOps/Platform Engineering</span><span lang="en">Pro in tech: Infra, Security, DevOps/Platform Engineering</span></span>
+              <span class="era__what"><span lang="en">Pro in tech: Infra, Security, DevOps/Platform Engineering</span><span lang="fr">Pro en TI : infra, sécurité, DevOps/Platform Engineering</span></span>
             </button>
           </li>
           <li class="era" data-era="2">
             <button type="button" class="era__btn" aria-pressed="false">
               <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>
               <span class="era__when">2006</span>
-              <span class="era__what"><span lang="fr">Premiers pas dans le cloud (S3 + EC2, c'est tout)</span><span lang="en">Playing in the cloud (S3 + EC2, that was it)</span></span>
+              <span class="era__what"><span lang="en">Playing in the cloud (S3 + EC2, that was it)</span><span lang="fr">Premiers pas dans le cloud (S3 + EC2, c'est tout)</span></span>
             </button>
           </li>
           <li class="era" data-era="3">
             <button type="button" class="era__btn" aria-pressed="false">
               <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10v4l11 5V5zM14 8a4 4 0 0 1 0 8M6 14l1 6h3l-1-5"/></svg>
               <span class="era__when">2018</span>
-              <span class="era__what"><span lang="fr">Évangéliste Google Cloud</span><span lang="en">Google Cloud Advocate</span></span>
+              <span class="era__what"><span lang="en">Google Cloud Advocate</span><span lang="fr">Évangéliste Google Cloud</span></span>
             </button>
           </li>
           <li class="era" data-era="4">
             <button type="button" class="era__btn" aria-pressed="false">
               <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M13 15.5c1-.3 2-.5 3-.5 2.8 0 5.2 1.5 6 5"/></svg>
               <span class="era__when">Oct. 2020</span>
-              <span class="era__what"><span lang="fr">Organisateur, GDG Cloud Montréal</span><span lang="en">Organizer, GDG Cloud Montréal</span></span>
+              <span class="era__what"><span lang="en">Organizer, GDG Cloud Montréal</span><span lang="fr">Organisateur, GDG Cloud Montréal</span></span>
             </button>
           </li>
           <li class="era" data-era="5">
             <button type="button" class="era__btn" aria-pressed="false">
               <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
               <span class="era__when">2022</span>
-              <span class="era__what"><span lang="fr">Accro à l'IA générative</span><span lang="en">GenAI addict</span></span>
+              <span class="era__what"><span lang="en">GenAI addict</span><span lang="fr">Accro à l'IA générative</span></span>
             </button>
           </li>
           <li class="era" data-era="6">
             <button type="button" class="era__btn" aria-pressed="true">
               <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8M12 6l1 2h2l-1.6 1.3.6 2.2-2-1.3-2 1.3.6-2.2L9 8h2z"/></svg>
               <span class="era__when">2026</span>
-              <span class="era__what"><span lang="fr">GDE (Cloud) et mentor GDG (Est du Canada)</span><span lang="en">GDE (Cloud) &amp; GDG Mentor (Eastern Canada)</span></span>
+              <span class="era__what"><span lang="en">GDE (Cloud) &amp; GDG Mentor (Eastern Canada)</span><span lang="fr">GDE (Cloud) et mentor GDG (Est du Canada)</span></span>
             </button>
           </li>
         </ol>
@@ -349,12 +349,12 @@
       </svg>
     </figure>
     <h2 id="s05-title" class="onetask__title bi-stack">
-      <span lang="fr">UNE TÂCHE. CINQ FAÇONS.</span>
       <span lang="en">ONE TASK. FIVE WAYS.</span>
+      <span lang="fr">UNE TÂCHE. CINQ FAÇONS.</span>
     </h2>
     <p class="onetask__sub bi-stack">
-      <span lang="fr">Même vidéo. Même prompt. Choisissez votre niveau de paresse.</span>
       <span lang="en">Same video. Same prompt. Pick your level of laziness.</span>
+      <span lang="fr">Même vidéo. Même prompt. Choisissez votre niveau de paresse.</span>
     </p>
   </div>
 </section>
@@ -362,35 +362,35 @@
 <!-- ===== 06-five-ways.html ===== -->
 <section class="slide slide--fiveways" id="s06" data-slide="06" data-time="4:05" data-dur="125" aria-labelledby="s06-title">
   <div class="slide__inner fiveways">
-    <h2 id="s06-title"><span lang="fr">Même tâche. Cinq façons.</span><span lang="en">Same task. Five ways.</span></h2>
-    <p class="slide__sub"><span lang="fr">Un lien entre, un résumé sort. Le reste? À vous de voir.</span><span lang="en">Link in, summary out. The rest? Your call.</span></p>
+    <h2 id="s06-title"><span lang="en">Same task. Five ways.</span><span lang="fr">Même tâche. Cinq façons.</span></h2>
+    <p class="slide__sub"><span lang="en">Link in, summary out. The rest? Your call.</span><span lang="fr">Un lien entre, un résumé sort. Le reste? À vous de voir.</span></p>
 
     <ol class="pipe" aria-label="Pipeline">
       <li class="pipe__step pipe__step--link">
         <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-        <strong><span lang="fr">Lien</span><span lang="en">Link</span></strong>
+        <strong><span lang="en">Link</span><span lang="fr">Lien</span></strong>
         <small>YouTube</small>
       </li>
       <li class="pipe__step pipe__step--app">
         <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
         <strong>App</strong>
-        <small><span lang="fr">votre choix</span><span lang="en">your call</span></small>
+        <small><span lang="en">your call</span><span lang="fr">votre choix</span></small>
       </li>
       <li class="pipe__step pipe__step--model">
         <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>
-        <strong><span lang="fr">Modèle</span><span lang="en">Model</span></strong>
+        <strong><span lang="en">Model</span><span lang="fr">Modèle</span></strong>
         <small>Gemini · Gemma</small>
       </li>
       <li class="pipe__step pipe__step--summary">
         <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg>
-        <strong><span lang="fr">Résumé</span><span lang="en">Summary</span></strong>
-        <small><span lang="fr">texte</span><span lang="en">text</span></small>
+        <strong><span lang="en">Summary</span><span lang="fr">Résumé</span></strong>
+        <small><span lang="en">text</span><span lang="fr">texte</span></small>
       </li>
     </ol>
 
     <div class="lane-filter" role="group" aria-labelledby="s06-filter-label" data-lane-filter hidden>
-      <span id="s06-filter-label" class="lane-filter__label"><span lang="fr">Filtrer par voie</span><span lang="en">Filter by lane</span></span>
-      <button type="button" class="lane-filter__btn" data-lane="all" aria-pressed="true"><span lang="fr">Toutes</span><span lang="en">All</span></button>
+      <span id="s06-filter-label" class="lane-filter__label"><span lang="en">Filter by lane</span><span lang="fr">Filtrer par voie</span></span>
+      <button type="button" class="lane-filter__btn" data-lane="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button>
       <button type="button" class="lane-filter__btn" data-lane="prompt" aria-pressed="false"><span class="lane lane--prompt">Prompt</span></button>
       <button type="button" class="lane-filter__btn" data-lane="build" aria-pressed="false"><span class="lane lane--build">Build</span></button>
       <button type="button" class="lane-filter__btn" data-lane="ship" aria-pressed="false"><span class="lane lane--ship">Ship</span></button>
@@ -402,7 +402,7 @@
         <a class="way__link" href="#s07">
           <span class="way__num" aria-hidden="true">1</span>
           <span class="way__lanes"><span class="lane lane--ship">Ship</span></span>
-          <strong class="way__name bi-stack no-sep"><span lang="fr">Tout dans Google Cloud</span><span lang="en">All-in on Google Cloud</span></strong>
+          <strong class="way__name bi-stack no-sep"><span lang="en">All-in on Google Cloud</span><span lang="fr">Tout dans Google Cloud</span></strong>
           <span class="way__stack">Cloud Shell Editor · Cloud Run · Gemini</span>
         </a>
       </li>
@@ -410,7 +410,7 @@
         <a class="way__link" href="#s11">
           <span class="way__num" aria-hidden="true">2</span>
           <span class="way__lanes"><span class="lane lane--build">Build</span></span>
-          <strong class="way__name bi-stack no-sep"><span lang="fr">En local + API Gemini</span><span lang="en">Local + Gemini API</span></strong>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Local + Gemini API</span><span lang="fr">En local + API Gemini</span></strong>
           <span class="way__stack">Antigravity · FastAPI · Gemini API</span>
         </a>
       </li>
@@ -418,7 +418,7 @@
         <a class="way__link" href="#s15">
           <span class="way__num" aria-hidden="true">3</span>
           <span class="way__lanes"><span class="lane lane--build">Build</span></span>
-          <strong class="way__name bi-stack no-sep"><span lang="fr">Tout en local + Gemma 4</span><span lang="en">Fully local + Gemma 4</span></strong>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Fully local + Gemma 4</span><span lang="fr">Tout en local + Gemma 4</span></strong>
           <span class="way__stack">Antigravity · FastAPI · Lemonade · Gemma 4</span>
         </a>
       </li>
@@ -426,7 +426,7 @@
         <a class="way__link" href="#s18">
           <span class="way__num" aria-hidden="true">4</span>
           <span class="way__lanes"><span class="lane lane--prompt">Prompt</span> <span class="lane lane--ship">Ship</span></span>
-          <strong class="way__name bi-stack no-sep"><span lang="fr">SaaS à fond. Let's go!</span><span lang="en">Full SaaS. Let's go!</span></strong>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Full SaaS. Let's go!</span><span lang="fr">SaaS à fond. Let's go!</span></strong>
           <span class="way__stack">AI Studio · Build · Publish</span>
         </a>
       </li>
@@ -434,7 +434,7 @@
         <a class="way__link" href="#s22">
           <span class="way__num" aria-hidden="true">5</span>
           <span class="way__lanes"><span class="lane lane--prompt">Prompt</span></span>
-          <strong class="way__name bi-stack no-sep"><span lang="fr">Pourquoi coder, au fond?</span><span lang="en">Why build it at all?</span></strong>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Why build it at all?</span><span lang="fr">Pourquoi coder, au fond?</span></strong>
           <span class="way__stack">Gemini Notebook</span>
         </a>
       </li>
@@ -442,17 +442,17 @@
 
     <div class="fiveways__foot">
       <p class="fiveways__note no-sep">
-        <span lang="fr"><em>Prompt · Build · Ship</em> : trois questions — réponse à la fin.</span>
         <span lang="en"><em>Prompt · Build · Ship</em>: three questions — answer at the end.</span>
+        <span lang="fr"><em>Prompt · Build · Ship</em> : trois questions — réponse à la fin.</span>
       </p>
 
       <form class="poll card" data-poll aria-labelledby="s06-poll-title">
         <h3 id="s06-poll-title" class="poll__title">
           <span aria-hidden="true">📊</span>
-          <span lang="fr">Sondage : laquelle choisiriez-vous?</span><span lang="en">Poll: which one would you pick?</span>
+          <span lang="en">Poll: which one would you pick?</span><span lang="fr">Sondage : laquelle choisiriez-vous?</span>
         </h3>
         <fieldset class="poll__choices">
-          <legend class="visually-hidden"><span lang="fr">Votre choix</span><span lang="en">Your pick</span></legend>
+          <legend class="visually-hidden"><span lang="en">Your pick</span><span lang="fr">Votre choix</span></legend>
           <label class="poll__choice slide--way1"><input type="radio" name="s06-poll" value="1"><span class="poll__dot" aria-hidden="true"></span>1</label>
           <label class="poll__choice slide--way2"><input type="radio" name="s06-poll" value="2"><span class="poll__dot" aria-hidden="true"></span>2</label>
           <label class="poll__choice slide--way3"><input type="radio" name="s06-poll" value="3"><span class="poll__dot" aria-hidden="true"></span>3</label>
@@ -460,15 +460,15 @@
           <label class="poll__choice slide--way5"><input type="radio" name="s06-poll" value="5"><span class="poll__dot" aria-hidden="true"></span>5</label>
         </fieldset>
         <div class="poll__results" data-poll-results hidden>
-          <p class="poll__results-title"><span lang="fr">Décompte de la salle (mains levées)</span><span lang="en">Room tally (show of hands)</span></p>
+          <p class="poll__results-title"><span lang="en">Room tally (show of hands)</span><span lang="fr">Décompte de la salle (mains levées)</span></p>
           <ol class="poll__bars" data-poll-bars></ol>
           <div class="poll__actions">
-            <button type="button" class="btn btn--ghost poll__reset" data-poll-reset><span lang="fr">Réinitialiser</span><span lang="en">Reset</span></button>
+            <button type="button" class="btn btn--ghost poll__reset" data-poll-reset><span lang="en">Reset</span><span lang="fr">Réinitialiser</span></button>
           </div>
         </div>
         <p class="poll__privacy no-sep">
-          <span lang="fr">Stocké seulement dans ce navigateur (localStorage). Rien n'est envoyé.</span>
           <span lang="en">Stored only in this browser (localStorage). Nothing is sent.</span>
+          <span lang="fr">Stocké seulement dans ce navigateur (localStorage). Rien n'est envoyé.</span>
         </p>
         <p class="poll__status" role="status" data-poll-status></p>
       </form>
@@ -481,19 +481,19 @@
   <div class="slide__inner w12-divider__inner">
     <div class="w12-divider__text">
       <p class="w12-eyebrow">
-        <span lang="fr">Façon 1</span><span lang="en">Way 1</span>
+        <span lang="en">Way 1</span><span lang="fr">Façon 1</span>
         <span class="lane lane--ship">SHIP</span>
       </p>
       <h2 id="s07-title" class="w12-divider__title">
         <span class="w12-bignum" aria-hidden="true">1</span>
         <span class="w12-divider__name bi-stack">
-          <span lang="fr">Tout dans Google Cloud</span>
           <span lang="en">All-in on Google Cloud</span>
+          <span lang="fr">Tout dans Google Cloud</span>
         </span>
       </h2>
       <p class="w12-tagline">
-        <span lang="fr">Le codelab, version terminée</span>
         <span lang="en">The codelab, finished</span>
+        <span lang="fr">Le codelab, version terminée</span>
       </p>
     </div>
     <svg class="w12-art w12-art--cloud" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
@@ -528,12 +528,12 @@
   <div class="slide__inner">
     <header class="w12-head">
       <h2 id="s08-title" class="bi-stack">
-        <span lang="fr">Le codelab en bref</span>
         <span lang="en">The codelab · TL;DR</span>
+        <span lang="fr">Le codelab en bref</span>
       </h2>
       <p class="slide__sub w12-sub">
-        <span lang="fr">Collez un lien YouTube. Gemini s’occupe du reste.</span>
         <span lang="en">Paste a YouTube link. Gemini does the rest.</span>
+        <span lang="fr">Collez un lien YouTube. Gemini s’occupe du reste.</span>
       </p>
     </header>
 
@@ -541,11 +541,11 @@
       <!-- Interactive mock of the codelab app (illustrative, no network) -->
       <figure class="w12-mock" aria-labelledby="s08-mock-cap">
         <figcaption id="s08-mock-cap" class="w12-mock__cap">
-          <span lang="fr">Aperçu de l’interface</span>
           <span lang="en">UI Preview</span>
+          <span lang="fr">Aperçu de l’interface</span>
           <span class="pill w12-mock__pill">
-            <span lang="fr">maquette interactive · aucune requête réseau</span>
             <span lang="en">interactive mock · no network request</span>
+            <span lang="fr">maquette interactive · aucune requête réseau</span>
           </span>
         </figcaption>
         <div class="w12-window">
@@ -560,15 +560,15 @@
             </p>
             <label class="w12-field">
               <span class="w12-field__label">
-                <span lang="fr">Lien YouTube</span>
                 <span lang="en">YouTube link</span>
+                <span lang="fr">Lien YouTube</span>
               </span>
               <input type="url" name="url" id="s08-url" placeholder="youtube.com/watch?v=…" autocomplete="off" spellcheck="false" inputmode="url">
             </label>
             <label class="w12-field">
               <span class="w12-field__label">
-                <span lang="fr">Modèle</span>
                 <span lang="en">Model</span>
+                <span lang="fr">Modèle</span>
               </span>
               <select name="model" id="s08-model-select">
                 <option value="gemini-4-hydrogen" selected>Gemini 4 Hydrogen</option>
@@ -581,8 +581,8 @@
             <button type="submit" class="w12-mock__submit">Summarize</button>
             <div class="w12-mock__out" id="s08-mock-out" hidden>
               <p class="w12-mock__out-label">
-                <span lang="fr">Résumé (illustration seulement)</span>
                 <span lang="en">Summary (illustration only)</span>
+                <span lang="fr">Résumé (illustration seulement)</span>
               </p>
               <div class="w12-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             </div>
@@ -599,24 +599,24 @@
             <path class="w12-ico-sweep" d="M24 24 L24 5 A19 19 0 1 1 7.5 33.5 Z"/>
             <path d="M24 12v12l8 5" class="w12-ico-stroke"/>
           </svg>
-          <p class="w12-key__big"><span lang="fr">≈ 40 minutes</span><span lang="en">~40 minutes</span></p>
-          <p class="w12-key__small"><span lang="fr">Chez vous, à votre rythme</span><span lang="en">At home, at your own pace</span></p>
+          <p class="w12-key__big"><span lang="en">~40 minutes</span><span lang="fr">≈ 40 minutes</span></p>
+          <p class="w12-key__small"><span lang="en">At home, at your own pace</span><span lang="fr">Chez vous, à votre rythme</span></p>
         </li>
         <li class="card w12-key">
           <svg class="w12-key__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
             <rect x="6" y="9" width="36" height="30" rx="5" class="w12-ico-ring"/>
             <path d="M14 20l5 4-5 4M23 29h10" class="w12-ico-stroke"/>
           </svg>
-          <p class="w12-key__big"><span lang="fr">Python + Flask + un soupçon de HTML</span><span lang="en">Python + Flask + a pinch of HTML</span></p>
-          <p class="w12-key__small"><span lang="fr">Tout dans Cloud Shell, rien à installer</span><span lang="en">All in Cloud Shell, nothing to install</span></p>
+          <p class="w12-key__big"><span lang="en">Python + Flask + a pinch of HTML</span><span lang="fr">Python + Flask + un soupçon de HTML</span></p>
+          <p class="w12-key__small"><span lang="en">All in Cloud Shell, nothing to install</span><span lang="fr">Tout dans Cloud Shell, rien à installer</span></p>
         </li>
         <li class="card w12-key">
           <svg class="w12-key__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
             <circle cx="24" cy="24" r="18" class="w12-ico-ring"/>
             <path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36" class="w12-ico-stroke"/>
           </svg>
-          <p class="w12-key__big"><span lang="fr">Une URL en ligne à la fin</span><span lang="en">A live URL at the end</span></p>
-          <p class="w12-key__small"><span lang="fr">Sur Cloud Run, à partager avec vos collègues</span><span lang="en">On Cloud Run, ready to share with colleagues</span></p>
+          <p class="w12-key__big"><span lang="en">A live URL at the end</span><span lang="fr">Une URL en ligne à la fin</span></p>
+          <p class="w12-key__small"><span lang="en">On Cloud Run, ready to share with colleagues</span><span lang="fr">Sur Cloud Run, à partager avec vos collègues</span></p>
         </li>
       </ul>
     </div>
@@ -625,8 +625,8 @@
     <aside class="w12-diff" aria-labelledby="s08-diff-title">
       <p class="w12-diff__title" id="s08-diff-title">
         <span aria-hidden="true">⚠️</span>
-        <span lang="fr">Changez une ligne</span>
         <span lang="en">Change one line</span>
+        <span lang="fr">Changez une ligne</span>
       </p>
       <div class="code-block w12-diff__code">
         <pre><code><del class="w12-del"><span aria-hidden="true">- </span>gemini-2.0-flash-001</del>
@@ -634,13 +634,13 @@
         <button type="button" class="copy-btn" data-copy-target="s08-newmodel"></button>
       </div>
       <p class="w12-diff__note">
-        <span lang="fr">Voir aussi le <a href="../README.md#way-1--all-in-on-google-cloud-the-codelab-finished">README</a> pour les 3 ajustements complets.</span>
         <span lang="en">See the <a href="../README.md#way-1--all-in-on-google-cloud-the-codelab-finished">README</a> for all 3 required edits.</span>
+        <span lang="fr">Voir aussi le <a href="../README.md#way-1--all-in-on-google-cloud-the-codelab-finished">README</a> pour les 3 ajustements complets.</span>
       </p>
       <p class="w12-diff__link">
         <a href="https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer" rel="noopener noreferrer">
-          <span lang="fr">Codelab : build-youtube-summarizer</span>
           <span lang="en">Codelab: build-youtube-summarizer</span>
+          <span lang="fr">Codelab : build-youtube-summarizer</span>
         </a>
       </p>
     </aside>
@@ -653,15 +653,15 @@
     <header class="w12-head">
       <p class="w12-tags">
         <span class="lane lane--ship">Ship@GDG</span>
-        <span class="badge badge--demo"><span lang="fr">DÉMO LIVE</span><span lang="en">LIVE DEMO</span></span>
+        <span class="badge badge--demo"><span lang="en">LIVE DEMO</span><span lang="fr">DÉMO LIVE</span></span>
       </p>
       <h2 id="s09-title">
         <span class="w12-num-chip" aria-hidden="true">1</span>
-        <span class="bi-stack"><span lang="fr">Tout dans Google Cloud</span><span lang="en">All-in on Google Cloud</span></span>
+        <span class="bi-stack"><span lang="en">All-in on Google Cloud</span><span lang="fr">Tout dans Google Cloud</span></span>
       </h2>
       <p class="slide__sub w12-sub">
-        <span lang="fr">Le codelab, version terminée</span>
         <span lang="en">The codelab, finished</span>
+        <span lang="fr">Le codelab, version terminée</span>
       </p>
     </header>
 
@@ -683,26 +683,26 @@
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true">📝</span>
-        <strong class="pipeline__name"><span lang="fr">Résumé</span><span lang="en">Summary</span></strong>
+        <strong class="pipeline__name"><span lang="en">Summary</span><span lang="fr">Résumé</span></strong>
         <code class="pipeline__meta">*.run.app</code>
       </li>
     </ol>
 
     <div class="w12-cards">
       <article class="card w12-card w12-card--pitch">
-        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">💡</span> <span lang="fr">En bref</span><span lang="en">The pitch</span></h3>
-        <p lang="fr">Juste un navigateur. Cloud Shell Editor pour coder, Cloud Run pour héberger, et Gemini regarde la vidéo à votre place.</p>
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">💡</span> <span lang="en">The pitch</span><span lang="fr">En bref</span></h3>
         <p lang="en">Browser only. Cloud Shell Editor to code, Cloud Run to serve, Gemini watches the video for you.</p>
+        <p lang="fr">Juste un navigateur. Cloud Shell Editor pour coder, Cloud Run pour héberger, et Gemini regarde la vidéo à votre place.</p>
       </article>
       <article class="card w12-card w12-card--great">
-        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">✅</span> <span lang="fr">Idéal pour</span><span lang="en">Great for</span></h3>
-        <p lang="fr">Une URL publique à partager, rien à installer, les accès et la sécurité de Google Cloud inclus.</p>
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">✅</span> <span lang="en">Great for</span><span lang="fr">Idéal pour</span></h3>
         <p lang="en">A shareable public URL, nothing to install, Google Cloud access control and security baked in.</p>
+        <p lang="fr">Une URL publique à partager, rien à installer, les accès et la sécurité de Google Cloud inclus.</p>
       </article>
       <article class="card w12-card w12-card--catch">
-        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">⚠️</span> <span lang="fr">Le hic</span><span lang="en">The catch</span></h3>
-        <p lang="fr">Il faut un projet avec la facturation activée. Et pensez à tout supprimer après la démo.</p>
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">⚠️</span> <span lang="en">The catch</span><span lang="fr">Le hic</span></h3>
         <p lang="en">Needs a project with billing. And remember to delete everything after the demo.</p>
+        <p lang="fr">Il faut un projet avec la facturation activée. Et pensez à tout supprimer après la démo.</p>
       </article>
     </div>
 
@@ -714,20 +714,20 @@
     <figure class="diagram" data-diagram id="s09-arch">
       <figcaption>
         <span aria-hidden="true">🧭</span>
-        <span lang="fr">Architecture — étape par étape</span>
         <span lang="en">Architecture — step by step</span>
+        <span lang="fr">Architecture — étape par étape</span>
       </figcaption>
       <svg class="diagram__svg" viewBox="0 0 1000 450" role="img" aria-labelledby="s09-arch-t s09-arch-d">
-        <title id="s09-arch-t">Architecture · Façon 1 / Way 1</title>
-        <desc id="s09-arch-d">Navigateur → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run. Browser → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run.</desc>
+        <title id="s09-arch-t">Architecture · Way 1 / Façon 1</title>
+        <desc id="s09-arch-d">Browser → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run. Navigateur → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run.</desc>
 
-        <g class="dg-zone dg-zone--neutral"><rect x="8" y="50" width="194" height="170" rx="14"/><text class="dg-zone__title" x="20" y="72">Navigateur · Browser</text></g>
+        <g class="dg-zone dg-zone--neutral"><rect x="8" y="50" width="194" height="170" rx="14"/><text class="dg-zone__title" x="20" y="72">Browser · Navigateur</text></g>
         <g class="dg-zone dg-zone--blue"><rect x="240" y="10" width="545" height="430" rx="16"/><text class="dg-zone__title" x="256" y="34">Google Cloud</text></g>
         <g class="dg-zone dg-zone--neutral"><rect x="822" y="50" width="170" height="170" rx="14"/><text class="dg-zone__title" x="834" y="72">Internet</text></g>
 
         <g class="dg-node" data-node="f"><rect x="20" y="95" width="170" height="95" rx="10"/>
-          <text class="dg-t" x="105" y="120">Formulaire web</text><text class="dg-t" x="105" y="138">Web form</text>
-          <text class="dg-s" x="105" y="166">lien YouTube + prompt</text></g>
+          <text class="dg-t" x="105" y="120">Web form</text><text class="dg-t" x="105" y="138">Formulaire web</text>
+          <text class="dg-s" x="105" y="166">YouTube link + prompt</text></g>
         <g class="dg-node" data-node="cr"><rect x="270" y="80" width="210" height="110" rx="10"/>
           <text class="dg-t" x="375" y="110">Cloud Run</text>
           <text class="dg-s" x="375" y="135">Flask · app.py · /summarize</text>
@@ -738,7 +738,7 @@
           <text class="dg-s" x="660" y="156">location: global</text></g>
         <g class="dg-node" data-node="yt"><rect x="840" y="95" width="135" height="95" rx="10"/>
           <text class="dg-t" x="907" y="130">YouTube</text>
-          <text class="dg-s" x="907" y="155">vidéo · video</text></g>
+          <text class="dg-s" x="907" y="155">video · vidéo</text></g>
         <g class="dg-node" data-node="cs"><rect x="270" y="310" width="210" height="100" rx="10"/>
           <text class="dg-t" x="375" y="338">Cloud Shell Editor</text>
           <text class="dg-s" x="375" y="362">gcloud run deploy</text>
@@ -746,7 +746,7 @@
         <g class="dg-node" data-node="cb"><rect x="560" y="310" width="200" height="100" rx="10"/>
           <text class="dg-t" x="660" y="338">Cloud Build</text>
           <text class="dg-s" x="660" y="362">buildpacks</text>
-          <text class="dg-s" x="660" y="381">sans / no Dockerfile</text></g>
+          <text class="dg-s" x="660" y="381">no / sans Dockerfile</text></g>
 
         <g class="dg-edge" data-edge="1"><path class="dg-line" d="M190 120H260"/><path class="dg-head" d="M270 120l-10 -5v10z"/>
           <g class="dg-badge"><circle cx="230" cy="120" r="9"/><text x="230" y="120">1</text></g></g>
@@ -764,13 +764,13 @@
           <g class="dg-badge"><circle cx="518" cy="250" r="9"/><text x="518" y="250">B</text></g></g>
       </svg>
       <ol class="diagram__steps">
-        <li data-step="1" data-nodes="f cr"><span lang="fr">Le formulaire envoie le lien et le prompt (<code>POST /summarize</code>).</span><span lang="en">The form posts the link and the prompt (<code>POST /summarize</code>).</span></li>
-        <li data-step="2" data-nodes="cr ap"><span lang="fr">Flask passe le lien à Gemini comme une vidéo.</span><span lang="en">Flask hands the link to Gemini as a video part.</span></li>
-        <li data-step="3" data-nodes="ap yt"><span lang="fr">Gemini va chercher la vidéo : il voit les images, il entend le son.</span><span lang="en">Gemini fetches the video: it sees the frames and hears the audio.</span></li>
-        <li data-step="4" data-nodes="ap cr"><span lang="fr">Le résumé revient à Flask.</span><span lang="en">The summary comes back to Flask.</span></li>
-        <li data-step="5" data-nodes="cr f"><span lang="fr">Flask affiche le résumé dans la page.</span><span lang="en">Flask renders the summary in the page.</span></li>
-        <li data-step="A" data-nodes="cs cb"><span lang="fr">Déploiement : une seule commande dans Cloud Shell.</span><span lang="en">Deploy: one command from Cloud Shell.</span></li>
-        <li data-step="B" data-nodes="cb cr"><span lang="fr">Cloud Build bâtit le conteneur, Cloud Run le sert.</span><span lang="en">Cloud Build builds the container, Cloud Run serves it.</span></li>
+        <li data-step="1" data-nodes="f cr"><span lang="en">The form posts the link and the prompt (<code>POST /summarize</code>).</span><span lang="fr">Le formulaire envoie le lien et le prompt (<code>POST /summarize</code>).</span></li>
+        <li data-step="2" data-nodes="cr ap"><span lang="en">Flask hands the link to Gemini as a video part.</span><span lang="fr">Flask passe le lien à Gemini comme une vidéo.</span></li>
+        <li data-step="3" data-nodes="ap yt"><span lang="en">Gemini fetches the video: it sees the frames and hears the audio.</span><span lang="fr">Gemini va chercher la vidéo : il voit les images, il entend le son.</span></li>
+        <li data-step="4" data-nodes="ap cr"><span lang="en">The summary comes back to Flask.</span><span lang="fr">Le résumé revient à Flask.</span></li>
+        <li data-step="5" data-nodes="cr f"><span lang="en">Flask renders the summary in the page.</span><span lang="fr">Flask affiche le résumé dans la page.</span></li>
+        <li data-step="A" data-nodes="cs cb"><span lang="en">Deploy: one command from Cloud Shell.</span><span lang="fr">Déploiement : une seule commande dans Cloud Shell.</span></li>
+        <li data-step="B" data-nodes="cb cr"><span lang="en">Cloud Build builds the container, Cloud Run serves it.</span><span lang="fr">Cloud Build bâtit le conteneur, Cloud Run le sert.</span></li>
       </ol>
       <div class="diagram__controls"></div>
     </figure>
@@ -782,13 +782,13 @@
   <div class="slide__inner">
     <header class="w12-head">
       <h2 id="s10-title" class="bi-stack">
-        <span lang="fr">Le pointage</span>
         <span lang="en">The scorecard</span>
+        <span lang="fr">Le pointage</span>
       </h2>
       <p class="slide__sub w12-sub">
-        <span class="pill"><span lang="fr">Façon 1 sur 5</span><span lang="en">Way 1 of 5</span></span>
-        <span lang="fr">On remplit au fur et à mesure.</span>
+        <span class="pill"><span lang="en">Way 1 of 5</span><span lang="fr">Façon 1 sur 5</span></span>
         <span lang="en">Filling it in as we go.</span>
+        <span lang="fr">On remplit au fur et à mesure.</span>
       </p>
     </header>
     <div class="scorecard" data-upto="1"></div>
@@ -800,19 +800,19 @@
   <div class="slide__inner w12-divider__inner">
     <div class="w12-divider__text">
       <p class="w12-eyebrow">
-        <span lang="fr">Façon 2</span><span lang="en">Way 2</span>
+        <span lang="en">Way 2</span><span lang="fr">Façon 2</span>
         <span class="lane lane--build">BUILD</span>
       </p>
       <h2 id="s11-title" class="w12-divider__title">
         <span class="w12-bignum" aria-hidden="true">2</span>
         <span class="w12-divider__name bi-stack">
-          <span lang="fr">En local + API Gemini</span>
           <span lang="en">Local + Gemini API</span>
+          <span lang="fr">En local + API Gemini</span>
         </span>
       </h2>
       <p class="w12-tagline">
-        <span lang="fr">Code dans Antigravity, modèle chez Google</span>
         <span lang="en">Code in Antigravity, model at Google</span>
+        <span lang="fr">Code dans Antigravity, modèle chez Google</span>
       </p>
     </div>
     <svg class="w12-art w12-art--laptop" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
@@ -849,48 +849,32 @@
     <header class="w12-head">
       <p class="w12-tags"><span class="lane lane--build">Build@GDG</span></p>
       <h2 id="s12-title" class="bi-stack">
-        <span lang="fr">Le prompt, c’est le code</span>
         <span lang="en">The prompt is the code</span>
+        <span lang="fr">Le prompt, c’est le code</span>
       </h2>
       <p class="slide__sub w12-sub">
-        <span lang="fr">Ce que j’ai demandé à l’agent d’Antigravity (façons 2 et 3).</span>
         <span lang="en">What I asked the Antigravity agent (ways 2 and 3).</span>
+        <span lang="fr">Ce que j’ai demandé à l’agent d’Antigravity (façons 2 et 3).</span>
       </p>
     </header>
 
     <div class="w12-prompt" data-prompt-root>
       <div class="w12-decisions" role="group" aria-labelledby="s12-dec-label">
         <p class="w12-decisions__label" id="s12-dec-label">
-          <span lang="fr">Les décisions, ligne par ligne</span>
           <span lang="en">The decisions, line by line</span>
+          <span lang="fr">Les décisions, ligne par ligne</span>
         </p>
-        <button type="button" class="w12-decision" data-line="0" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">✦</span><span class="w12-decision__t"><span lang="fr">Stack : Python + FastAPI, en local</span><span lang="en">Stack: Python + FastAPI, local</span></span></button>
-        <button type="button" class="w12-decision" data-line="1" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">1</span><span class="w12-decision__t"><span lang="fr">Entrées : YouTube OU MP4</span><span lang="en">Inputs: YouTube OR MP4</span></span></button>
-        <button type="button" class="w12-decision" data-line="2" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">2</span><span class="w12-decision__t"><span lang="fr">Cloud ou local : Gemini 4 OU Gemma 4</span><span lang="en">Cloud or local: Gemini 4 OR Gemma 4</span></span></button>
-        <button type="button" class="w12-decision" data-line="3" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">3</span><span class="w12-decision__t"><span lang="fr">Sortie structurée</span><span lang="en">Structured output</span></span></button>
-        <button type="button" class="w12-decision" data-line="4" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">4</span><span class="w12-decision__t"><span lang="fr">Transparence : voir la transcription</span><span lang="en">Transparency: see the transcript</span></span></button>
-        <button type="button" class="w12-decision" data-line="5" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">5</span><span class="w12-decision__t"><span lang="fr">Sécurité : aucune clé dans le code</span><span lang="en">Security: no key in the code</span></span></button>
-        <button type="button" class="w12-decision" data-line="6" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">6</span><span class="w12-decision__t"><span lang="fr">Sans paroles : images clés</span><span lang="en">No speech: keyframes</span></span></button>
-        <button type="button" class="w12-decision" data-line="7" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">?</span><span class="w12-decision__t"><span lang="fr">Le plan avant le code</span><span lang="en">The plan before the code</span></span></button>
+        <button type="button" class="w12-decision" data-line="0" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">✦</span><span class="w12-decision__t"><span lang="en">Stack: Python + FastAPI, local</span><span lang="fr">Stack : Python + FastAPI, en local</span></span></button>
+        <button type="button" class="w12-decision" data-line="1" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">1</span><span class="w12-decision__t"><span lang="en">Inputs: YouTube OR MP4</span><span lang="fr">Entrées : YouTube OU MP4</span></span></button>
+        <button type="button" class="w12-decision" data-line="2" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">2</span><span class="w12-decision__t"><span lang="en">Cloud or local: Gemini 4 OR Gemma 4</span><span lang="fr">Cloud ou local : Gemini 4 OU Gemma 4</span></span></button>
+        <button type="button" class="w12-decision" data-line="3" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">3</span><span class="w12-decision__t"><span lang="en">Structured output</span><span lang="fr">Sortie structurée</span></span></button>
+        <button type="button" class="w12-decision" data-line="4" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">4</span><span class="w12-decision__t"><span lang="en">Transparency: see the transcript</span><span lang="fr">Transparence : voir la transcription</span></span></button>
+        <button type="button" class="w12-decision" data-line="5" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">5</span><span class="w12-decision__t"><span lang="en">Security: no key in the code</span><span lang="fr">Sécurité : aucune clé dans le code</span></span></button>
+        <button type="button" class="w12-decision" data-line="6" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">6</span><span class="w12-decision__t"><span lang="en">No speech: keyframes</span><span lang="fr">Sans paroles : images clés</span></span></button>
+        <button type="button" class="w12-decision" data-line="7" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">?</span><span class="w12-decision__t"><span lang="en">The plan before the code</span><span lang="fr">Le plan avant le code</span></span></button>
       </div>
 
       <div class="two-col w12-prompts">
-        <div lang="fr" class="w12-prompt__col">
-          <h3 class="w12-prompt__h">Prompt (FR)</h3>
-          <div class="code-block w12-prompt__code">
-            <pre><code id="s12-prompt-fr"><span class="w12-pl" data-pl="0">Bâtis une app web locale en Python (FastAPI) qui résume une vidéo.</span>
-
-<span class="w12-pl" data-pl="1">1. Deux entrées : un lien YouTube (récupère les sous-titres) OU un fichier MP4 (transcris l’audio sur la machine avec faster-whisper).</span>
-<span class="w12-pl" data-pl="2">2. Modèle au choix : Gemini 4 (Hydrogen, Neon, Argon ou Carbon) OU Gemma 4 en local via Lemonade.</span>
-<span class="w12-pl" data-pl="3">3. Sortie : sommaire exécutif, points clés, plus un champ « contexte » optionnel.</span>
-<span class="w12-pl" data-pl="4">4. Un bouton pour voir la transcription envoyée au modèle.</span>
-<span class="w12-pl" data-pl="5">5. La clé API ne figure jamais dans le code.</span>
-<span class="w12-pl" data-pl="6">6. Sans paroles : envoie des images clés.</span>
-
-<span class="w12-pl" data-pl="7">Avant de coder, montre-moi ton plan.</span></code></pre>
-            <button type="button" class="copy-btn" data-copy-target="s12-prompt-fr"></button>
-          </div>
-        </div>
         <div lang="en" class="w12-prompt__col">
           <h3 class="w12-prompt__h">Prompt (EN)</h3>
           <div class="code-block w12-prompt__code">
@@ -907,6 +891,22 @@
             <button type="button" class="copy-btn" data-copy-target="s12-prompt-en"></button>
           </div>
         </div>
+        <div lang="fr" class="w12-prompt__col">
+          <h3 class="w12-prompt__h">Prompt (FR)</h3>
+          <div class="code-block w12-prompt__code">
+            <pre><code id="s12-prompt-fr"><span class="w12-pl" data-pl="0">Bâtis une app web locale en Python (FastAPI) qui résume une vidéo.</span>
+
+<span class="w12-pl" data-pl="1">1. Deux entrées : un lien YouTube (récupère les sous-titres) OU un fichier MP4 (transcris l’audio sur la machine avec faster-whisper).</span>
+<span class="w12-pl" data-pl="2">2. Modèle au choix : Gemini 4 (Hydrogen, Neon, Argon ou Carbon) OU Gemma 4 en local via Lemonade.</span>
+<span class="w12-pl" data-pl="3">3. Sortie : sommaire exécutif, points clés, plus un champ « contexte » optionnel.</span>
+<span class="w12-pl" data-pl="4">4. Un bouton pour voir la transcription envoyée au modèle.</span>
+<span class="w12-pl" data-pl="5">5. La clé API ne figure jamais dans le code.</span>
+<span class="w12-pl" data-pl="6">6. Sans paroles : envoie des images clés.</span>
+
+<span class="w12-pl" data-pl="7">Avant de coder, montre-moi ton plan.</span></code></pre>
+            <button type="button" class="copy-btn" data-copy-target="s12-prompt-fr"></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -915,9 +915,9 @@
         <path d="M20 5a11 11 0 0 0-6 20v5h12v-5a11 11 0 0 0-6-20z" class="w12-ico-ring"/>
         <path d="M15 34h10" class="w12-ico-stroke"/>
       </svg>
-      <p id="s12-tip-t" class="w12-tip__t"><span lang="fr">Astuce</span><span lang="en">Tip</span></p>
-      <p lang="fr">Lisez le plan de l’agent avant de dire oui. C’est là que se décident « regarder ou lire » et « cloud ou local ».</p>
+      <p id="s12-tip-t" class="w12-tip__t"><span lang="en">Tip</span><span lang="fr">Astuce</span></p>
       <p lang="en">Read the agent’s plan before you say yes. That’s where "watch or read" and "cloud or local" get decided.</p>
+      <p lang="fr">Lisez le plan de l’agent avant de dire oui. C’est là que se décident « regarder ou lire » et « cloud ou local ».</p>
     </aside>
   </div>
 </section>
@@ -932,15 +932,15 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="w12-wifi__ico"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.5"/></svg>
           Wi-Fi ON
         </span>
-        <span class="badge badge--demo"><span lang="fr">DÉMO LIVE</span><span lang="en">LIVE DEMO</span></span>
+        <span class="badge badge--demo"><span lang="en">LIVE DEMO</span><span lang="fr">DÉMO LIVE</span></span>
       </p>
       <h2 id="s13-title">
         <span class="w12-num-chip" aria-hidden="true">2</span>
-        <span class="bi-stack"><span lang="fr">En local + API Gemini</span><span lang="en">Local + Gemini API</span></span>
+        <span class="bi-stack"><span lang="en">Local + Gemini API</span><span lang="fr">En local + API Gemini</span></span>
       </h2>
       <p class="slide__sub w12-sub">
-        <span lang="fr">Code dans Antigravity, modèle chez Google</span>
         <span lang="en">Code in Antigravity, model at Google</span>
+        <span lang="fr">Code dans Antigravity, modèle chez Google</span>
       </p>
     </header>
 
@@ -948,7 +948,7 @@
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true">🎞</span>
         <strong class="pipeline__name">YouTube · clip.mp4</strong>
-        <span class="pipeline__meta"><span lang="fr">URL ou fichier</span><span lang="en">URL or file</span></span>
+        <span class="pipeline__meta"><span lang="en">URL or file</span><span lang="fr">URL ou fichier</span></span>
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true">📝</span>
@@ -958,30 +958,30 @@
       <li class="pipeline__stage pipeline__stage--accent">
         <span class="pipeline__icon" aria-hidden="true">✦</span>
         <strong class="pipeline__name">Gemini API</strong>
-        <span class="pipeline__meta"><span lang="fr">4 modèles</span><span lang="en">4 models</span></span>
+        <span class="pipeline__meta"><span lang="en">4 models</span><span lang="fr">4 modèles</span></span>
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true">💻</span>
-        <strong class="pipeline__name"><span lang="fr">Résumé</span><span lang="en">Summary</span></strong>
+        <strong class="pipeline__name"><span lang="en">Summary</span><span lang="fr">Résumé</span></strong>
         <span class="pipeline__meta">Machine</span>
       </li>
     </ol>
 
     <div class="w12-cards">
       <article class="card w12-card w12-card--pitch">
-        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">💡</span> <span lang="fr">En bref</span><span lang="en">The pitch</span></h3>
-        <p lang="fr">Code local, modèle dans le cloud. Lien YouTube ou fichier local : l’app en tire une transcription pour Gemini.</p>
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">💡</span> <span lang="en">The pitch</span><span lang="fr">En bref</span></h3>
         <p lang="en">Local code, model in the cloud. YouTube link or local file: the app turns it into a transcript for Gemini.</p>
+        <p lang="fr">Code local, modèle dans le cloud. Lien YouTube ou fichier local : l’app en tire une transcription pour Gemini.</p>
       </article>
       <article class="card w12-card w12-card--great">
-        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">✅</span> <span lang="fr">Idéal pour</span><span lang="en">Great for</span></h3>
-        <p lang="fr">Itérer et déboguer en local avec la puissance de Gemini. Hydrogen, Neon, Argon ou Carbon d’un clic (Neon, Argon, Carbon : clé payante).</p>
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">✅</span> <span lang="en">Great for</span><span lang="fr">Idéal pour</span></h3>
         <p lang="en">Iterating and debugging locally with Gemini’s horsepower. Hydrogen, Neon, Argon or Carbon in one click (Neon, Argon, Carbon: paid key).</p>
+        <p lang="fr">Itérer et déboguer en local avec la puissance de Gemini. Hydrogen, Neon, Argon ou Carbon d’un clic (Neon, Argon, Carbon : clé payante).</p>
       </article>
       <article class="card w12-card w12-card--catch">
-        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">⚠️</span> <span lang="fr">Le hic</span><span lang="en">The catch</span></h3>
-        <p lang="fr">La transcription part chez Google et chaque requête coûte des jetons. Gemini lit le texte; l’écran, seulement si la vidéo est muette.</p>
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">⚠️</span> <span lang="en">The catch</span><span lang="fr">Le hic</span></h3>
         <p lang="en">The transcript goes to Google, and every request costs tokens. Gemini reads the text; the screen only if the video is silent.</p>
+        <p lang="fr">La transcription part chez Google et chaque requête coûte des jetons. Gemini lit le texte; l’écran, seulement si la vidéo est muette.</p>
       </article>
     </div>
 
@@ -994,10 +994,10 @@
     <div class="w12-models">
       <fieldset class="w12-models__set">
         <legend class="w12-models__legend">
-          <span lang="fr">Modèles Gemini 4</span><span lang="en">Gemini 4 models</span>
+          <span lang="en">Gemini 4 models</span><span lang="fr">Modèles Gemini 4</span>
           <small class="w12-models__note">
-            <span lang="fr">dans l’app, niveau de réflexion « medium » par défaut</span>
             <span lang="en">in the app, "medium" thinking level by default</span>
+            <span lang="fr">dans l’app, niveau de réflexion « medium » par défaut</span>
           </small>
         </legend>
         <div class="w12-models__tiles">
@@ -1014,22 +1014,22 @@
       <div class="w12-models__panels">
         <div class="w12-model" id="s13-m-hydrogen">
           <code class="w12-model__id">gemini-4-hydrogen</code>
-          <p class="w12-model__line"><span lang="fr">rapide</span><span lang="en">fast</span></p>
+          <p class="w12-model__line"><span lang="en">fast</span><span lang="fr">rapide</span></p>
         </div>
         <div class="w12-model" id="s13-m-neon">
           <code class="w12-model__id">gemini-4-neon</code>
-          <p class="w12-model__line"><span lang="fr">quasi-Carbon à la vitesse Hydrogen</span><span lang="en">near-Carbon at Hydrogen speed</span></p>
-          <span class="pill w12-model__paid"><span lang="fr">clé payante</span><span lang="en">paid key</span></span>
+          <p class="w12-model__line"><span lang="en">near-Carbon at Hydrogen speed</span><span lang="fr">quasi-Carbon à la vitesse Hydrogen</span></p>
+          <span class="pill w12-model__paid"><span lang="en">paid key</span><span lang="fr">clé payante</span></span>
         </div>
         <div class="w12-model" id="s13-m-argon">
           <code class="w12-model__id">gemini-4-argon</code>
-          <p class="w12-model__line"><span lang="fr">raisonnement</span><span lang="en">deep reasoning</span></p>
-          <span class="pill w12-model__paid"><span lang="fr">clé payante</span><span lang="en">paid key</span></span>
+          <p class="w12-model__line"><span lang="en">deep reasoning</span><span lang="fr">raisonnement</span></p>
+          <span class="pill w12-model__paid"><span lang="en">paid key</span><span lang="fr">clé payante</span></span>
         </div>
         <div class="w12-model" id="s13-m-carbon">
           <code class="w12-model__id">gemini-4-carbon</code>
-          <p class="w12-model__line"><span lang="fr">frontière</span><span lang="en">frontier</span></p>
-          <span class="pill w12-model__paid"><span lang="fr">clé payante</span><span lang="en">paid key</span></span>
+          <p class="w12-model__line"><span lang="en">frontier</span><span lang="fr">frontière</span></p>
+          <span class="pill w12-model__paid"><span lang="en">paid key</span><span lang="fr">clé payante</span></span>
         </div>
       </div>
     </div>
@@ -1037,12 +1037,12 @@
     <figure class="diagram" data-diagram id="s13-arch">
       <figcaption>
         <span aria-hidden="true">🧭</span>
-        <span lang="fr">Architecture — étape par étape</span>
         <span lang="en">Architecture — step by step</span>
+        <span lang="fr">Architecture — étape par étape</span>
       </figcaption>
       <svg class="diagram__svg" viewBox="0 0 1000 520" role="img" aria-labelledby="s13-arch-t s13-arch-d">
-        <title id="s13-arch-t">Architecture · Façon 2 / Way 2</title>
-        <desc id="s13-arch-d">Machine (Wi-Fi ON) : navigateur et FastAPI (youtube_service, transcription_service, llm_service, .env) → YouTube et Gemini API. Laptop (Wi-Fi ON): browser and FastAPI (youtube_service, transcription_service, llm_service, .env) → YouTube and Gemini API.</desc>
+        <title id="s13-arch-t">Architecture · Way 2 / Façon 2</title>
+        <desc id="s13-arch-d">Machine (Wi-Fi ON): browser and FastAPI (youtube_service, transcription_service, llm_service, .env) → YouTube and Gemini API. Machine (Wi-Fi ON) : navigateur et FastAPI (youtube_service, transcription_service, llm_service, .env) → YouTube et Gemini API.</desc>
 
         <g class="dg-zone dg-zone--red"><rect x="10" y="10" width="620" height="500" rx="16"/><text class="dg-zone__title" x="26" y="34">Machine — Wi-Fi ON</text></g>
         <g class="dg-zone dg-zone--plain"><rect x="255" y="45" width="360" height="450" rx="14"/><text class="dg-zone__title" x="270" y="68">FastAPI + uvicorn · python run.py</text></g>
@@ -1050,11 +1050,11 @@
         <g class="dg-zone dg-zone--neutral"><rect x="680" y="260" width="305" height="170" rx="14"/><text class="dg-zone__title" x="694" y="282">Google</text></g>
 
         <g class="dg-node" data-node="ui"><rect x="30" y="60" width="200" height="85" rx="10"/>
-          <text class="dg-t" x="130" y="92">Navigateur · Browser</text>
+          <text class="dg-t" x="130" y="92">Browser · Navigateur</text>
           <text class="dg-s" x="130" y="118">HTML + JS · localhost:8000</text></g>
         <g class="dg-node" data-node="mp4"><rect x="30" y="390" width="200" height="80" rx="10"/>
           <text class="dg-t" x="130" y="422">clip.mp4</text>
-          <text class="dg-s" x="130" y="446">fichier local · local file</text></g>
+          <text class="dg-s" x="130" y="446">local file · fichier local</text></g>
         <g class="dg-node" data-node="ys"><rect x="285" y="85" width="300" height="78" rx="10"/>
           <text class="dg-t" x="435" y="115">youtube_service</text>
           <text class="dg-s" x="435" y="140">youtube-transcript-api · yt-dlp</text></g>
@@ -1063,14 +1063,14 @@
           <text class="dg-s" x="435" y="250">faster-whisper · PyAV + Pillow</text></g>
         <g class="dg-node" data-node="ls"><rect x="285" y="305" width="300" height="100" rx="10"/>
           <text class="dg-t" x="435" y="333">llm_service</text>
-          <text class="dg-s" x="435" y="358">prompt structuré · structured prompt</text>
+          <text class="dg-s" x="435" y="358">structured prompt · prompt structuré</text>
           <text class="dg-s" x="435" y="380">google-genai</text></g>
         <g class="dg-node" data-node="env"><rect x="285" y="432" width="300" height="46" rx="10"/>
           <text class="dg-s" x="435" y="460">.env → GEMINI_API_KEY</text></g>
         <g class="dg-node" data-node="yt"><rect x="700" y="78" width="265" height="100" rx="10"/>
           <text class="dg-t" x="832" y="106">YouTube</text>
-          <text class="dg-s" x="832" y="132">titre · sous-titres · audio</text>
-          <text class="dg-s" x="832" y="153">title · captions · audio</text></g>
+          <text class="dg-s" x="832" y="132">title · captions · audio</text>
+          <text class="dg-s" x="832" y="153">titre · sous-titres · audio</text></g>
         <g class="dg-node" data-node="ga"><rect x="700" y="300" width="265" height="100" rx="10"/>
           <text class="dg-t" x="832" y="330">Gemini API</text>
           <text class="dg-s" x="832" y="355">Gemini 4 Hydrogen · Neon</text>
@@ -1096,13 +1096,13 @@
           <g class="dg-badge"><circle cx="235" cy="355" r="9"/><text x="235" y="355">7</text></g></g>
       </svg>
       <ol class="diagram__steps">
-        <li data-step="1" data-nodes="ui ys"><span lang="fr">Un lien YouTube ou un fichier part vers l’app (<code>/api/summarize/stream</code>).</span><span lang="en">A YouTube link or a file goes to the app (<code>/api/summarize/stream</code>).</span></li>
-        <li data-step="2" data-nodes="ys yt"><span lang="fr">L’app récupère le titre et les sous-titres; sinon, l’audio.</span><span lang="en">The app fetches the title and captions; failing that, the audio.</span></li>
-        <li data-step="3" data-nodes="ys ts"><span lang="fr">Sans sous-titres : Whisper transcrit. Sans paroles : 8 images clés.</span><span lang="en">No captions: Whisper transcribes. No speech: 8 keyframes.</span></li>
-        <li data-step="4" data-nodes="ts ls"><span lang="fr">La transcription entre dans un prompt structuré.</span><span lang="en">The transcript goes into one structured prompt.</span></li>
-        <li data-step="5" data-nodes="ls ga env"><span lang="fr">Appel à Gemini 4, avec la clé du fichier <code>.env</code>.</span><span lang="en">Call to Gemini 4, with the key from the <code>.env</code> file.</span></li>
-        <li data-step="6" data-nodes="ga ls"><span lang="fr">La réponse revient en streaming.</span><span lang="en">The answer streams back.</span></li>
-        <li data-step="7" data-nodes="ls ui"><span lang="fr">Le navigateur affiche le résumé au fil des mots.</span><span lang="en">The browser renders the summary as the words arrive.</span></li>
+        <li data-step="1" data-nodes="ui ys"><span lang="en">A YouTube link or a file goes to the app (<code>/api/summarize/stream</code>).</span><span lang="fr">Un lien YouTube ou un fichier part vers l’app (<code>/api/summarize/stream</code>).</span></li>
+        <li data-step="2" data-nodes="ys yt"><span lang="en">The app fetches the title and captions; failing that, the audio.</span><span lang="fr">L’app récupère le titre et les sous-titres; sinon, l’audio.</span></li>
+        <li data-step="3" data-nodes="ys ts"><span lang="en">No captions: Whisper transcribes. No speech: 8 keyframes.</span><span lang="fr">Sans sous-titres : Whisper transcrit. Sans paroles : 8 images clés.</span></li>
+        <li data-step="4" data-nodes="ts ls"><span lang="en">The transcript goes into one structured prompt.</span><span lang="fr">La transcription entre dans un prompt structuré.</span></li>
+        <li data-step="5" data-nodes="ls ga env"><span lang="en">Call to Gemini 4, with the key from the <code>.env</code> file.</span><span lang="fr">Appel à Gemini 4, avec la clé du fichier <code>.env</code>.</span></li>
+        <li data-step="6" data-nodes="ga ls"><span lang="en">The answer streams back.</span><span lang="fr">La réponse revient en streaming.</span></li>
+        <li data-step="7" data-nodes="ls ui"><span lang="en">The browser renders the summary as the words arrive.</span><span lang="fr">Le navigateur affiche le résumé au fil des mots.</span></li>
       </ol>
       <div class="diagram__controls"></div>
     </figure>
@@ -1114,13 +1114,13 @@
   <div class="slide__inner">
     <header class="w12-head">
       <h2 id="s14-title" class="bi-stack">
-        <span lang="fr">Le pointage</span>
         <span lang="en">The scorecard</span>
+        <span lang="fr">Le pointage</span>
       </h2>
       <p class="slide__sub w12-sub">
-        <span class="pill"><span lang="fr">Façon 2 sur 5</span><span lang="en">Way 2 of 5</span></span>
-        <span lang="fr">On remplit au fur et à mesure.</span>
+        <span class="pill"><span lang="en">Way 2 of 5</span><span lang="fr">Façon 2 sur 5</span></span>
         <span lang="en">Filling it in as we go.</span>
+        <span lang="fr">On remplit au fur et à mesure.</span>
       </p>
     </header>
     <div class="scorecard" data-upto="2"></div>
@@ -1132,16 +1132,16 @@
   <div class="slide__inner w345-divider">
     <p class="w345-divider__kicker">
       <span class="w345-divider__num" aria-hidden="true">3</span>
-      <span lang="fr">Façon 3</span> <span lang="en">Way 3</span>
+      <span lang="en">Way 3</span> <span lang="fr">Façon 3</span>
       <span class="lane lane--build">BUILD</span>
     </p>
     <h2 id="s15-title" class="w345-divider__title bi-stack">
-      <span lang="fr">3 · Tout en local + Gemma 4</span>
       <span lang="en">3 · Fully local + Gemma 4</span>
+      <span lang="fr">3 · Tout en local + Gemma 4</span>
     </h2>
     <p class="w345-divider__sub">
-      <span lang="fr">Le modèle roule sur votre machine</span>
       <span lang="en">The model runs on your machine</span>
+      <span lang="fr">Le modèle roule sur votre machine</span>
     </p>
     <figure class="w345-flow w345-art">
       <svg class="w345-flow__svg" viewBox="0 0 860 210" role="img" aria-labelledby="s15-flow-t">
@@ -1200,17 +1200,17 @@
         <span class="lane lane--build">Build@GDG</span>
         <span class="pill w345-local">
           <svg class="w345-local__chip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg>
-          100 % local
+          100% local
         </span>
-        <span class="badge badge--demo"><span lang="fr">DÉMO LIVE</span><span lang="en">LIVE DEMO</span></span>
+        <span class="badge badge--demo"><span lang="en">LIVE DEMO</span><span lang="fr">DÉMO LIVE</span></span>
       </p>
       <h2 id="s16-title" class="bi-stack">
-        <span lang="fr">3 · Tout en local + Gemma 4</span>
         <span lang="en">3 · Fully local + Gemma 4</span>
+        <span lang="fr">3 · Tout en local + Gemma 4</span>
       </h2>
       <p class="w345-demo__sub">
-        <span lang="fr">Le modèle roule sur votre machine</span>
         <span lang="en">The model runs on your machine</span>
+        <span lang="fr">Le modèle roule sur votre machine</span>
       </p>
     </header>
 
@@ -1218,7 +1218,7 @@
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/></svg></span>
         <strong class="pipeline__name">clip.mp4</strong>
-        <code class="pipeline__meta"><span lang="fr">fichier local</span><span lang="en">local file</span></code>
+        <code class="pipeline__meta"><span lang="en">local file</span><span lang="fr">fichier local</span></code>
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></span>
@@ -1232,31 +1232,31 @@
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
-        <strong class="pipeline__name"><span lang="fr">Résumé</span><span lang="en">Summary</span></strong>
-        <code class="pipeline__meta"><span lang="fr">sur la machine</span><span lang="en">on device</span></code>
+        <strong class="pipeline__name"><span lang="en">Summary</span><span lang="fr">Résumé</span></strong>
+        <code class="pipeline__meta"><span lang="en">on device</span><span lang="fr">sur la machine</span></code>
       </li>
     </ol>
 
     <dl class="w345-volets">
       <div class="w345-volet card reveal">
-        <dt><span lang="fr">EN BREF</span><span lang="en">THE PITCH</span></dt>
+        <dt><span lang="en">THE PITCH</span><span lang="fr">EN BREF</span></dt>
         <dd>
-          <p lang="fr">Même app, onglet Upload : <code>faster-whisper</code> transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine.</p>
           <p lang="en">Same app, Upload tab: <code>faster-whisper</code> transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine.</p>
+          <p lang="fr">Même app, onglet Upload : <code>faster-whisper</code> transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine.</p>
         </dd>
       </div>
       <div class="w345-volet card reveal">
-        <dt><span lang="fr">IDÉAL POUR</span><span lang="en">GREAT FOR</span></dt>
+        <dt><span lang="en">GREAT FOR</span><span lang="fr">IDÉAL POUR</span></dt>
         <dd>
-          <p lang="fr">La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche.</p>
           <p lang="en">Privacy, zero cost per request, and the demo that still works when the Wi-Fi dies.</p>
+          <p lang="fr">La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche.</p>
         </dd>
       </div>
       <div class="w345-volet w345-volet--catch card reveal">
-        <dt><span lang="fr">LE HIC</span><span lang="en">THE CATCH</span></dt>
+        <dt><span lang="en">THE CATCH</span><span lang="fr">LE HIC</span></dt>
         <dd>
-          <p lang="fr">Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (processeur Ryzen AI 9 HX 470). Comptez 16 Go de RAM, ~10 Go de disque.</p>
           <p lang="en">You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: this is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk.</p>
+          <p lang="fr">Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (processeur Ryzen AI 9 HX 470). Comptez 16 Go de RAM, ~10 Go de disque.</p>
         </dd>
       </div>
     </dl>
@@ -1268,10 +1268,10 @@
           <button type="button" class="copy-btn" data-copy-target="s16-cmd"></button>
         </div>
         <aside class="w345-note card">
-          <p lang="fr"><strong>Démo :</strong> le Wi-Fi reste allumé (la machine diffuse aussi l'événement); la preuve que le modèle roule en local, ce sont les journaux de Lemonade Server affichés à côté de l'app.</p>
           <p lang="en"><strong>Demo:</strong> Wi-Fi stays on (the same machine streams the event); the proof that the model runs locally is the Lemonade Server log shown next to the app.</p>
-          <p class="w345-note__impl" lang="fr"><strong>Note d'implémentation :</strong> l'app ne liste que les modèles chargés en mémoire dans <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, <code>/api/v1/health</code>).</p>
           <p class="w345-note__impl" lang="en"><strong>Repo implementation note:</strong> the app lists only models currently loaded in <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, <code>/api/v1/health</code>).</p>
+          <p lang="fr"><strong>Démo :</strong> le Wi-Fi reste allumé (la machine diffuse aussi l'événement); la preuve que le modèle roule en local, ce sont les journaux de Lemonade Server affichés à côté de l'app.</p>
+          <p class="w345-note__impl" lang="fr"><strong>Note d'implémentation :</strong> l'app ne liste que les modèles chargés en mémoire dans <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, <code>/api/v1/health</code>).</p>
         </aside>
       </div>
 
@@ -1279,12 +1279,12 @@
         <div class="w345-log__bar">
           <span class="w345-log__dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <figcaption id="s16-log-cap" class="w345-log__title">
-            <span lang="fr">Journal de Lemonade Server</span><span lang="en">Lemonade Server log</span>
-            <span class="w345-log__tag"><span lang="fr">illustratif</span><span lang="en">illustrative</span></span>
+            <span lang="en">Lemonade Server log</span><span lang="fr">Journal de Lemonade Server</span>
+            <span class="w345-log__tag"><span lang="en">illustrative</span><span lang="fr">illustratif</span></span>
           </figcaption>
           <button type="button" class="w345-log__replay" data-w345-replay hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>
-            <span lang="fr">Rejouer</span><span lang="en">Replay</span>
+            <span lang="en">Replay</span><span lang="fr">Rejouer</span>
           </button>
         </div>
         <ol class="w345-log__lines">
@@ -1293,35 +1293,35 @@
           <li><span class="w345-log__lvl">INFO</span> GET /api/v1/health → 200 · loaded: Gemma 4</li>
           <li><span class="w345-log__lvl">INFO</span> POST /api/v1/chat/completions → 200 (stream)</li>
           <li><span class="w345-log__lvl">INFO</span> Gemma 4 · tokens ▸▸▸▸▸▸▸▸</li>
-          <li><span class="w345-log__lvl w345-log__lvl--ok">DONE</span> <span lang="fr">résumé envoyé à localhost:8000</span><span lang="en">summary sent to localhost:8000</span></li>
-          <li class="w345-log__wifi"><span class="w345-log__lvl w345-log__lvl--off">NET</span> <span lang="fr">Internet : non requis</span><span lang="en">Internet: not needed</span></li>
+          <li><span class="w345-log__lvl w345-log__lvl--ok">DONE</span> <span lang="en">summary sent to localhost:8000</span><span lang="fr">résumé envoyé à localhost:8000</span></li>
+          <li class="w345-log__wifi"><span class="w345-log__lvl w345-log__lvl--off">NET</span> <span lang="en">Internet: not needed</span><span lang="fr">Internet : non requis</span></li>
         </ol>
         <p class="w345-log__disclaimer">
-          <span lang="fr">Lignes illustratives : la vraie preuve est le journal affiché en direct pendant la démo.</span>
           <span lang="en">Illustrative lines: the real proof is the log shown live during the demo.</span>
+          <span lang="fr">Lignes illustratives : la vraie preuve est le journal affiché en direct pendant la démo.</span>
         </p>
       </figure>
     </div>
 
     <figure class="diagram w345-arch" id="s16-arch" data-diagram aria-labelledby="s16-arch-cap">
       <figcaption id="s16-arch-cap" class="w345-arch__cap">
-        <span lang="fr">Architecture (hors diapositive)</span><span lang="en">Architecture (not on the slide)</span>
+        <span lang="en">Architecture (not on the slide)</span><span lang="fr">Architecture (hors diapositive)</span>
       </figcaption>
       <ol class="diagram__steps">
-        <li data-step="1" data-nodes="UI TMP"><span lang="fr">Le fichier part vers l'app (<code>/api/summarize-upload/stream</code>).</span><span lang="en">The file goes to the app (<code>/api/summarize-upload/stream</code>).</span></li>
-        <li data-step="2" data-nodes="TMP"><span lang="fr">Il est sauvegardé le temps du traitement.</span><span lang="en">It is saved for the duration of the job.</span></li>
-        <li data-step="3" data-nodes="TS LS"><span lang="fr">Whisper transcrit sur la machine (images clés si muet), puis le prompt.</span><span lang="en">Whisper transcribes on the machine (keyframes if silent), then the prompt.</span></li>
-        <li data-step="4" data-nodes="LS LM"><span lang="fr">Appel HTTP local à Lemonade Server.</span><span lang="en">Local HTTP call to Lemonade Server.</span></li>
-        <li data-step="5" data-nodes="LM GM"><span lang="fr">Le modèle chargé (Gemma 4) génère le résumé.</span><span lang="en">The loaded model (Gemma 4) generates the summary.</span></li>
-        <li data-step="6" data-nodes="GM LS"><span lang="fr">Les mots reviennent en streaming.</span><span lang="en">The words stream back.</span></li>
-        <li data-step="7" data-nodes="LS UI"><span lang="fr">Le navigateur affiche le résumé; le fichier temporaire est supprimé.</span><span lang="en">The browser renders the summary; the temp file is deleted.</span></li>
+        <li data-step="1" data-nodes="UI TMP"><span lang="en">The file goes to the app (<code>/api/summarize-upload/stream</code>).</span><span lang="fr">Le fichier part vers l'app (<code>/api/summarize-upload/stream</code>).</span></li>
+        <li data-step="2" data-nodes="TMP"><span lang="en">It is saved for the duration of the job.</span><span lang="fr">Il est sauvegardé le temps du traitement.</span></li>
+        <li data-step="3" data-nodes="TS LS"><span lang="en">Whisper transcribes on the machine (keyframes if silent), then the prompt.</span><span lang="fr">Whisper transcrit sur la machine (images clés si muet), puis le prompt.</span></li>
+        <li data-step="4" data-nodes="LS LM"><span lang="en">Local HTTP call to Lemonade Server.</span><span lang="fr">Appel HTTP local à Lemonade Server.</span></li>
+        <li data-step="5" data-nodes="LM GM"><span lang="en">The loaded model (Gemma 4) generates the summary.</span><span lang="fr">Le modèle chargé (Gemma 4) génère le résumé.</span></li>
+        <li data-step="6" data-nodes="GM LS"><span lang="en">The words stream back.</span><span lang="fr">Les mots reviennent en streaming.</span></li>
+        <li data-step="7" data-nodes="LS UI"><span lang="en">The browser renders the summary; the temp file is deleted.</span><span lang="fr">Le navigateur affiche le résumé; le fichier temporaire est supprimé.</span></li>
       </ol>
       <svg class="diagram__svg" viewBox="0 0 1000 450" role="img" aria-labelledby="s16-arch-t">
-        <title id="s16-arch-t">Architecture façon 3 : tout sur la machine (navigateur, FastAPI, faster-whisper, Lemonade Server, Gemma 4); Internet non requis. · Way 3 architecture: everything on the machine (browser, FastAPI, faster-whisper, Lemonade Server, Gemma 4); Internet not needed.</title>
-        <g class="dg-zone dg-zone--yellow"><rect x="8" y="8" width="752" height="434" rx="14"/><text class="dg-zone__title" x="22" y="30">Machine — 100 % local</text></g>
+        <title id="s16-arch-t">Way 3 architecture: everything on the machine (browser, FastAPI, faster-whisper, Lemonade Server, Gemma 4); Internet not needed. · Architecture façon 3 : tout sur la machine (navigateur, FastAPI, faster-whisper, Lemonade Server, Gemma 4); Internet non requis.</title>
+        <g class="dg-zone dg-zone--yellow"><rect x="8" y="8" width="752" height="434" rx="14"/><text class="dg-zone__title" x="22" y="30">Machine — 100% local</text></g>
         <g class="dg-zone dg-zone--plain"><rect x="236" y="48" width="232" height="364" rx="14"/><text class="dg-zone__title" x="250" y="70">FastAPI + uvicorn</text></g>
         <g class="dg-zone dg-zone--plain"><rect x="492" y="48" width="250" height="364" rx="14"/><text class="dg-zone__title" x="506" y="70">Lemonade Server (loaded-only)</text></g>
-        <g class="dg-zone dg-zone--neutral w345-zone--off"><rect x="780" y="110" width="210" height="190" rx="14"/><text class="dg-zone__title" x="794" y="132">Internet</text><text class="dg-zone__title" x="794" y="149">non requis · not needed</text></g>
+        <g class="dg-zone dg-zone--neutral w345-zone--off"><rect x="780" y="110" width="210" height="190" rx="14"/><text class="dg-zone__title" x="794" y="132">Internet</text><text class="dg-zone__title" x="794" y="149">not needed · non requis</text></g>
         <g class="dg-edge"><path class="dg-line" d="M116 330 V 230"/><path class="dg-head" d="M116 230 L110.5 240 L121.5 240 Z"/></g>
         <g class="dg-edge" data-edge="1"><path class="dg-line" d="M208 190 C 230 190, 226 116, 252 116"/><path class="dg-head" d="M252 116 L242 110.5 L242 121.5 Z"/><g class="dg-badge"><circle cx="229" cy="153" r="10"/><text x="229" y="153">1</text></g></g>
         <g class="dg-edge" data-edge="2"><path class="dg-line" d="M352 146 V 196"/><path class="dg-head" d="M352 196 L346.5 186 L357.5 186 Z"/><g class="dg-badge"><circle cx="370" cy="171" r="10"/><text x="370" y="171">2</text></g></g>
@@ -1331,13 +1331,13 @@
         <g class="dg-edge" data-edge="6"><path class="dg-line" d="M510 340 C 486 340, 478 362, 452 362"/><path class="dg-head" d="M452 362 L462 356.5 L462 367.5 Z"/><g class="dg-badge"><circle cx="482" cy="351" r="10"/><text x="482" y="351">6</text></g></g>
         <g class="dg-edge" data-edge="7"><path class="dg-line" d="M252 334 C 230 334, 234 215, 208 215"/><path class="dg-head" d="M208 215 L218 209.5 L218 220.5 Z"/><g class="dg-badge"><circle cx="231" cy="275" r="10"/><text x="231" y="275">7</text></g></g>
         <g class="dg-edge dg-edge--dashed w345-edge--off"><path class="dg-line" d="M352 376 V 428 H 885 V 244"/><g class="w345-xmark"><circle cx="770" cy="428" r="11"/><path d="M765 423 L775 433 M775 423 L765 433"/></g></g>
-        <g class="dg-node" data-node="UI"><rect x="24" y="170" width="184" height="60" rx="10"/><text class="dg-t" x="116" y="194.5" text-anchor="middle">Navigateur · Browser</text><text class="dg-s" x="116" y="213.5" text-anchor="middle" textLength="168" lengthAdjust="spacingAndGlyphs">HTML + JS · localhost:8000</text></g>
-        <g class="dg-node" data-node="MP4"><rect x="24" y="330" width="184" height="60" rx="10"/><text class="dg-t" x="116" y="354.5" text-anchor="middle">clip.mp4</text><text class="dg-s" x="116" y="373.5" text-anchor="middle" textLength="168" lengthAdjust="spacingAndGlyphs">fichier local · local file</text></g>
-        <g class="dg-node" data-node="TMP"><rect x="252" y="86" width="200" height="60" rx="10"/><text class="dg-t" x="352" y="110.5" text-anchor="middle">fichier temporaire</text><text class="dg-s" x="352" y="129.5" text-anchor="middle">temp file</text></g>
+        <g class="dg-node" data-node="UI"><rect x="24" y="170" width="184" height="60" rx="10"/><text class="dg-t" x="116" y="194.5" text-anchor="middle">Browser · Navigateur</text><text class="dg-s" x="116" y="213.5" text-anchor="middle" textLength="168" lengthAdjust="spacingAndGlyphs">HTML + JS · localhost:8000</text></g>
+        <g class="dg-node" data-node="MP4"><rect x="24" y="330" width="184" height="60" rx="10"/><text class="dg-t" x="116" y="354.5" text-anchor="middle">clip.mp4</text><text class="dg-s" x="116" y="373.5" text-anchor="middle" textLength="168" lengthAdjust="spacingAndGlyphs">local file · fichier local</text></g>
+        <g class="dg-node" data-node="TMP"><rect x="252" y="86" width="200" height="60" rx="10"/><text class="dg-t" x="352" y="110.5" text-anchor="middle">temp file</text><text class="dg-s" x="352" y="129.5" text-anchor="middle">fichier temporaire</text></g>
         <g class="dg-node" data-node="TS"><rect x="252" y="196" width="200" height="60" rx="10"/><text class="dg-t" x="352" y="220.5" text-anchor="middle">transcription_service</text><text class="dg-s" x="352" y="239.5" text-anchor="middle" textLength="184" lengthAdjust="spacingAndGlyphs">faster-whisper (cache) · CPU</text></g>
         <g class="dg-node" data-node="LS"><rect x="252" y="316" width="200" height="60" rx="10"/><text class="dg-t" x="352" y="340.5" text-anchor="middle">llm_service</text><text class="dg-s" x="352" y="359.5" text-anchor="middle">prompt · httpx</text></g>
         <g class="dg-node" data-node="LM"><rect x="510" y="128" width="214" height="76" rx="10"/><text class="dg-t" x="617" y="152" text-anchor="middle">127.0.0.1:13305</text><text class="dg-s" x="617" y="171" text-anchor="middle">/api/v1/health</text><text class="dg-s" x="617" y="188" text-anchor="middle">+ /chat/completions</text></g>
-        <g class="dg-node w345-node--accent" data-node="GM"><rect x="510" y="300" width="214" height="60" rx="10"/><text class="dg-t" x="617" y="324.5" text-anchor="middle">Gemma 4</text><text class="dg-s" x="617" y="343.5" text-anchor="middle">Modèle local · Local Model</text></g>
+        <g class="dg-node w345-node--accent" data-node="GM"><rect x="510" y="300" width="214" height="60" rx="10"/><text class="dg-t" x="617" y="324.5" text-anchor="middle">Gemma 4</text><text class="dg-s" x="617" y="343.5" text-anchor="middle">Local Model · Modèle local</text></g>
         <g class="dg-node dg-node--off" data-node="X"><rect x="798" y="184" width="174" height="60" rx="10"/><text class="dg-t" x="885" y="208.5" text-anchor="middle" textLength="158" lengthAdjust="spacingAndGlyphs">YouTube · Gemini API</text><text class="dg-s" x="885" y="227.5" text-anchor="middle">✕</text></g>
       </svg>
       <div class="diagram__controls"></div>
@@ -1349,14 +1349,14 @@
 <section class="slide slide--way3" id="s17" data-slide="17" data-time="27:50" data-dur="15" aria-labelledby="s17-title">
   <div class="slide__inner w345-score">
     <h2 id="s17-title">
-      <span lang="fr">Le pointage</span>
       <span lang="en">The scorecard</span>
+      <span lang="fr">Le pointage</span>
     </h2>
-    <p class="w345-score__sub"><span lang="fr">On remplit au fur et à mesure.</span> <span lang="en">Filling it in as we go.</span></p>
+    <p class="w345-score__sub"><span lang="en">Filling it in as we go.</span> <span lang="fr">On remplit au fur et à mesure.</span></p>
     <div class="scorecard" data-upto="3"></div>
     <p class="w345-score__note">
-      <span lang="fr">Rangées 1 à 3 remplies (la case verte : Wi-Fi requis = Non); rangées 4 et 5 grisées.</span>
       <span lang="en">Rows 1–3 filled in (the green cell: Wi-Fi needed = No); rows 4–5 grayed out.</span>
+      <span lang="fr">Rangées 1 à 3 remplies (la case verte : Wi-Fi requis = Non); rangées 4 et 5 grisées.</span>
     </p>
   </div>
 </section>
@@ -1366,17 +1366,17 @@
   <div class="slide__inner w345-divider">
     <p class="w345-divider__kicker">
       <span class="w345-divider__num" aria-hidden="true">4</span>
-      <span lang="fr">Façon 4</span><span lang="en">Way 4</span>
+      <span lang="en">Way 4</span><span lang="fr">Façon 4</span>
       <span class="lane lane--prompt">PROMPT</span>
       <span class="lane lane--ship">SHIP</span>
     </p>
     <h2 id="s18-title" class="w345-divider__title bi-stack">
-      <span lang="fr">4 · SaaS à fond. Let's go!</span>
       <span lang="en">4 · Full SaaS. Let's go!</span>
+      <span lang="fr">4 · SaaS à fond. Let's go!</span>
     </h2>
     <p class="w345-divider__sub">
-      <span lang="fr">AI Studio Build : un prompt, une app, une URL</span>
       <span lang="en">AI Studio Build: one prompt, one app, one URL</span>
+      <span lang="fr">AI Studio Build : un prompt, une app, une URL</span>
     </p>
     <figure class="w345-flow w345-art">
       <svg class="w345-flow__svg" viewBox="0 0 860 210" role="img" aria-labelledby="s18-flow-t">
@@ -1421,23 +1421,16 @@
       <span class="lane lane--prompt">Prompt@GDG</span>
     </p>
     <h2 id="s19-title" class="bi-stack">
-      <span lang="fr">Un prompt, une app</span>
       <span lang="en">One prompt, one app</span>
+      <span lang="fr">Un prompt, une app</span>
     </h2>
     <p class="slide__sub">
-      <span lang="fr">Ce que j'ai demandé à AI Studio Build (façon 4).</span>
       <span lang="en">What I asked AI Studio Build (way 4).</span>
+      <span lang="fr">Ce que j'ai demandé à AI Studio Build (façon 4).</span>
     </p>
 
     <div class="w345-prompt__grid">
       <div class="w345-prompt__chat">
-        <div class="w345-bubble reveal">
-          <span class="w345-bubble__who">Prompt (FR)</span>
-          <div class="code-block w345-bubble__code">
-            <pre lang="fr-CA"><code id="s19-prompt-fr">Bâtis une app web qui résume une vidéo YouTube à partir d'un lien, avec un choix de style : court, détaillé, ou comme si j'avais 5 ans.</code></pre>
-            <button type="button" class="copy-btn" data-copy-target="s19-prompt-fr"></button>
-          </div>
-        </div>
         <div class="w345-bubble reveal">
           <span class="w345-bubble__who">Prompt (EN)</span>
           <div class="code-block w345-bubble__code">
@@ -1445,10 +1438,17 @@
             <button type="button" class="copy-btn" data-copy-target="s19-prompt-en"></button>
           </div>
         </div>
+        <div class="w345-bubble reveal">
+          <span class="w345-bubble__who">Prompt (FR)</span>
+          <div class="code-block w345-bubble__code">
+            <pre lang="fr-CA"><code id="s19-prompt-fr">Bâtis une app web qui résume une vidéo YouTube à partir d'un lien, avec un choix de style : court, détaillé, ou comme si j'avais 5 ans.</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="s19-prompt-fr"></button>
+          </div>
+        </div>
         <aside class="w345-tip card reveal">
           <svg class="w345-tip__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
-          <p lang="fr"><strong>Astuce :</strong> une phrase suffit pour démarrer. Le reste se règle en conversant, puis on clique sur <em>Publish</em>.</p>
           <p lang="en"><strong>Tip:</strong> one sentence is enough to start. Refine by chatting, then hit <em>Publish</em>.</p>
+          <p lang="fr"><strong>Astuce :</strong> une phrase suffit pour démarrer. Le reste se règle en conversant, puis on clique sur <em>Publish</em>.</p>
         </aside>
       </div>
 
@@ -1458,8 +1458,8 @@
           <span class="w345-mock__url">https://…run.app</span>
         </div>
         <figcaption id="s19-mock-cap" class="w345-mock__cap">
-          <span lang="fr">L'app générée (maquette)</span><span lang="en">The generated app (mock-up)</span>
-          <span class="w345-log__tag"><span lang="fr">exemple illustratif</span><span lang="en">illustrative example</span></span>
+          <span lang="en">The generated app (mock-up)</span><span lang="fr">L'app générée (maquette)</span>
+          <span class="w345-log__tag"><span lang="en">illustrative example</span><span lang="fr">exemple illustratif</span></span>
         </figcaption>
         <div class="w345-mock__body">
           <p class="w345-mock__field" aria-hidden="true">
@@ -1467,30 +1467,30 @@
             youtube.com/watch?v=…
           </p>
           <fieldset class="w345-seg">
-            <legend class="w345-seg__legend"><span lang="fr">Style du résumé</span><span lang="en">Summary style</span></legend>
-            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="short" checked><span lang="fr">Court</span><span lang="en">Short</span></label>
-            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="detailed"><span lang="fr">Détaillé</span><span lang="en">Detailed</span></label>
-            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="eli5"><span lang="fr">Comme si j'avais 5 ans</span><span lang="en">Like I'm five</span></label>
+            <legend class="w345-seg__legend"><span lang="en">Summary style</span><span lang="fr">Style du résumé</span></legend>
+            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="short" checked><span lang="en">Short</span><span lang="fr">Court</span></label>
+            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="detailed"><span lang="en">Detailed</span><span lang="fr">Détaillé</span></label>
+            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="eli5"><span lang="en">Like I'm five</span><span lang="fr">Comme si j'avais 5 ans</span></label>
           </fieldset>
           <div class="w345-out" aria-live="polite">
             <div class="w345-out__panel" data-variant="short">
-              <p class="w345-out__title"><span lang="fr">« Emballer un cadeau en 3 minutes »</span><span lang="en">“Wrap a gift in 3 minutes”</span></p>
-              <p lang="fr">Mesurez le papier, pliez les bords, scotchez. Un ruban, c'est fini.</p>
+              <p class="w345-out__title"><span lang="en">“Wrap a gift in 3 minutes”</span><span lang="fr">« Emballer un cadeau en 3 minutes »</span></p>
               <p lang="en">Measure the paper, fold the edges, tape. Add a ribbon, done.</p>
+              <p lang="fr">Mesurez le papier, pliez les bords, scotchez. Un ruban, c'est fini.</p>
             </div>
             <div class="w345-out__panel" data-variant="detailed">
-              <p class="w345-out__title"><span lang="fr">« Emballer un cadeau en 3 minutes »</span><span lang="en">“Wrap a gift in 3 minutes”</span></p>
+              <p class="w345-out__title"><span lang="en">“Wrap a gift in 3 minutes”</span><span lang="fr">« Emballer un cadeau en 3 minutes »</span></p>
               <ol class="w345-out__list">
-                <li><span lang="fr">Coupez le papier : le tour de la boîte + 5 cm.</span><span lang="en">Cut the paper: around the box + 5 cm.</span></li>
-                <li><span lang="fr">Repliez les bords pour une finition nette.</span><span lang="en">Fold the edges under for a clean finish.</span></li>
-                <li><span lang="fr">Fermez les côtés en triangles, puis scotchez.</span><span lang="en">Close the ends as triangles, then tape.</span></li>
-                <li><span lang="fr">Ruban et étiquette pour terminer.</span><span lang="en">Ribbon and tag to finish.</span></li>
+                <li><span lang="en">Cut the paper: around the box + 5 cm.</span><span lang="fr">Coupez le papier : le tour de la boîte + 5 cm.</span></li>
+                <li><span lang="en">Fold the edges under for a clean finish.</span><span lang="fr">Repliez les bords pour une finition nette.</span></li>
+                <li><span lang="en">Close the ends as triangles, then tape.</span><span lang="fr">Fermez les côtés en triangles, puis scotchez.</span></li>
+                <li><span lang="en">Ribbon and tag to finish.</span><span lang="fr">Ruban et étiquette pour terminer.</span></li>
               </ol>
             </div>
             <div class="w345-out__panel" data-variant="eli5">
-              <p class="w345-out__title"><span lang="fr">« Emballer un cadeau en 3 minutes »</span><span lang="en">“Wrap a gift in 3 minutes”</span></p>
-              <p lang="fr">On met le cadeau dans une couverture de papier toute belle, et on colle pour que personne ne triche avant Noël! 🎁</p>
+              <p class="w345-out__title"><span lang="en">“Wrap a gift in 3 minutes”</span><span lang="fr">« Emballer un cadeau en 3 minutes »</span></p>
               <p lang="en">You tuck the present into a pretty paper blanket, then tape it so nobody peeks before the holidays! 🎁</p>
+              <p lang="fr">On met le cadeau dans une couverture de papier toute belle, et on colle pour que personne ne triche avant Noël! 🎁</p>
             </div>
           </div>
         </div>
@@ -1506,15 +1506,15 @@
       <p class="w345-badges">
         <span class="lane lane--prompt">Prompt@GDG</span>
         <span class="lane lane--ship">Ship@GDG</span>
-        <span class="badge badge--demo"><span lang="fr">DÉMO LIVE</span><span lang="en">LIVE DEMO</span></span>
+        <span class="badge badge--demo"><span lang="en">LIVE DEMO</span><span lang="fr">DÉMO LIVE</span></span>
       </p>
       <h2 id="s20-title" class="bi-stack">
-        <span lang="fr">4 · SaaS à fond. Let's go!</span>
         <span lang="en">4 · Full SaaS. Let's go!</span>
+        <span lang="fr">4 · SaaS à fond. Let's go!</span>
       </h2>
       <p class="slide__sub">
-        <span lang="fr">AI Studio Build : un prompt, une app, une URL</span>
         <span lang="en">AI Studio Build: one prompt, one app, one URL</span>
+        <span lang="fr">AI Studio Build : un prompt, une app, une URL</span>
       </p>
     </header>
 
@@ -1522,12 +1522,12 @@
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg></span>
         <strong class="pipeline__name">Prompt</strong>
-        <code class="pipeline__meta"><span lang="fr">mode Build</span><span lang="en">Build mode</span></code>
+        <code class="pipeline__meta"><span lang="en">Build mode</span><span lang="fr">mode Build</span></code>
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>
         <strong class="pipeline__name">AI Studio</strong>
-        <code class="pipeline__meta"><span lang="fr">code généré</span><span lang="en">generated code</span></code>
+        <code class="pipeline__meta"><span lang="en">generated code</span><span lang="fr">code généré</span></code>
       </li>
       <li class="pipeline__stage pipeline__stage--accent">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><path d="M12 3q1.5 7.5 9 9q-7.5 1.5-9 9q-1.5-7.5-9-9q7.5-1.5 9-9z"/></svg></span>
@@ -1543,30 +1543,30 @@
 
     <dl class="w345-volets">
       <div class="w345-volet card reveal">
-        <dt><span lang="fr">EN BREF</span><span lang="en">THE PITCH</span></dt>
+        <dt><span lang="en">THE PITCH</span><span lang="fr">EN BREF</span></dt>
         <dd>
-          <p lang="fr">On décrit l'app en une phrase dans le mode Build. AI Studio écrit le code, on teste, on clique sur <em>Publish</em>.</p>
           <p lang="en">Describe the app in one sentence in Build mode. AI Studio writes the code, you test it, you hit <em>Publish</em>.</p>
+          <p lang="fr">On décrit l'app en une phrase dans le mode Build. AI Studio écrit le code, on teste, on clique sur <em>Publish</em>.</p>
         </dd>
       </div>
       <div class="w345-volet card reveal">
-        <dt><span lang="fr">IDÉAL POUR</span><span lang="en">GREAT FOR</span></dt>
+        <dt><span lang="en">GREAT FOR</span><span lang="fr">IDÉAL POUR</span></dt>
         <dd>
-          <p lang="fr">Un prototype en quelques minutes. Le <em>Starter Tier</em> permet de publier jusqu'à 2 apps sur Cloud Run, sans projet ni facturation.</p>
           <p lang="en">A prototype in minutes. <em>Starter Tier</em> publishes up to 2 apps on Cloud Run, no project or billing needed.</p>
+          <p lang="fr">Un prototype en quelques minutes. Le <em>Starter Tier</em> permet de publier jusqu'à 2 apps sur Cloud Run, sans projet ni facturation.</p>
         </dd>
       </div>
       <div class="w345-volet w345-volet--catch card reveal">
-        <dt><span lang="fr">LE HIC</span><span lang="en">THE CATCH</span></dt>
+        <dt><span lang="en">THE CATCH</span><span lang="fr">LE HIC</span></dt>
         <dd>
-          <p lang="fr">Moins de contrôle sur l'architecture. Pour la prod, récupérez le code ou passez au déploiement standard.</p>
           <p lang="en">Less control over the architecture. For prod, grab the code or move to a standard deployment.</p>
+          <p lang="fr">Moins de contrôle sur l'architecture. Pour la prod, récupérez le code ou passez au déploiement standard.</p>
         </dd>
       </div>
     </dl>
 
     <p class="w345-crumbs">
-      <span class="w345-crumbs__label"><span lang="fr">Flux</span><span lang="en">Flow</span></span>
+      <span class="w345-crumbs__label"><span lang="en">Flow</span><span lang="fr">Flux</span></span>
       <span class="w345-crumbs__list">
         <span class="w345-crumb"><code>aistudio.google.com</code></span>
         <span class="w345-crumb__sep" aria-hidden="true">→</span>
@@ -1578,20 +1578,20 @@
 
     <figure class="diagram w345-arch" id="s20-arch" data-diagram aria-labelledby="s20-arch-cap">
       <figcaption id="s20-arch-cap" class="w345-arch__cap">
-        <span lang="fr">Architecture (hors diapositive)</span><span lang="en">Architecture (not on the slide)</span>
+        <span lang="en">Architecture (not on the slide)</span><span lang="fr">Architecture (hors diapositive)</span>
       </figcaption>
       <ol class="diagram__steps">
-        <li data-step="1" data-nodes="ME AS"><span lang="fr">On décrit l'app en une phrase; on ajuste en conversant.</span><span lang="en">Describe the app in one sentence; refine by chatting.</span></li>
-        <li data-step="2" data-nodes="AS CR"><span lang="fr">Publish déploie l'app générée sur Cloud Run.</span><span lang="en">Publish deploys the generated app to Cloud Run.</span></li>
-        <li data-step="3" data-nodes="US CR"><span lang="fr">Un utilisateur ouvre l'URL publique et colle un lien YouTube.</span><span lang="en">A user opens the public URL and pastes a YouTube link.</span></li>
-        <li data-step="4" data-nodes="CR GA"><span lang="fr">L'app appelle l'API Gemini.</span><span lang="en">The app calls the Gemini API.</span></li>
-        <li data-step="5" data-nodes="GA YT"><span lang="fr">Gemini va chercher la vidéo.</span><span lang="en">Gemini fetches the video.</span></li>
-        <li data-step="6" data-nodes="GA CR"><span lang="fr">Le résumé revient à l'app.</span><span lang="en">The summary comes back to the app.</span></li>
-        <li data-step="7" data-nodes="CR US"><span lang="fr">L'app l'affiche à l'utilisateur.</span><span lang="en">The app shows it to the user.</span></li>
+        <li data-step="1" data-nodes="ME AS"><span lang="en">Describe the app in one sentence; refine by chatting.</span><span lang="fr">On décrit l'app en une phrase; on ajuste en conversant.</span></li>
+        <li data-step="2" data-nodes="AS CR"><span lang="en">Publish deploys the generated app to Cloud Run.</span><span lang="fr">Publish déploie l'app générée sur Cloud Run.</span></li>
+        <li data-step="3" data-nodes="US CR"><span lang="en">A user opens the public URL and pastes a YouTube link.</span><span lang="fr">Un utilisateur ouvre l'URL publique et colle un lien YouTube.</span></li>
+        <li data-step="4" data-nodes="CR GA"><span lang="en">The app calls the Gemini API.</span><span lang="fr">L'app appelle l'API Gemini.</span></li>
+        <li data-step="5" data-nodes="GA YT"><span lang="en">Gemini fetches the video.</span><span lang="fr">Gemini va chercher la vidéo.</span></li>
+        <li data-step="6" data-nodes="GA CR"><span lang="en">The summary comes back to the app.</span><span lang="fr">Le résumé revient à l'app.</span></li>
+        <li data-step="7" data-nodes="CR US"><span lang="en">The app shows it to the user.</span><span lang="fr">L'app l'affiche à l'utilisateur.</span></li>
       </ol>
       <svg class="diagram__svg" viewBox="0 0 960 380" role="img" aria-labelledby="s20-arch-t">
-        <title id="s20-arch-t">Architecture façon 4 : vous décrivez l'app dans AI Studio Build, Publish la déploie sur Cloud Run, l'app appelle l'API Gemini qui va chercher la vidéo YouTube. · Way 4 architecture: you describe the app in AI Studio Build, Publish deploys it to Cloud Run, the app calls the Gemini API which fetches the YouTube video.</title>
-        <g class="dg-zone dg-zone--neutral"><rect x="8" y="8" width="216" height="364" rx="14"/><text class="dg-zone__title" x="22" y="30">Navigateur · Browser</text></g>
+        <title id="s20-arch-t">Way 4 architecture: you describe the app in AI Studio Build, Publish deploys it to Cloud Run, the app calls the Gemini API which fetches the YouTube video. · Architecture façon 4 : vous décrivez l'app dans AI Studio Build, Publish la déploie sur Cloud Run, l'app appelle l'API Gemini qui va chercher la vidéo YouTube.</title>
+        <g class="dg-zone dg-zone--neutral"><rect x="8" y="8" width="216" height="364" rx="14"/><text class="dg-zone__title" x="22" y="30">Browser · Navigateur</text></g>
         <g class="dg-zone dg-zone--green"><rect x="248" y="8" width="470" height="364" rx="14"/><text class="dg-zone__title" x="262" y="30">Google</text></g>
         <g class="dg-zone dg-zone--neutral"><rect x="736" y="8" width="216" height="364" rx="14"/><text class="dg-zone__title" x="750" y="30">Internet</text></g>
         <g class="dg-edge" data-edge="1"><path class="dg-line" d="M206 94 H 290"/><path class="dg-head" d="M290 94 L280 88.5 L280 99.5 Z"/><g class="dg-badge"><circle cx="248" cy="78" r="10"/><text x="248" y="78">1</text></g></g>
@@ -1601,12 +1601,12 @@
         <g class="dg-edge" data-edge="5"><path class="dg-line" d="M694 284 H 752"/><path class="dg-head" d="M752 284 L742 278.5 L742 289.5 Z"/><g class="dg-badge"><circle cx="723" cy="268" r="10"/><text x="723" y="268">5</text></g></g>
         <g class="dg-edge" data-edge="6"><path class="dg-line" d="M524 310 H 480"/><path class="dg-head" d="M480 310 L490 304.5 L490 315.5 Z"/><g class="dg-badge"><circle cx="502" cy="326" r="10"/><text x="502" y="326">6</text></g></g>
         <g class="dg-edge" data-edge="7"><path class="dg-line" d="M290 306 H 206"/><path class="dg-head" d="M206 306 L216 300.5 L216 311.5 Z"/><g class="dg-badge"><circle cx="248" cy="322" r="10"/><text x="248" y="322">7</text></g></g>
-        <g class="dg-node" data-node="ME"><rect x="26" y="64" width="180" height="60" rx="10"/><text class="dg-t" x="116" y="88.5" text-anchor="middle">Vous · You</text><text class="dg-s" x="116" y="107.5" text-anchor="middle" textLength="164" lengthAdjust="spacingAndGlyphs">une phrase · one sentence</text></g>
-        <g class="dg-node" data-node="US"><rect x="26" y="262" width="180" height="60" rx="10"/><text class="dg-t" x="116" y="286.5" text-anchor="middle" textLength="164" lengthAdjust="spacingAndGlyphs">Utilisateurs · Users</text><text class="dg-s" x="116" y="305.5" text-anchor="middle" textLength="164" lengthAdjust="spacingAndGlyphs">URL publique · public URL</text></g>
-        <g class="dg-node" data-node="AS"><rect x="290" y="56" width="200" height="76" rx="10"/><text class="dg-t" x="390" y="80" text-anchor="middle">AI Studio · Build</text><text class="dg-s" x="390" y="99" text-anchor="middle">l'agent écrit le code</text><text class="dg-s" x="390" y="116" text-anchor="middle" textLength="184" lengthAdjust="spacingAndGlyphs">the agent writes the code</text></g>
-        <g class="dg-node" data-node="CR"><rect x="290" y="250" width="190" height="84" rx="10"/><text class="dg-t" x="385" y="278" text-anchor="middle">Cloud Run</text><text class="dg-s" x="385" y="297" text-anchor="middle" textLength="174" lengthAdjust="spacingAndGlyphs">app générée · generated app</text><text class="dg-s" x="385" y="314" text-anchor="middle">Starter Tier</text></g>
+        <g class="dg-node" data-node="ME"><rect x="26" y="64" width="180" height="60" rx="10"/><text class="dg-t" x="116" y="88.5" text-anchor="middle">You · Vous</text><text class="dg-s" x="116" y="107.5" text-anchor="middle" textLength="164" lengthAdjust="spacingAndGlyphs">one sentence · une phrase</text></g>
+        <g class="dg-node" data-node="US"><rect x="26" y="262" width="180" height="60" rx="10"/><text class="dg-t" x="116" y="286.5" text-anchor="middle" textLength="164" lengthAdjust="spacingAndGlyphs">Users · Utilisateurs</text><text class="dg-s" x="116" y="305.5" text-anchor="middle" textLength="164" lengthAdjust="spacingAndGlyphs">public URL · URL publique</text></g>
+        <g class="dg-node" data-node="AS"><rect x="290" y="56" width="200" height="76" rx="10"/><text class="dg-t" x="390" y="80" text-anchor="middle">AI Studio · Build</text><text class="dg-s" x="390" y="99" text-anchor="middle" textLength="184" lengthAdjust="spacingAndGlyphs">the agent writes the code</text><text class="dg-s" x="390" y="116" text-anchor="middle">l'agent écrit le code</text></g>
+        <g class="dg-node" data-node="CR"><rect x="290" y="250" width="190" height="84" rx="10"/><text class="dg-t" x="385" y="278" text-anchor="middle">Cloud Run</text><text class="dg-s" x="385" y="297" text-anchor="middle" textLength="174" lengthAdjust="spacingAndGlyphs">generated app · app générée</text><text class="dg-s" x="385" y="314" text-anchor="middle">Starter Tier</text></g>
         <g class="dg-node" data-node="GA"><rect x="524" y="250" width="170" height="84" rx="10"/><text class="dg-t" x="609" y="286.5" text-anchor="middle">Gemini API</text><text class="dg-s" x="609" y="305.5" text-anchor="middle">gemini-4-hydrogen</text></g>
-        <g class="dg-node" data-node="YT"><rect x="752" y="254" width="180" height="60" rx="10"/><text class="dg-t" x="842" y="278.5" text-anchor="middle">YouTube</text><text class="dg-s" x="842" y="297.5" text-anchor="middle">vidéo · video</text></g>
+        <g class="dg-node" data-node="YT"><rect x="752" y="254" width="180" height="60" rx="10"/><text class="dg-t" x="842" y="278.5" text-anchor="middle">YouTube</text><text class="dg-s" x="842" y="297.5" text-anchor="middle">video · vidéo</text></g>
       </svg>
       <div class="diagram__controls"></div>
     </figure>
@@ -1617,14 +1617,14 @@
 <section class="slide slide--way4" id="s21" data-slide="21" data-time="33:00" data-dur="15" aria-labelledby="s21-title">
   <div class="slide__inner w345-score">
     <h2 id="s21-title">
-      <span lang="fr">Le pointage</span>
       <span lang="en">The scorecard</span>
+      <span lang="fr">Le pointage</span>
     </h2>
-    <p class="w345-score__sub"><span lang="fr">On remplit au fur et à mesure.</span> <span lang="en">Filling it in as we go.</span></p>
+    <p class="w345-score__sub"><span lang="en">Filling it in as we go.</span> <span lang="fr">On remplit au fur et à mesure.</span></p>
     <div class="scorecard" data-upto="4"></div>
     <p class="w345-score__note">
-      <span lang="fr">Rangées 1 à 4 remplies; rangée 5 grisée.</span>
       <span lang="en">Rows 1–4 filled in; row 5 grayed out.</span>
+      <span lang="fr">Rangées 1 à 4 remplies; rangée 5 grisée.</span>
     </p>
   </div>
 </section>
@@ -1634,20 +1634,20 @@
   <div class="slide__inner w345-divider">
     <p class="w345-divider__kicker">
       <span class="w345-divider__num" aria-hidden="true">5</span>
-      <span lang="fr">Façon 5</span><span lang="en">Way 5</span>
+      <span lang="en">Way 5</span><span lang="fr">Façon 5</span>
       <span class="lane lane--prompt">PROMPT</span>
     </p>
     <h2 id="s22-title" class="w345-divider__title bi-stack">
-      <span lang="fr">5 · Pourquoi coder, au fond?</span>
       <span lang="en">5 · Why build it at all?</span>
+      <span lang="fr">5 · Pourquoi coder, au fond?</span>
     </h2>
     <p class="w345-divider__sub">
-      <span lang="fr">Gemini Notebook (anciennement NotebookLM)</span>
       <span lang="en">Gemini Notebook (formerly NotebookLM)</span>
+      <span lang="fr">Gemini Notebook (anciennement NotebookLM)</span>
     </p>
     <figure class="w345-flow w345-art">
       <svg class="w345-flow__svg" viewBox="0 0 860 210" role="img" aria-labelledby="s22-flow-t">
-        <title id="s22-flow-t">YouTube → Gemini Notebook → Résumé · Summary → Audio Overview</title>
+        <title id="s22-flow-t">YouTube → Gemini Notebook → Summary · Résumé → Audio Overview</title>
         <path class="w345-flow__wire" d="M190 92 H 290"/>
         <path class="w345-flow__wire" d="M570 92 H 650"/>
         <path class="w345-flow__pulse" d="M190 92 H 290"/>
@@ -1690,15 +1690,15 @@
     <header class="w345-demo__head">
       <p class="w345-badges">
         <span class="lane lane--prompt">Prompt@GDG</span>
-        <span class="badge badge--demo"><span lang="fr">DÉMO LIVE</span><span lang="en">LIVE DEMO</span></span>
+        <span class="badge badge--demo"><span lang="en">LIVE DEMO</span><span lang="fr">DÉMO LIVE</span></span>
       </p>
       <h2 id="s23-title" class="bi-stack">
-        <span lang="fr">5 · Pourquoi coder, au fond?</span>
         <span lang="en">5 · Why build it at all?</span>
+        <span lang="fr">5 · Pourquoi coder, au fond?</span>
       </h2>
       <p class="slide__sub">
-        <span lang="fr">Gemini Notebook (anciennement NotebookLM)</span>
         <span lang="en">Gemini Notebook (formerly NotebookLM)</span>
+        <span lang="fr">Gemini Notebook (anciennement NotebookLM)</span>
       </p>
     </header>
 
@@ -1715,36 +1715,36 @@
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><circle cx="16.5" cy="16.5" r="1.5"/></svg></span>
-        <strong class="pipeline__name"><span lang="fr">Résumé</span><span lang="en">Summary</span></strong>
-        <code class="pipeline__meta"><span lang="fr">avec sources</span><span lang="en">cited</span></code>
+        <strong class="pipeline__name"><span lang="en">Summary</span><span lang="fr">Résumé</span></strong>
+        <code class="pipeline__meta"><span lang="en">cited</span><span lang="fr">avec sources</span></code>
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg></span>
         <strong class="pipeline__name">Audio Overview</strong>
-        <code class="pipeline__meta"><span lang="fr">balado</span><span lang="en">podcast</span></code>
+        <code class="pipeline__meta"><span lang="en">podcast</span><span lang="fr">balado</span></code>
       </li>
     </ol>
 
     <dl class="w345-volets">
       <div class="w345-volet card reveal">
-        <dt><span lang="fr">EN BREF</span><span lang="en">THE PITCH</span></dt>
+        <dt><span lang="en">THE PITCH</span><span lang="fr">EN BREF</span></dt>
         <dd>
-          <p lang="fr">On colle l'URL comme source. Résumé, guide d'étude, <em>Audio Overview</em>. Zéro code, zéro déploiement, zéro honte.</p>
           <p lang="en">Paste the URL as a source. Summary, study guide, <em>Audio Overview</em>. Zero code, zero deploy, zero shame.</p>
+          <p lang="fr">On colle l'URL comme source. Résumé, guide d'étude, <em>Audio Overview</em>. Zéro code, zéro déploiement, zéro honte.</p>
         </dd>
       </div>
       <div class="w345-volet card reveal">
-        <dt><span lang="fr">IDÉAL POUR</span><span lang="en">GREAT FOR</span></dt>
+        <dt><span lang="en">GREAT FOR</span><span lang="fr">IDÉAL POUR</span></dt>
         <dd>
-          <p lang="fr">Apprendre, réviser, préparer une réunion. Des réponses avec citations, et une version gratuite.</p>
           <p lang="en">Learning, studying, prepping for a meeting. Cited answers, and there's a free tier.</p>
+          <p lang="fr">Apprendre, réviser, préparer une réunion. Des réponses avec citations, et une version gratuite.</p>
         </dd>
       </div>
       <div class="w345-volet w345-volet--catch card reveal">
-        <dt><span lang="fr">LE HIC</span><span lang="en">THE CATCH</span></dt>
+        <dt><span lang="en">THE CATCH</span><span lang="fr">LE HIC</span></dt>
         <dd>
-          <p lang="fr">Ça s'appuie surtout sur la transcription. Et c'est un outil pour vous, pas une app pour vos utilisateurs.</p>
           <p lang="en">It leans mostly on the transcript. And it's a tool for you, not an app you ship.</p>
+          <p lang="fr">Ça s'appuie surtout sur la transcription. Et c'est un outil pour vous, pas une app pour vos utilisateurs.</p>
         </dd>
       </div>
     </dl>
@@ -1752,7 +1752,7 @@
     <div class="w345-split">
       <div class="w345-split__col">
         <p class="w345-crumbs">
-          <span class="w345-crumbs__label"><span lang="fr">Flux</span><span lang="en">Flow</span></span>
+          <span class="w345-crumbs__label"><span lang="en">Flow</span><span lang="fr">Flux</span></span>
           <span class="w345-crumbs__list">
             <span class="w345-crumb"><code>notebook.google</code></span>
             <span class="w345-crumb__sep" aria-hidden="true">→</span>
@@ -1762,9 +1762,9 @@
           </span>
         </p>
         <div class="w345-zeros" aria-hidden="true">
-          <span class="w345-zero"><b>0</b><span lang="fr">code</span><span lang="en">code</span></span>
-          <span class="w345-zero"><b>0</b><span lang="fr">déploiement</span><span lang="en">deploy</span></span>
-          <span class="w345-zero"><b>0</b><span lang="fr">honte</span><span lang="en">shame</span></span>
+          <span class="w345-zero"><b>0</b><span lang="en">code</span><span lang="fr">code</span></span>
+          <span class="w345-zero"><b>0</b><span lang="en">deploy</span><span lang="fr">déploiement</span></span>
+          <span class="w345-zero"><b>0</b><span lang="en">shame</span><span lang="fr">honte</span></span>
         </div>
       </div>
 
@@ -1773,8 +1773,8 @@
           <svg class="w345-audio__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>
           <figcaption id="s23-audio-cap" class="w345-audio__cap">
             Audio Overview
-            <span class="w345-audio__kind"><span lang="fr">balado à deux voix</span><span lang="en">two-host podcast</span></span>
-            <span class="w345-log__tag"><span lang="fr">visuel illustratif, sans son</span><span lang="en">illustrative visual, no sound</span></span>
+            <span class="w345-audio__kind"><span lang="en">two-host podcast</span><span lang="fr">balado à deux voix</span></span>
+            <span class="w345-log__tag"><span lang="en">illustrative visual, no sound</span><span lang="fr">visuel illustratif, sans son</span></span>
           </figcaption>
         </div>
         <div class="w345-audio__hosts" aria-hidden="true">
@@ -1791,7 +1791,7 @@
           <button type="button" class="w345-audio__toggle" data-w345-audio-toggle hidden>
             <svg class="w345-audio__ic w345-audio__ic--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>
             <svg class="w345-audio__ic w345-audio__ic--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>
-            <span class="w345-audio__lbl" data-w345-audio-label><span lang="fr">Pause</span><span lang="en">Pause</span></span>
+            <span class="w345-audio__lbl" data-w345-audio-label><span lang="en">Pause</span><span lang="fr">Pause</span></span>
           </button>
           <span class="w345-audio__time" aria-hidden="true">00:00 ━━━━━━━━○──── 12:34</span>
         </div>
@@ -1800,19 +1800,19 @@
 
     <figure class="diagram w345-arch" id="s23-arch" data-diagram aria-labelledby="s23-arch-cap">
       <figcaption id="s23-arch-cap" class="w345-arch__cap">
-        <span lang="fr">Architecture (hors diapositive)</span><span lang="en">Architecture (not on the slide)</span>
+        <span lang="en">Architecture (not on the slide)</span><span lang="fr">Architecture (hors diapositive)</span>
       </figcaption>
       <ol class="diagram__steps">
-        <li data-step="1" data-nodes="ME SRC"><span lang="fr">On ajoute le lien YouTube comme source.</span><span lang="en">Add the YouTube link as a source.</span></li>
-        <li data-step="2" data-nodes="SRC YT"><span lang="fr">Notebook importe la vidéo, surtout sa transcription.</span><span lang="en">Notebook ingests the video, mostly its transcript.</span></li>
-        <li data-step="3" data-nodes="SRC GM"><span lang="fr">On demande un résumé; Gemini répond à partir des sources.</span><span lang="en">Ask for a summary; Gemini answers from the sources.</span></li>
-        <li data-step="4" data-nodes="GM SUM"><span lang="fr">Le résumé cite ses sources.</span><span lang="en">The summary cites its sources.</span></li>
-        <li data-step="5" data-nodes="SUM ME"><span lang="fr">On le lit dans le navigateur. Rien à déployer.</span><span lang="en">Read it in the browser. Nothing to deploy.</span></li>
-        <li data-step="6" data-nodes="GM AO"><span lang="fr">En option : Audio Overview en fait un balado à deux voix.</span><span lang="en">Optional: Audio Overview turns it into a two-host podcast.</span></li>
+        <li data-step="1" data-nodes="ME SRC"><span lang="en">Add the YouTube link as a source.</span><span lang="fr">On ajoute le lien YouTube comme source.</span></li>
+        <li data-step="2" data-nodes="SRC YT"><span lang="en">Notebook ingests the video, mostly its transcript.</span><span lang="fr">Notebook importe la vidéo, surtout sa transcription.</span></li>
+        <li data-step="3" data-nodes="SRC GM"><span lang="en">Ask for a summary; Gemini answers from the sources.</span><span lang="fr">On demande un résumé; Gemini répond à partir des sources.</span></li>
+        <li data-step="4" data-nodes="GM SUM"><span lang="en">The summary cites its sources.</span><span lang="fr">Le résumé cite ses sources.</span></li>
+        <li data-step="5" data-nodes="SUM ME"><span lang="en">Read it in the browser. Nothing to deploy.</span><span lang="fr">On le lit dans le navigateur. Rien à déployer.</span></li>
+        <li data-step="6" data-nodes="GM AO"><span lang="en">Optional: Audio Overview turns it into a two-host podcast.</span><span lang="fr">En option : Audio Overview en fait un balado à deux voix.</span></li>
       </ol>
       <svg class="diagram__svg" viewBox="0 0 960 380" role="img" aria-labelledby="s23-arch-t">
-        <title id="s23-arch-t">Architecture façon 5 : vous ajoutez le lien YouTube comme source dans Gemini Notebook; Gemini répond à partir des sources avec citations; Audio Overview en option. · Way 5 architecture: you add the YouTube link as a source in Gemini Notebook; Gemini answers from the sources with citations; optional Audio Overview.</title>
-        <g class="dg-zone dg-zone--neutral"><rect x="8" y="8" width="204" height="364" rx="14"/><text class="dg-zone__title" x="22" y="30">Navigateur · Browser</text></g>
+        <title id="s23-arch-t">Way 5 architecture: you add the YouTube link as a source in Gemini Notebook; Gemini answers from the sources with citations; optional Audio Overview. · Architecture façon 5 : vous ajoutez le lien YouTube comme source dans Gemini Notebook; Gemini répond à partir des sources avec citations; Audio Overview en option.</title>
+        <g class="dg-zone dg-zone--neutral"><rect x="8" y="8" width="204" height="364" rx="14"/><text class="dg-zone__title" x="22" y="30">Browser · Navigateur</text></g>
         <g class="dg-zone dg-zone--neutral"><rect x="236" y="8" width="488" height="364" rx="14"/><text class="dg-zone__title" x="250" y="30">Gemini Notebook · SaaS Google</text></g>
         <g class="dg-zone dg-zone--plain"><rect x="748" y="8" width="204" height="364" rx="14"/><text class="dg-zone__title" x="762" y="30">Internet</text></g>
         <g class="dg-edge" data-edge="1"><path class="dg-line" d="M196 170 C 226 170, 226 88, 256 88"/><path class="dg-head" d="M256 88 L246 82.5 L246 93.5 Z"/><g class="dg-badge"><circle cx="226" cy="129" r="10"/><text x="226" y="129">1</text></g></g>
@@ -1821,12 +1821,12 @@
         <g class="dg-edge" data-edge="4"><path class="dg-line" d="M492 200 C 470 200, 361 230, 361 270"/><path class="dg-head" d="M361 270 L355.5 260 L366.5 260 Z"/><g class="dg-badge"><circle cx="418" cy="220" r="10"/><text x="418" y="220">4</text></g></g>
         <g class="dg-edge" data-edge="5"><path class="dg-line" d="M256 300 C 110 300, 110 250, 110 210"/><path class="dg-head" d="M110 210 L104.5 220 L115.5 220 Z"/><g class="dg-badge"><circle cx="128" cy="270" r="10"/><text x="128" y="270">5</text></g></g>
         <g class="dg-edge dg-edge--dashed" data-edge="6"><path class="dg-line" d="M602 216 V 290"/><path class="dg-head" d="M602 290 L596.5 280 L607.5 280 Z"/><g class="dg-badge"><circle cx="620" cy="253" r="10"/><text x="620" y="253">6</text></g></g>
-        <g class="dg-node" data-node="ME"><rect x="24" y="150" width="172" height="60" rx="10"/><text class="dg-t" x="110" y="174.5" text-anchor="middle">Vous · You</text><text class="dg-s" x="110" y="193.5" text-anchor="middle">notebook.google</text></g>
-        <g class="dg-node" data-node="SRC"><rect x="256" y="50" width="210" height="76" rx="10"/><text class="dg-t" x="361" y="74" text-anchor="middle">Sources</text><text class="dg-s" x="361" y="93" text-anchor="middle" textLength="194" lengthAdjust="spacingAndGlyphs">lien YouTube · YouTube link</text><text class="dg-s" x="361" y="110" text-anchor="middle">transcription · transcript</text></g>
-        <g class="dg-node" data-node="GM"><rect x="492" y="140" width="220" height="76" rx="10"/><text class="dg-t" x="602" y="164" text-anchor="middle">Gemini</text><text class="dg-s" x="602" y="183" text-anchor="middle">géré · managed</text><text class="dg-s" x="602" y="200" text-anchor="middle" textLength="204" lengthAdjust="spacingAndGlyphs">ancré sur les sources · grounded</text></g>
-        <g class="dg-node" data-node="SUM"><rect x="256" y="270" width="210" height="60" rx="10"/><text class="dg-t" x="361" y="294.5" text-anchor="middle">Résumé · Summary</text><text class="dg-s" x="361" y="313.5" text-anchor="middle">avec citations · cited</text></g>
-        <g class="dg-node" data-node="AO"><rect x="492" y="290" width="220" height="60" rx="10"/><text class="dg-t" x="602" y="314.5" text-anchor="middle">Audio Overview</text><text class="dg-s" x="602" y="333.5" text-anchor="middle">balado · podcast</text></g>
-        <g class="dg-node" data-node="YT"><rect x="766" y="58" width="168" height="60" rx="10"/><text class="dg-t" x="850" y="82.5" text-anchor="middle">YouTube</text><text class="dg-s" x="850" y="101.5" text-anchor="middle">vidéo · video</text></g>
+        <g class="dg-node" data-node="ME"><rect x="24" y="150" width="172" height="60" rx="10"/><text class="dg-t" x="110" y="174.5" text-anchor="middle">You · Vous</text><text class="dg-s" x="110" y="193.5" text-anchor="middle">notebook.google</text></g>
+        <g class="dg-node" data-node="SRC"><rect x="256" y="50" width="210" height="76" rx="10"/><text class="dg-t" x="361" y="74" text-anchor="middle">Sources</text><text class="dg-s" x="361" y="93" text-anchor="middle" textLength="194" lengthAdjust="spacingAndGlyphs">YouTube link · lien YouTube</text><text class="dg-s" x="361" y="110" text-anchor="middle">transcript · transcription</text></g>
+        <g class="dg-node" data-node="GM"><rect x="492" y="140" width="220" height="76" rx="10"/><text class="dg-t" x="602" y="164" text-anchor="middle">Gemini</text><text class="dg-s" x="602" y="183" text-anchor="middle">managed · géré</text><text class="dg-s" x="602" y="200" text-anchor="middle" textLength="204" lengthAdjust="spacingAndGlyphs">grounded · ancré sur les sources</text></g>
+        <g class="dg-node" data-node="SUM"><rect x="256" y="270" width="210" height="60" rx="10"/><text class="dg-t" x="361" y="294.5" text-anchor="middle">Summary · Résumé</text><text class="dg-s" x="361" y="313.5" text-anchor="middle">cited · avec citations</text></g>
+        <g class="dg-node" data-node="AO"><rect x="492" y="290" width="220" height="60" rx="10"/><text class="dg-t" x="602" y="314.5" text-anchor="middle">Audio Overview</text><text class="dg-s" x="602" y="333.5" text-anchor="middle">podcast · balado</text></g>
+        <g class="dg-node" data-node="YT"><rect x="766" y="58" width="168" height="60" rx="10"/><text class="dg-t" x="850" y="82.5" text-anchor="middle">YouTube</text><text class="dg-s" x="850" y="101.5" text-anchor="middle">video · vidéo</text></g>
       </svg>
       <div class="diagram__controls"></div>
     </figure>
@@ -1848,12 +1848,12 @@
       <path class="w345-which__snow w345-which__snow--2" d="M48 40 v18 M39 44.5 l18 9 M39 53.5 l18 -9"/>
     </svg>
     <h2 id="s24-title" class="w345-which__title bi-stack">
-      <span lang="fr">CINQ FAÇONS. LAQUELLE?</span>
       <span lang="en">FIVE WAYS. WHICH ONE?</span>
+      <span lang="fr">CINQ FAÇONS. LAQUELLE?</span>
     </h2>
     <p class="w345-divider__sub">
-      <span lang="fr">On les met côte à côte, puis on tranche.</span>
       <span lang="en">Side by side, then a verdict.</span>
+      <span lang="fr">On les met côte à côte, puis on tranche.</span>
     </p>
   </div>
 </section>
@@ -1863,8 +1863,8 @@
   <div class="slide__inner">
     <header class="fin-head">
       <p class="fin-kicker" aria-hidden="true"><span class="fin-dots"><i></i><i></i><i></i><i></i><i></i></span></p>
-      <h2 id="s25-title" class="bi-stack"><span lang="fr">Le pointage</span> <span lang="en">The scorecard</span></h2>
-      <p class="fin-sub"><span lang="fr">Aucune option ne gagne sur toute la ligne.</span> <span lang="en">No single way wins everywhere.</span></p>
+      <h2 id="s25-title" class="bi-stack"><span lang="en">The scorecard</span> <span lang="fr">Le pointage</span></h2>
+      <p class="fin-sub"><span lang="en">No single way wins everywhere.</span> <span lang="fr">Aucune option ne gagne sur toute la ligne.</span></p>
     </header>
 
     <div class="fin-score-layout">
@@ -1872,48 +1872,48 @@
         <div class="scorecard" data-upto="5" data-interactive></div>
         <noscript>
           <table class="fin-static-table">
-            <caption><span lang="fr">Le pointage</span> <span lang="en">The scorecard</span></caption>
+            <caption><span lang="en">The scorecard</span> <span lang="fr">Le pointage</span></caption>
             <thead>
               <tr>
-                <th scope="col"><span lang="fr">Approche</span> <span lang="en">Way</span></th>
-                <th scope="col"><span lang="fr">Où ça roule</span> <span lang="en">Runs on</span></th>
-                <th scope="col"><span lang="fr">Wi-Fi requis</span> <span lang="en">Wi-Fi needed</span></th>
-                <th scope="col"><span lang="fr">Voit la vidéo?</span> <span lang="en">Sees the video?</span></th>
-                <th scope="col"><span lang="fr">Qui code?</span> <span lang="en">Who codes?</span></th>
-                <th scope="col"><span lang="fr">Coût</span> <span lang="en">Cost</span></th>
-                <th scope="col"><span lang="fr">Idéal pour</span> <span lang="en">Best for</span></th>
+                <th scope="col"><span lang="en">Way</span> <span lang="fr">Approche</span></th>
+                <th scope="col"><span lang="en">Runs on</span> <span lang="fr">Où ça roule</span></th>
+                <th scope="col"><span lang="en">Wi-Fi needed</span> <span lang="fr">Wi-Fi requis</span></th>
+                <th scope="col"><span lang="en">Sees the video?</span> <span lang="fr">Voit la vidéo?</span></th>
+                <th scope="col"><span lang="en">Who codes?</span> <span lang="fr">Qui code?</span></th>
+                <th scope="col"><span lang="en">Cost</span> <span lang="fr">Coût</span></th>
+                <th scope="col"><span lang="en">Best for</span> <span lang="fr">Idéal pour</span></th>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">1 · Google Cloud</th><td>Cloud Run</td><td><span lang="fr">Oui</span> <span lang="en">Yes</span></td><td><span lang="fr">Oui (selon le code)</span> <span lang="en">Yes (depends on code)</span></td><td><span lang="fr">Vous</span> <span lang="en">You</span></td><td><span lang="fr">Facturation GCP</span> <span lang="en">GCP billing</span></td><td><span lang="fr">Livrer</span> <span lang="en">Shipping</span></td></tr>
-              <tr><th scope="row">2 · Antigravity + API</th><td>Machine + API</td><td><span lang="fr">Oui</span> <span lang="en">Yes</span></td><td><span lang="fr">Si muet</span> <span lang="en">If silent</span></td><td><span lang="fr">L’agent</span> <span lang="en">The agent</span></td><td><span lang="fr">À l’usage</span> <span lang="en">Pay per use</span></td><td><span lang="fr">Itérer</span> <span lang="en">Iterating</span></td></tr>
-              <tr><th scope="row">3 · Antigravity + Gemma 4</th><td>Machine</td><td><span lang="fr">Non</span> <span lang="en">No</span></td><td><span lang="fr">Si muet</span> <span lang="en">If silent</span></td><td><span lang="fr">L’agent</span> <span lang="en">The agent</span></td><td><span lang="fr">Votre RAM</span> <span lang="en">Your RAM</span></td><td><span lang="fr">Confidentialité</span> <span lang="en">Privacy</span></td></tr>
-              <tr><th scope="row">4 · AI Studio</th><td>Cloud Run</td><td><span lang="fr">Oui</span> <span lang="en">Yes</span></td><td><span lang="fr">Oui</span> <span lang="en">Yes</span></td><td>AI Studio</td><td>Starter Tier*</td><td><span lang="fr">Prototyper</span> <span lang="en">Prototyping</span></td></tr>
-              <tr><th scope="row">5 · Gemini Notebook</th><td>SaaS Google</td><td><span lang="fr">Oui</span> <span lang="en">Yes</span></td><td><span lang="fr">Non</span> <span lang="en">No</span></td><td><span lang="fr">Personne</span> <span lang="en">Nobody</span></td><td><span lang="fr">Gratuit*</span> <span lang="en">Free*</span></td><td><span lang="fr">Apprendre</span> <span lang="en">Learning</span></td></tr>
+              <tr><th scope="row">1 · Google Cloud</th><td>Cloud Run</td><td><span lang="en">Yes</span> <span lang="fr">Oui</span></td><td><span lang="en">Yes (depends on code)</span> <span lang="fr">Oui (selon le code)</span></td><td><span lang="en">You</span> <span lang="fr">Vous</span></td><td><span lang="en">GCP billing</span> <span lang="fr">Facturation GCP</span></td><td><span lang="en">Shipping</span> <span lang="fr">Livrer</span></td></tr>
+              <tr><th scope="row">2 · Antigravity + API</th><td>Machine + API</td><td><span lang="en">Yes</span> <span lang="fr">Oui</span></td><td><span lang="en">If silent</span> <span lang="fr">Si muet</span></td><td><span lang="en">The agent</span> <span lang="fr">L’agent</span></td><td><span lang="en">Pay per use</span> <span lang="fr">À l’usage</span></td><td><span lang="en">Iterating</span> <span lang="fr">Itérer</span></td></tr>
+              <tr><th scope="row">3 · Antigravity + Gemma 4</th><td>Machine</td><td><span lang="en">No</span> <span lang="fr">Non</span></td><td><span lang="en">If silent</span> <span lang="fr">Si muet</span></td><td><span lang="en">The agent</span> <span lang="fr">L’agent</span></td><td><span lang="en">Your RAM</span> <span lang="fr">Votre RAM</span></td><td><span lang="en">Privacy</span> <span lang="fr">Confidentialité</span></td></tr>
+              <tr><th scope="row">4 · AI Studio</th><td>Cloud Run</td><td><span lang="en">Yes</span> <span lang="fr">Oui</span></td><td><span lang="en">Yes</span> <span lang="fr">Oui</span></td><td>AI Studio</td><td>Starter Tier*</td><td><span lang="en">Prototyping</span> <span lang="fr">Prototyper</span></td></tr>
+              <tr><th scope="row">5 · Gemini Notebook</th><td>SaaS Google</td><td><span lang="en">Yes</span> <span lang="fr">Oui</span></td><td><span lang="en">No</span> <span lang="fr">Non</span></td><td><span lang="en">Nobody</span> <span lang="fr">Personne</span></td><td><span lang="en">Free*</span> <span lang="fr">Gratuit*</span></td><td><span lang="en">Learning</span> <span lang="fr">Apprendre</span></td></tr>
             </tbody>
           </table>
-          <p class="fin-footnote"><span lang="fr">* Offres, prix et limites susceptibles de changer.</span> <span lang="en">* Offers, prices, and limits may change.</span></p>
+          <p class="fin-footnote"><span lang="en">* Offers, prices, and limits may change.</span> <span lang="fr">* Offres, prix et limites susceptibles de changer.</span></p>
         </noscript>
       </div>
 
       <aside class="poll2" aria-labelledby="s25-poll-title" data-poll2>
         <h3 id="s25-poll-title" class="poll2__title">
           <span class="poll2__icon" aria-hidden="true">📊</span>
-          <span lang="fr">Sondage, 2e tour : avez-vous changé d’avis?</span>
           <span lang="en">Poll, round two: did you change your mind?</span>
+          <span lang="fr">Sondage, 2e tour : avez-vous changé d’avis?</span>
         </h3>
         <fieldset class="poll2__options">
-          <legend><span lang="fr">Votre choix maintenant</span> <span lang="en">Your pick now</span></legend>
-          <label class="poll2__opt fin-way1"><input type="radio" name="poll2" value="1"><span class="fin-num" aria-hidden="true">1</span><span class="poll2__txt"><span lang="fr">Tout dans Google Cloud</span><span lang="en">All-in on Google Cloud</span></span></label>
-          <label class="poll2__opt fin-way2"><input type="radio" name="poll2" value="2"><span class="fin-num" aria-hidden="true">2</span><span class="poll2__txt"><span lang="fr">En local + API Gemini</span><span lang="en">Local + Gemini API</span></span></label>
-          <label class="poll2__opt fin-way3"><input type="radio" name="poll2" value="3"><span class="fin-num" aria-hidden="true">3</span><span class="poll2__txt"><span lang="fr">Tout en local + Gemma 4</span><span lang="en">Fully local + Gemma 4</span></span></label>
-          <label class="poll2__opt fin-way4"><input type="radio" name="poll2" value="4"><span class="fin-num" aria-hidden="true">4</span><span class="poll2__txt"><span lang="fr">SaaS à fond. Let’s go!</span><span lang="en">Full SaaS. Let’s go!</span></span></label>
-          <label class="poll2__opt fin-way5"><input type="radio" name="poll2" value="5"><span class="fin-num" aria-hidden="true">5</span><span class="poll2__txt"><span lang="fr">Pourquoi coder, au fond?</span><span lang="en">Why build it at all?</span></span></label>
+          <legend><span lang="en">Your pick now</span> <span lang="fr">Votre choix maintenant</span></legend>
+          <label class="poll2__opt fin-way1"><input type="radio" name="poll2" value="1"><span class="fin-num" aria-hidden="true">1</span><span class="poll2__txt"><span lang="en">All-in on Google Cloud</span><span lang="fr">Tout dans Google Cloud</span></span></label>
+          <label class="poll2__opt fin-way2"><input type="radio" name="poll2" value="2"><span class="fin-num" aria-hidden="true">2</span><span class="poll2__txt"><span lang="en">Local + Gemini API</span><span lang="fr">En local + API Gemini</span></span></label>
+          <label class="poll2__opt fin-way3"><input type="radio" name="poll2" value="3"><span class="fin-num" aria-hidden="true">3</span><span class="poll2__txt"><span lang="en">Fully local + Gemma 4</span><span lang="fr">Tout en local + Gemma 4</span></span></label>
+          <label class="poll2__opt fin-way4"><input type="radio" name="poll2" value="4"><span class="fin-num" aria-hidden="true">4</span><span class="poll2__txt"><span lang="en">Full SaaS. Let’s go!</span><span lang="fr">SaaS à fond. Let’s go!</span></span></label>
+          <label class="poll2__opt fin-way5"><input type="radio" name="poll2" value="5"><span class="fin-num" aria-hidden="true">5</span><span class="poll2__txt"><span lang="en">Why build it at all?</span><span lang="fr">Pourquoi coder, au fond?</span></span></label>
         </fieldset>
         <div class="poll2__result" data-poll2-result aria-live="polite"></div>
         <p class="poll2__foot">
-          <button type="button" class="poll2__reset" data-poll2-reset hidden><span lang="fr">Effacer mon vote</span> <span lang="en">Clear my vote</span></button>
-          <small><span lang="fr">Votes gardés seulement dans ce navigateur.</span> <span lang="en">Votes stay in this browser only.</span></small>
+          <button type="button" class="poll2__reset" data-poll2-reset hidden><span lang="en">Clear my vote</span> <span lang="fr">Effacer mon vote</span></button>
+          <small><span lang="en">Votes stay in this browser only.</span> <span lang="fr">Votes gardés seulement dans ce navigateur.</span></small>
         </p>
       </aside>
     </div>
@@ -1924,8 +1924,8 @@
 <section class="slide fin-slide" id="s26" data-slide="26" data-time="39:25" data-dur="90" aria-labelledby="s26-title">
   <div class="slide__inner">
     <header class="fin-head">
-      <h2 id="s26-title" class="bi-stack"><span lang="fr">Et après?</span> <span lang="en">What’s next?</span></h2>
-      <p class="fin-sub"><span lang="fr">Ce qui s’en vient, et quoi bâtir ensuite.</span> <span lang="en">What’s coming, and what to build next.</span></p>
+      <h2 id="s26-title" class="bi-stack"><span lang="en">What’s next?</span> <span lang="fr">Et après?</span></h2>
+      <p class="fin-sub"><span lang="en">What’s coming, and what to build next.</span> <span lang="fr">Ce qui s’en vient, et quoi bâtir ensuite.</span></p>
     </header>
 
     <ol class="next-cards">
@@ -1939,9 +1939,9 @@
           <rect class="na-scan" x="10" y="18" width="4" height="56" rx="2"/>
         </svg>
         <span class="next-num" aria-hidden="true">1</span>
-        <h3 class="next-title"><span lang="fr">Les modèles vont regarder ET lire</span> <span lang="en">Models will watch AND read</span></h3>
-        <p lang="fr">Gemini 4 peut parcourir la vidéo et demander lui-même la transcription, des images ou l’audio.</p>
+        <h3 class="next-title"><span lang="en">Models will watch AND read</span> <span lang="fr">Les modèles vont regarder ET lire</span></h3>
         <p lang="en">Gemini 4 can move through the video and ask for the transcript, frames, or audio on its own.</p>
+        <p lang="fr">Gemini 4 peut parcourir la vidéo et demander lui-même la transcription, des images ou l’audio.</p>
       </li>
 
       <li class="next-card next-card--2 reveal">
@@ -1954,9 +1954,9 @@
           <text class="na-count" x="80" y="94" text-anchor="middle">×1000</text>
         </svg>
         <span class="next-num" aria-hidden="true">2</span>
-        <h3 class="next-title"><span lang="fr">1 000 vidéos, pas une</span> <span lang="en">1,000 videos, not one</span></h3>
-        <p lang="fr">Une playlist, une session de cours au complet, en lot : même app, autre échelle.</p>
+        <h3 class="next-title"><span lang="en">1,000 videos, not one</span> <span lang="fr">1 000 vidéos, pas une</span></h3>
         <p lang="en">A playlist, a whole semester of lectures, in batch: same app, different scale.</p>
+        <p lang="fr">Une playlist, une session de cours au complet, en lot : même app, autre échelle.</p>
       </li>
 
       <li class="next-card next-card--3 reveal">
@@ -1968,9 +1968,9 @@
           <rect class="na-cite" x="114" y="70" width="32" height="10" rx="5"/>
         </svg>
         <span class="next-num" aria-hidden="true">3</span>
-        <h3 class="next-title"><span lang="fr">Posez des questions à vos vidéos</span> <span lang="en">Ask your videos questions</span></h3>
-        <p lang="fr">Du résumé au RAG multimodal, avec citations. Votre prochain projet de fin de semaine.</p>
+        <h3 class="next-title"><span lang="en">Ask your videos questions</span> <span lang="fr">Posez des questions à vos vidéos</span></h3>
         <p lang="en">From summaries to multimodal RAG, with citations. Your next weekend project.</p>
+        <p lang="fr">Du résumé au RAG multimodal, avec citations. Votre prochain projet de fin de semaine.</p>
       </li>
     </ol>
   </div>
@@ -1980,39 +1980,39 @@
 <section class="slide fin-slide" id="s27" data-slide="27" data-time="40:55" data-dur="180" aria-labelledby="s27-title">
   <div class="slide__inner">
     <header class="fin-head">
-      <h2 id="s27-title" class="bi-stack"><span lang="fr">Alors… on code ou pas?</span> <span lang="en">So… build it or not?</span></h2>
-      <p class="fin-sub"><span lang="fr">Trois questions. On avance seulement avec une raison.</span> <span lang="en">Three questions. Only move on when you have a reason.</span></p>
+      <h2 id="s27-title" class="bi-stack"><span lang="en">So… build it or not?</span> <span lang="fr">Alors… on code ou pas?</span></h2>
+      <p class="fin-sub"><span lang="en">Three questions. Only move on when you have a reason.</span> <span lang="fr">Trois questions. On avance seulement avec une raison.</span></p>
     </header>
 
     <!-- Static three-question summary (always visible; the no-JS version of the wizard) -->
     <ol class="bon-steps">
       <li class="bon-step bon-step--prompt reveal">
-        <p class="bon-step__head"><span class="lane lane--prompt">PROMPT</span> <span class="bon-step__ways"><span lang="fr">Façons 5, 4</span> <span lang="en">Ways 5, 4</span></span></p>
-        <h3 class="bon-step__q"><span lang="fr">Le modèle fait-il la job?</span> <span lang="en">Can the model do the job?</span></h3>
-        <p lang="fr">Validez avec Notebook ou AI Studio avant d’écrire une ligne. Pour vous, une fois? C’est réglé.</p>
+        <p class="bon-step__head"><span class="lane lane--prompt">PROMPT</span> <span class="bon-step__ways"><span lang="en">Ways 5, 4</span> <span lang="fr">Façons 5, 4</span></span></p>
+        <h3 class="bon-step__q"><span lang="en">Can the model do the job?</span> <span lang="fr">Le modèle fait-il la job?</span></h3>
         <p lang="en">Validate in Notebook or AI Studio before writing a line. For you, just once? You’re done.</p>
-        <p class="bon-step__next"><span lang="fr">→ Étape suivante si c’est pour d’autres ou à répéter.</span> <span lang="en">→ Move on when others need it, or when it’s recurring.</span></p>
+        <p lang="fr">Validez avec Notebook ou AI Studio avant d’écrire une ligne. Pour vous, une fois? C’est réglé.</p>
+        <p class="bon-step__next"><span lang="en">→ Move on when others need it, or when it’s recurring.</span> <span lang="fr">→ Étape suivante si c’est pour d’autres ou à répéter.</span></p>
       </li>
       <li class="bon-step bon-step--build reveal">
-        <p class="bon-step__head"><span class="lane lane--build">BUILD</span> <span class="bon-step__ways"><span lang="fr">Façons 2, 3</span> <span lang="en">Ways 2, 3</span></span></p>
-        <h3 class="bon-step__q"><span lang="fr">Que voit le modèle, et où roule-t-il?</span> <span lang="en">What does it see, and where does it run?</span></h3>
-        <p lang="fr">L’agent écrit le code, vous prenez les décisions : regarder ou lire, cloud ou local, quelles données sortent.</p>
+        <p class="bon-step__head"><span class="lane lane--build">BUILD</span> <span class="bon-step__ways"><span lang="en">Ways 2, 3</span> <span lang="fr">Façons 2, 3</span></span></p>
+        <h3 class="bon-step__q"><span lang="en">What does it see, and where does it run?</span> <span lang="fr">Que voit le modèle, et où roule-t-il?</span></h3>
         <p lang="en">The agent writes the code, you make the calls: watch or read, cloud or local, what data leaves.</p>
-        <p class="bon-step__next"><span lang="fr">→ Étape suivante si quelqu’un d’autre doit l’utiliser.</span> <span lang="en">→ Move on when someone else has to use it.</span></p>
+        <p lang="fr">L’agent écrit le code, vous prenez les décisions : regarder ou lire, cloud ou local, quelles données sortent.</p>
+        <p class="bon-step__next"><span lang="en">→ Move on when someone else has to use it.</span> <span lang="fr">→ Étape suivante si quelqu’un d’autre doit l’utiliser.</span></p>
       </li>
       <li class="bon-step bon-step--ship reveal">
-        <p class="bon-step__head"><span class="lane lane--ship">SHIP</span> <span class="bon-step__ways"><span lang="fr">Façons 1, 4</span> <span lang="en">Ways 1, 4</span></span></p>
-        <h3 class="bon-step__q"><span lang="fr">Où ça vit, et qui paie?</span> <span lang="en">Where does it live, and who pays?</span></h3>
-        <p lang="fr">Cloud Run pour partager et réduire à zéro instance, AI Studio pour publier vite, la machine locale quand rien ne doit sortir.</p>
+        <p class="bon-step__head"><span class="lane lane--ship">SHIP</span> <span class="bon-step__ways"><span lang="en">Ways 1, 4</span> <span lang="fr">Façons 1, 4</span></span></p>
+        <h3 class="bon-step__q"><span lang="en">Where does it live, and who pays?</span> <span lang="fr">Où ça vit, et qui paie?</span></h3>
         <p lang="en">Cloud Run to share and scale to zero, AI Studio to publish fast, the local machine when nothing can leave.</p>
-        <p class="bon-step__next"><span lang="fr">→ Sans oublier : clé API hors de Git, alerte de budget, ménage.</span> <span lang="en">→ And don’t forget: keys out of Git, a budget alert, cleanup.</span></p>
+        <p lang="fr">Cloud Run pour partager et réduire à zéro instance, AI Studio pour publier vite, la machine locale quand rien ne doit sortir.</p>
+        <p class="bon-step__next"><span lang="en">→ And don’t forget: keys out of Git, a budget alert, cleanup.</span> <span lang="fr">→ Sans oublier : clé API hors de Git, alerte de budget, ménage.</span></p>
       </li>
     </ol>
 
     <!-- Interactive wizard (revealed by finale.js) -->
     <div class="wiz" data-wizard hidden>
       <div class="wiz__top">
-        <h3 class="wiz__title"><span class="wiz__spark" aria-hidden="true">✨</span> <span lang="fr">À vous : trois questions, une façon</span> <span lang="en">Your turn: three questions, one way</span></h3>
+        <h3 class="wiz__title"><span class="wiz__spark" aria-hidden="true">✨</span> <span lang="en">Your turn: three questions, one way</span> <span lang="fr">À vous : trois questions, une façon</span></h3>
         <ol class="wiz__track" aria-hidden="true">
           <li class="wiz__stop wiz__stop--prompt" data-stop="1"><span>PROMPT</span></li>
           <li class="wiz__stop wiz__stop--build" data-stop="2"><span>BUILD</span></li>
@@ -2024,106 +2024,106 @@
       <div class="wiz__step" data-step="1" role="group" aria-labelledby="s27-q1">
         <p class="wiz__q" id="s27-q1" tabindex="-1">
           <span class="lane lane--prompt">PROMPT</span>
-          <span class="wiz__count"><span lang="fr">Question 1 sur 3</span> <span lang="en">Question 1 of 3</span></span>
-          <strong class="wiz__qtext"><span lang="fr">Le modèle fait-il la job?</span> <span lang="en">Can the model do the job?</span></strong>
+          <span class="wiz__count"><span lang="en">Question 1 of 3</span> <span lang="fr">Question 1 sur 3</span></span>
+          <strong class="wiz__qtext"><span lang="en">Can the model do the job?</span> <span lang="fr">Le modèle fait-il la job?</span></strong>
         </p>
         <div class="wiz__answers">
-          <button type="button" class="wiz__ans" data-way="5" data-choice-fr="Pour moi, une fois" data-choice-en="Just for me, once"><span lang="fr">Oui, et c’est pour moi, une fois</span> <span lang="en">Yes, and it’s just for me, once</span></button>
-          <button type="button" class="wiz__ans" data-go="2" data-choice-fr="Pour d’autres ou à répéter" data-choice-en="Others need it, or recurring"><span lang="fr">Oui, mais c’est pour d’autres ou à répéter</span> <span lang="en">Yes, but others need it, or it’s recurring</span></button>
-          <button type="button" class="wiz__ans" data-way="5" data-choice-fr="Pas encore validé" data-choice-en="Not validated yet"><span lang="fr">Je ne sais pas encore</span> <span lang="en">I don’t know yet</span></button>
+          <button type="button" class="wiz__ans" data-way="5" data-choice-fr="Pour moi, une fois" data-choice-en="Just for me, once"><span lang="en">Yes, and it’s just for me, once</span> <span lang="fr">Oui, et c’est pour moi, une fois</span></button>
+          <button type="button" class="wiz__ans" data-go="2" data-choice-fr="Pour d’autres ou à répéter" data-choice-en="Others need it, or recurring"><span lang="en">Yes, but others need it, or it’s recurring</span> <span lang="fr">Oui, mais c’est pour d’autres ou à répéter</span></button>
+          <button type="button" class="wiz__ans" data-way="5" data-choice-fr="Pas encore validé" data-choice-en="Not validated yet"><span lang="en">I don’t know yet</span> <span lang="fr">Je ne sais pas encore</span></button>
         </div>
       </div>
 
       <div class="wiz__step" data-step="2" role="group" aria-labelledby="s27-q2" hidden>
         <p class="wiz__q" id="s27-q2" tabindex="-1">
           <span class="lane lane--build">BUILD</span>
-          <span class="wiz__count"><span lang="fr">Question 2 sur 3</span> <span lang="en">Question 2 of 3</span></span>
-          <strong class="wiz__qtext"><span lang="fr">Que voit le modèle, et où roule-t-il?</span> <span lang="en">What does it see, and where does it run?</span></strong>
+          <span class="wiz__count"><span lang="en">Question 2 of 3</span> <span lang="fr">Question 2 sur 3</span></span>
+          <strong class="wiz__qtext"><span lang="en">What does it see, and where does it run?</span> <span lang="fr">Que voit le modèle, et où roule-t-il?</span></strong>
         </p>
         <div class="wiz__answers">
-          <button type="button" class="wiz__ans" data-way="2" data-choice-fr="Pour moi, le cloud est OK" data-choice-en="For me, cloud is fine"><span lang="fr">Pour moi, et le cloud est OK</span> <span lang="en">For me, and cloud is fine</span></button>
-          <button type="button" class="wiz__ans" data-way="3" data-choice-fr="Pour moi, aucune donnée ne sort" data-choice-en="For me, no data leaves"><span lang="fr">Pour moi, mais aucune donnée ne sort</span> <span lang="en">For me, but no data can leave</span></button>
-          <button type="button" class="wiz__ans" data-go="3" data-choice-fr="Quelqu’un d’autre doit l’utiliser" data-choice-en="Someone else has to use it"><span lang="fr">Quelqu’un d’autre doit l’utiliser</span> <span lang="en">Someone else has to use it</span></button>
+          <button type="button" class="wiz__ans" data-way="2" data-choice-fr="Pour moi, le cloud est OK" data-choice-en="For me, cloud is fine"><span lang="en">For me, and cloud is fine</span> <span lang="fr">Pour moi, et le cloud est OK</span></button>
+          <button type="button" class="wiz__ans" data-way="3" data-choice-fr="Pour moi, aucune donnée ne sort" data-choice-en="For me, no data leaves"><span lang="en">For me, but no data can leave</span> <span lang="fr">Pour moi, mais aucune donnée ne sort</span></button>
+          <button type="button" class="wiz__ans" data-go="3" data-choice-fr="Quelqu’un d’autre doit l’utiliser" data-choice-en="Someone else has to use it"><span lang="en">Someone else has to use it</span> <span lang="fr">Quelqu’un d’autre doit l’utiliser</span></button>
         </div>
       </div>
 
       <div class="wiz__step" data-step="3" role="group" aria-labelledby="s27-q3" hidden>
         <p class="wiz__q" id="s27-q3" tabindex="-1">
           <span class="lane lane--ship">SHIP</span>
-          <span class="wiz__count"><span lang="fr">Question 3 sur 3</span> <span lang="en">Question 3 of 3</span></span>
-          <strong class="wiz__qtext"><span lang="fr">Où ça vit, et qui paie?</span> <span lang="en">Where does it live, and who pays?</span></strong>
+          <span class="wiz__count"><span lang="en">Question 3 of 3</span> <span lang="fr">Question 3 sur 3</span></span>
+          <strong class="wiz__qtext"><span lang="en">Where does it live, and who pays?</span> <span lang="fr">Où ça vit, et qui paie?</span></strong>
         </p>
         <div class="wiz__answers">
-          <button type="button" class="wiz__ans" data-way="1" data-choice-fr="Cloud Run : partager, réduire à zéro" data-choice-en="Cloud Run: share, scale to zero"><span lang="fr">Cloud Run : partager et réduire à zéro instance</span> <span lang="en">Cloud Run: share and scale to zero</span></button>
-          <button type="button" class="wiz__ans" data-way="4" data-choice-fr="AI Studio : publier vite" data-choice-en="AI Studio: publish fast"><span lang="fr">AI Studio : publier vite</span> <span lang="en">AI Studio: publish fast</span></button>
-          <button type="button" class="wiz__ans" data-way="3" data-choice-fr="La machine locale" data-choice-en="The local machine"><span lang="fr">La machine locale : rien ne doit sortir</span> <span lang="en">The local machine: nothing can leave</span></button>
+          <button type="button" class="wiz__ans" data-way="1" data-choice-fr="Cloud Run : partager, réduire à zéro" data-choice-en="Cloud Run: share, scale to zero"><span lang="en">Cloud Run: share and scale to zero</span> <span lang="fr">Cloud Run : partager et réduire à zéro instance</span></button>
+          <button type="button" class="wiz__ans" data-way="4" data-choice-fr="AI Studio : publier vite" data-choice-en="AI Studio: publish fast"><span lang="en">AI Studio: publish fast</span> <span lang="fr">AI Studio : publier vite</span></button>
+          <button type="button" class="wiz__ans" data-way="3" data-choice-fr="La machine locale" data-choice-en="The local machine"><span lang="en">The local machine: nothing can leave</span> <span lang="fr">La machine locale : rien ne doit sortir</span></button>
         </div>
       </div>
 
       <div class="wiz__result" data-wiz-result hidden>
         <p class="wiz__path" data-wiz-path></p>
-        <h4 class="wiz__rhead" tabindex="-1" data-wiz-rhead><span lang="fr">Notre recommandation</span> <span lang="en">Our pick</span></h4>
+        <h4 class="wiz__rhead" tabindex="-1" data-wiz-rhead><span lang="en">Our pick</span> <span lang="fr">Notre recommandation</span></h4>
 
         <div class="wiz__card fin-way1" data-result="1" hidden>
           <span class="fin-num fin-num--xl" aria-hidden="true">1</span>
           <div>
-            <p class="wiz__name"><span lang="fr">Façon 1 · Tout dans Google Cloud</span> <span lang="en">Way 1 · All-in on Google Cloud</span></p>
+            <p class="wiz__name"><span lang="en">Way 1 · All-in on Google Cloud</span> <span lang="fr">Façon 1 · Tout dans Google Cloud</span></p>
             <p class="wiz__lanes"><span class="lane lane--ship">SHIP</span> <code>Cloud Shell Editor · Cloud Run · Gemini</code></p>
-            <p lang="fr">Cloud Run pour partager et réduire à zéro instance.</p>
             <p lang="en">Cloud Run to share and scale to zero.</p>
-            <p class="wiz__todo"><span lang="fr">Sans oublier : clé API hors de Git, alerte de budget, ménage.</span> <span lang="en">And don’t forget: keys out of Git, a budget alert, cleanup.</span></p>
+            <p lang="fr">Cloud Run pour partager et réduire à zéro instance.</p>
+            <p class="wiz__todo"><span lang="en">And don’t forget: keys out of Git, a budget alert, cleanup.</span> <span lang="fr">Sans oublier : clé API hors de Git, alerte de budget, ménage.</span></p>
           </div>
         </div>
         <div class="wiz__card fin-way2" data-result="2" hidden>
           <span class="fin-num fin-num--xl" aria-hidden="true">2</span>
           <div>
-            <p class="wiz__name"><span lang="fr">Façon 2 · En local + API Gemini</span> <span lang="en">Way 2 · Local + Gemini API</span></p>
+            <p class="wiz__name"><span lang="en">Way 2 · Local + Gemini API</span> <span lang="fr">Façon 2 · En local + API Gemini</span></p>
             <p class="wiz__lanes"><span class="lane lane--build">BUILD</span> <code>Antigravity · FastAPI · Gemini API</code></p>
-            <p lang="fr">L’agent écrit le code, vous prenez les décisions. Idéal pour itérer.</p>
             <p lang="en">The agent writes the code, you make the calls. Best for iterating.</p>
+            <p lang="fr">L’agent écrit le code, vous prenez les décisions. Idéal pour itérer.</p>
           </div>
         </div>
         <div class="wiz__card fin-way3" data-result="3" hidden>
           <span class="fin-num fin-num--xl" aria-hidden="true">3</span>
           <div>
-            <p class="wiz__name"><span lang="fr">Façon 3 · Tout en local + Gemma 4</span> <span lang="en">Way 3 · Fully local + Gemma 4</span></p>
+            <p class="wiz__name"><span lang="en">Way 3 · Fully local + Gemma 4</span> <span lang="fr">Façon 3 · Tout en local + Gemma 4</span></p>
             <p class="wiz__lanes"><span class="lane lane--build">BUILD</span> <code>Antigravity · FastAPI · Lemonade · Gemma 4</code></p>
-            <p lang="fr">La machine locale quand rien ne doit sortir. Pas de Wi-Fi requis; idéal pour la confidentialité.</p>
             <p lang="en">The local machine when nothing can leave. No Wi-Fi needed; best for privacy.</p>
+            <p lang="fr">La machine locale quand rien ne doit sortir. Pas de Wi-Fi requis; idéal pour la confidentialité.</p>
           </div>
         </div>
         <div class="wiz__card fin-way4" data-result="4" hidden>
           <span class="fin-num fin-num--xl" aria-hidden="true">4</span>
           <div>
-            <p class="wiz__name"><span lang="fr">Façon 4 · SaaS à fond. Let’s go!</span> <span lang="en">Way 4 · Full SaaS. Let’s go!</span></p>
+            <p class="wiz__name"><span lang="en">Way 4 · Full SaaS. Let’s go!</span> <span lang="fr">Façon 4 · SaaS à fond. Let’s go!</span></p>
             <p class="wiz__lanes"><span class="lane lane--prompt">PROMPT</span> <span class="lane lane--ship">SHIP</span> <code>AI Studio · Build · Publish</code></p>
-            <p lang="fr">AI Studio pour publier vite. Idéal pour prototyper.</p>
             <p lang="en">AI Studio to publish fast. Best for prototyping.</p>
-            <p class="wiz__todo"><span lang="fr">Sans oublier : clé API hors de Git, alerte de budget, ménage.</span> <span lang="en">And don’t forget: keys out of Git, a budget alert, cleanup.</span></p>
+            <p lang="fr">AI Studio pour publier vite. Idéal pour prototyper.</p>
+            <p class="wiz__todo"><span lang="en">And don’t forget: keys out of Git, a budget alert, cleanup.</span> <span lang="fr">Sans oublier : clé API hors de Git, alerte de budget, ménage.</span></p>
           </div>
         </div>
         <div class="wiz__card fin-way5" data-result="5" hidden>
           <span class="fin-num fin-num--xl" aria-hidden="true">5</span>
           <div>
-            <p class="wiz__name"><span lang="fr">Façon 5 · Pourquoi coder, au fond?</span> <span lang="en">Way 5 · Why build it at all?</span></p>
+            <p class="wiz__name"><span lang="en">Way 5 · Why build it at all?</span> <span lang="fr">Façon 5 · Pourquoi coder, au fond?</span></p>
             <p class="wiz__lanes"><span class="lane lane--prompt">PROMPT</span> <code>Gemini Notebook</code></p>
-            <p lang="fr">Validez avec Notebook ou AI Studio avant d’écrire une ligne. Pour vous, une fois? C’est réglé.</p>
             <p lang="en">Validate in Notebook or AI Studio before writing a line. For you, just once? You’re done.</p>
+            <p lang="fr">Validez avec Notebook ou AI Studio avant d’écrire une ligne. Pour vous, une fois? C’est réglé.</p>
           </div>
         </div>
-        <p class="wiz__see"><a href="#s25"><span lang="fr">Comparer dans le pointage</span> <span lang="en">Compare in the scorecard</span></a></p>
+        <p class="wiz__see"><a href="#s25"><span lang="en">Compare in the scorecard</span> <span lang="fr">Comparer dans le pointage</span></a></p>
       </div>
 
       <div class="wiz__nav">
-        <button type="button" class="wiz__btn" data-wiz-back disabled><span aria-hidden="true">◀</span> <span lang="fr">Retour</span> <span lang="en">Back</span></button>
-        <button type="button" class="wiz__btn" data-wiz-restart><span aria-hidden="true">⟲</span> <span lang="fr">Recommencer</span> <span lang="en">Start over</span></button>
+        <button type="button" class="wiz__btn" data-wiz-back disabled><span aria-hidden="true">◀</span> <span lang="en">Back</span> <span lang="fr">Retour</span></button>
+        <button type="button" class="wiz__btn" data-wiz-restart><span aria-hidden="true">⟲</span> <span lang="en">Start over</span> <span lang="fr">Recommencer</span></button>
       </div>
       <p class="visually-hidden" role="status" data-wiz-status></p>
     </div>
 
     <blockquote class="bon-quote" data-bon-quote>
-      <p lang="fr">Aujourd’hui, une seule façon sur cinq nous a fait écrire du code nous-mêmes. Le métier glisse : moins taper, plus décider.</p>
       <p lang="en">Today, only one way in five had us writing code ourselves. The job is shifting: less typing, more deciding.</p>
+      <p lang="fr">Aujourd’hui, une seule façon sur cinq nous a fait écrire du code nous-mêmes. Le métier glisse : moins taper, plus décider.</p>
     </blockquote>
   </div>
 </section>
@@ -2146,14 +2146,14 @@
         <text class="gb-t1" x="60" y="80" text-anchor="middle">GDG Ottawa</text>
         <text class="gb-t2" x="60" y="34" text-anchor="middle">2026</text>
       </svg>
-      <h2 id="s28-title" class="thanks-title bi-stack"><span lang="fr">Merci!</span> <span lang="en">Thank you!</span></h2>
+      <h2 id="s28-title" class="thanks-title bi-stack"><span lang="en">Thank you!</span> <span lang="fr">Merci!</span></h2>
       <p class="fin-sub">
-        <span lang="fr">Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.</span>
         <span lang="en">Go summarize responsibly. And clean up your Cloud Run!</span>
+        <span lang="fr">Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.</span>
       </p>
     </header>
 
-    <h3 class="visually-hidden"><span lang="fr">Ressources</span> <span lang="en">Resources</span></h3>
+    <h3 class="visually-hidden"><span lang="en">Resources</span> <span lang="fr">Ressources</span></h3>
     <ul class="res-grid">
       <li class="res res--blue"><span class="res__icon" aria-hidden="true">📘</span><span class="res__name">Codelab</span><a href="https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer">codelabs.developers.google.com/…/build-youtube-summarizer</a></li>
       <li class="res res--red"><span class="res__icon" aria-hidden="true">🚀</span><span class="res__name">Antigravity</span><a href="https://antigravity.google">antigravity.google</a></li>
@@ -2164,42 +2164,42 @@
     </ul>
 
     <div class="thanks-foot">
-      <p class="thanks-gdg"><strong><span lang="fr">Merci au GDG Ottawa!</span> <span lang="en">Thanks, GDG Ottawa!</span></strong> <span aria-hidden="true">❄️</span></p>
+      <p class="thanks-gdg"><strong><span lang="en">Thanks, GDG Ottawa!</span> <span lang="fr">Merci au GDG Ottawa!</span></strong> <span aria-hidden="true">❄️</span></p>
       <p class="thanks-who">
-        <span lang="fr">Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Est du Canada)</span>
         <span lang="en">Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Eastern Canada)</span>
+        <span lang="fr">Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Est du Canada)</span>
       </p>
-      <button type="button" class="snow-toggle" data-snow-toggle><span aria-hidden="true">❄</span> <span data-snow-label><span lang="fr">Arrêter la neige</span> <span lang="en">Stop the snow</span></span></button>
+      <button type="button" class="snow-toggle" data-snow-toggle><span aria-hidden="true">❄</span> <span data-snow-label><span lang="en">Stop the snow</span> <span lang="fr">Arrêter la neige</span></span></button>
     </div>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <p>
-    <span lang="fr">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · 15 décembre 2026 · Stacy Véronneau · Release 22 · Site statique, sans dépendances. Claude et Gemini ont été utilisés pour générer cette présentation.</span>
-    <span lang="en">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · December 15, 2026 · Stacy Véronneau · Release 22 · Static site, zero dependencies. Claude and Gemini were used to generate this presentation.</span>
+    <span lang="en">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · December 15, 2026 · Stacy Véronneau · Release 23 · Static site, zero dependencies. Claude and Gemini were used to generate this presentation.</span>
+    <span lang="fr">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · 15 décembre 2026 · Stacy Véronneau · Release 23 · Site statique, sans dépendances. Claude et Gemini ont été utilisés pour générer cette présentation.</span>
   </p>
 </footer>
 <dialog id="help-dialog" class="help-dialog" data-help-dialog closedby="any" aria-labelledby="help-title">
   <form method="dialog" class="help-dialog__form">
-    <h2 id="help-title" class="help-dialog__title"><span lang="fr">Raccourcis clavier</span><span lang="en">Keyboard shortcuts</span></h2>
+    <h2 id="help-title" class="help-dialog__title"><span lang="en">Keyboard shortcuts</span><span lang="fr">Raccourcis clavier</span></h2>
     <table class="shortcuts">
-      <caption class="visually-hidden"><span lang="fr">Raccourcis</span><span lang="en">Shortcuts</span></caption>
-      <thead><tr><th scope="col"><span lang="fr">Touche</span><span lang="en">Key</span></th><th scope="col"><span lang="fr">Action</span><span lang="en">Action</span></th></tr></thead>
+      <caption class="visually-hidden"><span lang="en">Shortcuts</span><span lang="fr">Raccourcis</span></caption>
+      <thead><tr><th scope="col"><span lang="en">Key</span><span lang="fr">Touche</span></th><th scope="col"><span lang="en">Action</span><span lang="fr">Action</span></th></tr></thead>
       <tbody>
-        <tr><td><kbd class="kbd">P</kbd></td><td><span lang="fr">Mode présentateur (on/off)</span><span lang="en">Presenter mode (on/off)</span></td></tr>
-        <tr><td><kbd class="kbd">→</kbd> <kbd class="kbd">Espace</kbd> <kbd class="kbd">PgDn</kbd></td><td><span lang="fr">Diapositive suivante</span><span lang="en">Next slide</span></td></tr>
-        <tr><td><kbd class="kbd">←</kbd> <kbd class="kbd">PgUp</kbd></td><td><span lang="fr">Diapositive précédente</span><span lang="en">Previous slide</span></td></tr>
-        <tr><td><kbd class="kbd">Home</kbd> <kbd class="kbd">End</kbd></td><td><span lang="fr">Première / dernière</span><span lang="en">First / last</span></td></tr>
-        <tr><td><kbd class="kbd">F</kbd></td><td><span lang="fr">Plein écran</span><span lang="en">Fullscreen</span></td></tr>
-        <tr><td><kbd class="kbd">Esc</kbd></td><td><span lang="fr">Quitter le mode présentateur</span><span lang="en">Exit presenter mode</span></td></tr>
-        <tr><td><kbd class="kbd">L</kbd></td><td><span lang="fr">Langue : FR+EN → FR → EN</span><span lang="en">Language: FR+EN → FR → EN</span></td></tr>
-        <tr><td><kbd class="kbd">T</kbd></td><td><span lang="fr">Thème : auto → clair → sombre</span><span lang="en">Theme: auto → light → dark</span></td></tr>
-        <tr><td><kbd class="kbd">R</kbd></td><td><span lang="fr">Réinitialiser le chrono</span><span lang="en">Reset timer</span></td></tr>
-        <tr><td><kbd class="kbd">?</kbd></td><td><span lang="fr">Cette aide</span><span lang="en">This help</span></td></tr>
+        <tr><td><kbd class="kbd">P</kbd></td><td><span lang="en">Presenter mode (on/off)</span><span lang="fr">Mode présentateur (on/off)</span></td></tr>
+        <tr><td><kbd class="kbd">→</kbd> <kbd class="kbd">Space</kbd> <kbd class="kbd">PgDn</kbd></td><td><span lang="en">Next slide</span><span lang="fr">Diapositive suivante</span></td></tr>
+        <tr><td><kbd class="kbd">←</kbd> <kbd class="kbd">PgUp</kbd></td><td><span lang="en">Previous slide</span><span lang="fr">Diapositive précédente</span></td></tr>
+        <tr><td><kbd class="kbd">Home</kbd> <kbd class="kbd">End</kbd></td><td><span lang="en">First / last</span><span lang="fr">Première / dernière</span></td></tr>
+        <tr><td><kbd class="kbd">F</kbd></td><td><span lang="en">Fullscreen</span><span lang="fr">Plein écran</span></td></tr>
+        <tr><td><kbd class="kbd">Esc</kbd></td><td><span lang="en">Exit presenter mode</span><span lang="fr">Quitter le mode présentateur</span></td></tr>
+        <tr><td><kbd class="kbd">L</kbd></td><td><span lang="en">Language: EN+FR → EN → FR</span><span lang="fr">Langue : EN+FR → EN → FR</span></td></tr>
+        <tr><td><kbd class="kbd">T</kbd></td><td><span lang="en">Theme: auto → light → dark</span><span lang="fr">Thème : auto → clair → sombre</span></td></tr>
+        <tr><td><kbd class="kbd">R</kbd></td><td><span lang="en">Reset timer</span><span lang="fr">Réinitialiser le chrono</span></td></tr>
+        <tr><td><kbd class="kbd">?</kbd></td><td><span lang="en">This help</span><span lang="fr">Cette aide</span></td></tr>
       </tbody>
     </table>
-    <button type="submit" class="btn" autofocus><span lang="fr">Fermer</span><span lang="en">Close</span></button>
+    <button type="submit" class="btn" autofocus><span lang="en">Close</span><span lang="fr">Fermer</span></button>
   </form>
 </dialog>
 </body>
