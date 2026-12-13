@@ -5,7 +5,7 @@
 >
 > - **Event / Conférence :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — December 15, 2026 / 15 décembre 2026 · Online / En ligne
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 24 (`2026-12-13 08:05`) — *Story Arc* (opening question, running scorecard, polls, English-first / question d'ouverture, tableau de pointage progressif, sondages, anglais d'abord)
+> - **Version :** Release 25 (`2026-12-13 08:20`) — *Story Arc* (opening question, running scorecard, polls, English-first / question d'ouverture, tableau de pointage progressif, sondages, anglais d'abord)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -19,7 +19,7 @@
 - **Date :** December 15, 2026 / 15 décembre 2026 · Online / En ligne
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 24 (`2026-12-13 08:05`)
+- **Version :** Release 25 (`2026-12-13 08:20`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -36,11 +36,16 @@
 
 *Roughly in this order. Roughly.* / *À peu près dans cet ordre. À peu près.*
 
-| Section (EN) | Details (EN) | Section (FR) | Détails (FR) |
-|---|---|---|---|
-| **Intro** | Who's talking and why you should (kinda) listen | **Intro** | Qui parle et pourquoi écouter (un peu) |
-| **One task, five ways** | Cloud, local, 100% local, SaaS, zero code | **Une tâche, cinq façons** | Cloud, local, 100 % local, SaaS, zéro code |
-| **So, build it or not?** | *Prompt. Build. Ship* — when each approach wins, and what's next | **Alors, on code ou pas?** | *Prompt. Build. Ship* — quelle approche, quand, et la suite |
+- **Pacing / Rythme :** `⏱ ~45 min · 5 live demos · 2 polls` | `5 démos live · 2 sondages`
+
+| Part / Partie | Timing | EN | FR | Preview / Aperçu |
+|---|---|---|---|---|
+| **01 · Intro** | `~2 min` | **Intro** — Who's talking and why you should (kinda) listen. | **Intro** — Qui parle et pourquoi écouter (un peu). | `💾 20+ floppies → ✨ AI agents` / `20+ disquettes → agents IA` |
+| **02 · Demos** | `~30 min` | **One task, five ways** — Cloud, local, 100% local, SaaS, zero code. | **Une tâche, cinq façons** — Cloud, local, 100 % local, SaaS, zéro code. | `1` `2` `3` `4` `5` · `5 live demos · running scorecard` / `5 démos live · pointage en direct` |
+| **03 · Verdict** | `~10 min` | **So, build it or not?** — *Prompt. Build. Ship* — when each approach wins, and what's next. | **Alors, on code ou pas?** — *Prompt. Build. Ship* — quelle approche, quand, et la suite. | `PROMPT` `BUILD` `SHIP` · `3 questions · 1 decision rule` / `3 questions · 1 règle de choix` |
+
+> **EN :** Same YouTube link, **5 live demos, 2 polls** — and a 3-question rule to decide when to **prompt, build, or ship**.
+> **FR :** Même lien YouTube, **5 démos live, 2 sondages** — et une règle en 3 questions pour choisir entre **prompt, build ou ship**.
 
 ---
 
