@@ -312,7 +312,7 @@ Rangées 1 et 2 remplies; rangées 3 à 5 grisées. / *Rows 1–2 filled in; row
 
 ---
 
-## Slide 16 — 3 · En local + Gemma 4 / Local + Gemma 4 (`Build@GDG` · `100 % local` · `DÉMO LIVE · LIVE DEMO`)
+## Slide 16 — 3 · Tout en local + Gemma 4 / Fully local + Gemma 4 (`Build@GDG` · `100 % local` · `DÉMO LIVE · LIVE DEMO`)
 
 *Le modèle roule sur votre machine* / *The model runs on your machine*
 
@@ -322,7 +322,7 @@ Rangées 1 et 2 remplies; rangées 3 à 5 grisées. / *Rows 1–2 filled in; row
 |---|---|---|
 | **EN BREF / THE PITCH** | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine. | Same app, Upload tab: `faster-whisper` transcribes the audio, Gemma 4 summarizes via Lemonade. Nothing leaves the machine. |
 | **IDÉAL POUR / GREAT FOR** | La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche. | Privacy, zero cost per request, and the demo that still works when the Wi-Fi dies. |
-| **LE HIC / THE CATCH** | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (Ryzen AI 9 HX 470 processor). Comptez 16 Go de RAM, ~10 Go de disque. | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: This is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk. |
+| **LE HIC / THE CATCH** | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (processeur Ryzen AI 9 HX 470). Comptez 16 Go de RAM, ~10 Go de disque. | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: this is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk. |
 
 ```bash
 lemonade-server serve  ·  pip install -r requirements.txt
