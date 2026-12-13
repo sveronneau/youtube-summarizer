@@ -1,7 +1,7 @@
 # Prompt. Build. Ship. — the deck as a website
 
 A **static, zero-dependency, bilingual (EN/FR)** website version of the *Story Arc* talk
-“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 25, 28 slides).
+“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 26, 27 slides).
 Content comes from [`../DECK.md`](../DECK.md).
 
 ## Build
@@ -57,10 +57,8 @@ See [`CONTRACT.md`](CONTRACT.md) for the markup conventions and file ownership.
 - **Keyboard shortcuts help** in a native modal `<dialog>` (`?`).
 - Slides 01–06 (intro): animated title hero (Google-colour orbit + play button), the
   “if it works without code…” question with a hint, a wobbly menu road, an interactive
-  *Why me?* timeline (era buttons + range scrubber, initials avatar), the one-task fan-out
-  divider, and the five-ways map with a **lane filter** and **poll 1** (stored only in this
-  browser: `pbs.poll1` = your pick, `pbs.poll1.tally` = show-of-hands counts entered with
-  +/−; slide 25 compares it with poll 2).
+  *Why listen to me?* 3-act arc (scrubber, initials avatar), the one-task fan-out
+  divider, and the five-ways map with a **lane filter**.
 
 ## Keyboard shortcuts
 
@@ -87,7 +85,7 @@ tab lists / `[data-keys-local]` keep their native behaviour.
 - No `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`; DOM is built with
   `createElement`/`textContent`.
 - No network requests, no web fonts, no external images. `localStorage` holds only the
-  language/theme preferences and the local poll results.
+  language/theme preferences.
 
 ## Accessibility
 

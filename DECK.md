@@ -5,7 +5,7 @@
 >
 > - **Event / Conférence :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — December 15, 2026 / 15 décembre 2026 · Online / En ligne
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 25 (`2026-12-13 08:20`) — *Story Arc* (opening question, running scorecard, polls, English-first / question d'ouverture, tableau de pointage progressif, sondages, anglais d'abord)
+> - **Version :** Release 26 (`2026-12-13 08:30`) — *Story Arc* (opening question, running scorecard, English-first / question d'ouverture, tableau de pointage progressif, anglais d'abord)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -19,7 +19,7 @@
 - **Date :** December 15, 2026 / 15 décembre 2026 · Online / En ligne
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 25 (`2026-12-13 08:20`)
+- **Version :** Release 26 (`2026-12-13 08:30`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -36,16 +36,16 @@
 
 *Roughly in this order. Roughly.* / *À peu près dans cet ordre. À peu près.*
 
-- **Pacing / Rythme :** `⏱ ~45 min · 5 live demos · 2 polls` | `5 démos live · 2 sondages`
+- **Pacing / Rythme :** `⏱ ~45 min · 5 live demos` | `5 démos live`
 
 | Part / Partie | Timing | EN | FR | Preview / Aperçu |
 |---|---|---|---|---|
 | **01 · Intro** | `~2 min` | **Intro** — Who's talking and why you should (kinda) listen. | **Intro** — Qui parle et pourquoi écouter (un peu). | `💾 20+ floppies → ✨ AI agents` / `20+ disquettes → agents IA` |
 | **02 · Demos** | `~30 min` | **One task, five ways** — Cloud, local, 100% local, SaaS, zero code. | **Une tâche, cinq façons** — Cloud, local, 100 % local, SaaS, zéro code. | `1` `2` `3` `4` `5` · `5 live demos · running scorecard` / `5 démos live · pointage en direct` |
-| **03 · Verdict** | `~10 min` | **So, build it or not?** — *Prompt. Build. Ship* — when each approach wins, and what's next. | **Alors, on code ou pas?** — *Prompt. Build. Ship* — quelle approche, quand, et la suite. | `PROMPT` `BUILD` `SHIP` · `3 questions · 1 decision rule` / `3 questions · 1 règle de choix` |
+| **03 · Verdict** | `~10 min` | **So, build it or not?** — *Prompt. Build. Ship* — when each approach wins. | **Alors, on code ou pas?** — *Prompt. Build. Ship* — quelle approche, et quand. | `PROMPT` `BUILD` `SHIP` · `3 questions · 1 decision rule` / `3 questions · 1 règle de choix` |
 
-> **EN :** Same YouTube link, **5 live demos, 2 polls** — and a 3-question rule to decide when to **prompt, build, or ship**.
-> **FR :** Même lien YouTube, **5 démos live, 2 sondages** — et une règle en 3 questions pour choisir entre **prompt, build ou ship**.
+> **EN :** Same YouTube link, **5 live demos** — and a 3-question rule to decide when to **prompt, build, or ship**.
+> **FR :** Même lien YouTube, **5 démos live** — et une règle en 3 questions pour choisir entre **prompt, build ou ship**.
 
 ---
 
@@ -90,8 +90,8 @@
 | **4** | `PROMPT` `SHIP` | Full SaaS. Let's go! | SaaS à fond. Let's go! | AI Studio · Build · Publish |
 | **5** | `PROMPT` | Why build it at all? | Pourquoi coder, au fond? | Gemini Notebook |
 
-> **EN :** *Prompt · Build · Ship*: three questions — answer at the end. 📊 Poll: which one would you pick?
-> **FR :** *Prompt · Build · Ship* : trois questions — réponse à la fin. 📊 Sondage : laquelle choisiriez-vous?
+> **EN :** *Prompt · Build · Ship*: three questions — answer at the end.
+> **FR :** *Prompt · Build · Ship* : trois questions — réponse à la fin.
 
 ---
 
@@ -562,27 +562,9 @@ flowchart LR
 
 *\* Offers, prices, and limits may change. / \* Offres, prix et limites susceptibles de changer.*
 
-> 📊 **Poll, round two: did you change your mind? / Sondage, 2e tour : avez-vous changé d'avis?**
-
 ---
 
-## Slide 26 — What's next? / Et après?
-
-*What's coming, and what to build next.* / *Ce qui s'en vient, et quoi bâtir ensuite.*
-
-1. **Models will watch AND read / Les modèles vont regarder ET lire**
-   - **EN :** Gemini 4 can move through the video and ask for the transcript, frames, or audio on its own.
-   - **FR :** Gemini 4 peut parcourir la vidéo et demander lui-même la transcription, des images ou l'audio.
-2. **1,000 videos, not one / 1 000 vidéos, pas une**
-   - **EN :** A playlist, a whole semester of lectures, in batch: same app, different scale.
-   - **FR :** Une playlist, une session de cours au complet, en lot : même app, autre échelle.
-3. **Ask your videos questions / Posez des questions à vos vidéos**
-   - **EN :** From summaries to multimodal RAG, with citations. Your next weekend project.
-   - **FR :** Du résumé au RAG multimodal, avec citations. Votre prochain projet de fin de semaine.
-
----
-
-## Slide 27 — So… build it or not? / Alors… on code ou pas?
+## Slide 26 — So… build it or not? / Alors… on code ou pas?
 
 *Three questions. Only move on when you have a reason.* / *Trois questions. On avance seulement avec une raison.*
 
@@ -615,7 +597,7 @@ flowchart LR
 
 ---
 
-## Slide 28 — Thank you! / Merci!
+## Slide 27 — Thank you! / Merci!
 
 *Go summarize responsibly. And clean up your Cloud Run!*
 *Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.*
