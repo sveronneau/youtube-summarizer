@@ -1,0 +1,128 @@
+<section class="slide slide--way1" id="s09" data-slide="09" data-time="7:40" data-dur="300" aria-labelledby="s09-title">
+  <div class="slide__inner">
+    <header class="w12-head">
+      <p class="w12-tags">
+        <span class="lane lane--ship">Ship@GDG</span>
+        <span class="badge badge--demo"><span lang="fr">DÉMO LIVE</span><span lang="en">LIVE DEMO</span></span>
+      </p>
+      <h2 id="s09-title">
+        <span class="w12-num-chip" aria-hidden="true">1</span>
+        <span class="bi-stack"><span lang="fr">Tout dans Google Cloud</span><span lang="en">All-in on Google Cloud</span></span>
+      </h2>
+      <p class="slide__sub w12-sub">
+        <span lang="fr">Le codelab, version terminée</span>
+        <span lang="en">The codelab, finished</span>
+      </p>
+    </header>
+
+    <ol class="pipeline" aria-label="Pipeline">
+      <li class="pipeline__stage">
+        <span class="pipeline__icon" aria-hidden="true">▶</span>
+        <strong class="pipeline__name">YouTube</strong>
+        <code class="pipeline__meta">watch?v=…</code>
+      </li>
+      <li class="pipeline__stage">
+        <span class="pipeline__icon" aria-hidden="true">☁</span>
+        <strong class="pipeline__name">Cloud Run</strong>
+        <code class="pipeline__meta">Flask · Python</code>
+      </li>
+      <li class="pipeline__stage pipeline__stage--accent">
+        <span class="pipeline__icon" aria-hidden="true">✦</span>
+        <strong class="pipeline__name">Gemini</strong>
+        <code class="pipeline__meta">gemini-4-hydrogen</code>
+      </li>
+      <li class="pipeline__stage">
+        <span class="pipeline__icon" aria-hidden="true">📝</span>
+        <strong class="pipeline__name"><span lang="fr">Résumé</span><span lang="en">Summary</span></strong>
+        <code class="pipeline__meta">*.run.app</code>
+      </li>
+    </ol>
+
+    <div class="w12-cards">
+      <article class="card w12-card w12-card--pitch">
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">💡</span> <span lang="fr">En bref</span><span lang="en">The pitch</span></h3>
+        <p lang="fr">Juste un navigateur. Cloud Shell Editor pour coder, Cloud Run pour héberger, et Gemini regarde la vidéo à votre place.</p>
+        <p lang="en">Browser only. Cloud Shell Editor to code, Cloud Run to serve, Gemini watches the video for you.</p>
+      </article>
+      <article class="card w12-card w12-card--great">
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">✅</span> <span lang="fr">Idéal pour</span><span lang="en">Great for</span></h3>
+        <p lang="fr">Une URL publique à partager, rien à installer, les accès et la sécurité de Google Cloud inclus.</p>
+        <p lang="en">A shareable public URL, nothing to install, Google Cloud access control and security baked in.</p>
+      </article>
+      <article class="card w12-card w12-card--catch">
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">⚠️</span> <span lang="fr">Le hic</span><span lang="en">The catch</span></h3>
+        <p lang="fr">Il faut un projet avec la facturation activée. Et pensez à tout supprimer après la démo.</p>
+        <p lang="en">Needs a project with billing. And remember to delete everything after the demo.</p>
+      </article>
+    </div>
+
+    <div class="code-block w12-cmd">
+      <pre><code><span class="w12-prompt-sign" aria-hidden="true">$ </span><span id="s09-cmd">gcloud run deploy --source .</span></code></pre>
+      <button type="button" class="copy-btn" data-copy-target="s09-cmd"></button>
+    </div>
+
+    <figure class="diagram" data-diagram id="s09-arch">
+      <figcaption>
+        <span aria-hidden="true">🧭</span>
+        <span lang="fr">Architecture — étape par étape</span>
+        <span lang="en">Architecture — step by step</span>
+      </figcaption>
+      <svg class="diagram__svg" viewBox="0 0 1000 450" role="img" aria-labelledby="s09-arch-t s09-arch-d">
+        <title id="s09-arch-t">Architecture · Façon 1 / Way 1</title>
+        <desc id="s09-arch-d">Navigateur → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run. Browser → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run.</desc>
+
+        <g class="dg-zone dg-zone--neutral"><rect x="8" y="50" width="194" height="170" rx="14"/><text class="dg-zone__title" x="20" y="72">Navigateur · Browser</text></g>
+        <g class="dg-zone dg-zone--blue"><rect x="240" y="10" width="545" height="430" rx="16"/><text class="dg-zone__title" x="256" y="34">Google Cloud</text></g>
+        <g class="dg-zone dg-zone--neutral"><rect x="822" y="50" width="170" height="170" rx="14"/><text class="dg-zone__title" x="834" y="72">Internet</text></g>
+
+        <g class="dg-node" data-node="f"><rect x="20" y="95" width="170" height="95" rx="10"/>
+          <text class="dg-t" x="105" y="120">Formulaire web</text><text class="dg-t" x="105" y="138">Web form</text>
+          <text class="dg-s" x="105" y="166">lien YouTube + prompt</text></g>
+        <g class="dg-node" data-node="cr"><rect x="270" y="80" width="210" height="110" rx="10"/>
+          <text class="dg-t" x="375" y="110">Cloud Run</text>
+          <text class="dg-s" x="375" y="135">Flask · app.py · /summarize</text>
+          <text class="dg-s" x="375" y="156">SDK google-genai</text></g>
+        <g class="dg-node" data-node="ap"><rect x="560" y="80" width="200" height="110" rx="10"/>
+          <text class="dg-t" x="660" y="110">Agent Platform</text>
+          <text class="dg-s" x="660" y="135">gemini-4-hydrogen</text>
+          <text class="dg-s" x="660" y="156">location: global</text></g>
+        <g class="dg-node" data-node="yt"><rect x="840" y="95" width="135" height="95" rx="10"/>
+          <text class="dg-t" x="907" y="130">YouTube</text>
+          <text class="dg-s" x="907" y="155">vidéo · video</text></g>
+        <g class="dg-node" data-node="cs"><rect x="270" y="310" width="210" height="100" rx="10"/>
+          <text class="dg-t" x="375" y="338">Cloud Shell Editor</text>
+          <text class="dg-s" x="375" y="362">gcloud run deploy</text>
+          <text class="dg-s" x="375" y="381">--source .</text></g>
+        <g class="dg-node" data-node="cb"><rect x="560" y="310" width="200" height="100" rx="10"/>
+          <text class="dg-t" x="660" y="338">Cloud Build</text>
+          <text class="dg-s" x="660" y="362">buildpacks</text>
+          <text class="dg-s" x="660" y="381">sans / no Dockerfile</text></g>
+
+        <g class="dg-edge" data-edge="1"><path class="dg-line" d="M190 120H260"/><path class="dg-head" d="M270 120l-10 -5v10z"/>
+          <g class="dg-badge"><circle cx="230" cy="120" r="9"/><text x="230" y="120">1</text></g></g>
+        <g class="dg-edge" data-edge="2"><path class="dg-line" d="M480 120H550"/><path class="dg-head" d="M560 120l-10 -5v10z"/>
+          <g class="dg-badge"><circle cx="520" cy="120" r="9"/><text x="520" y="120">2</text></g></g>
+        <g class="dg-edge" data-edge="3"><path class="dg-line" d="M760 135H830"/><path class="dg-head" d="M840 135l-10 -5v10z"/>
+          <g class="dg-badge"><circle cx="803" cy="135" r="9"/><text x="803" y="135">3</text></g></g>
+        <g class="dg-edge" data-edge="4"><path class="dg-line" d="M560 165H490"/><path class="dg-head" d="M480 165l10 -5v10z"/>
+          <g class="dg-badge"><circle cx="520" cy="165" r="9"/><text x="520" y="165">4</text></g></g>
+        <g class="dg-edge" data-edge="5"><path class="dg-line" d="M270 165H200"/><path class="dg-head" d="M190 165l10 -5v10z"/>
+          <g class="dg-badge"><circle cx="230" cy="165" r="9"/><text x="230" y="165">5</text></g></g>
+        <g class="dg-edge dg-edge--dashed" data-edge="A"><path class="dg-line" d="M480 360H550"/><path class="dg-head" d="M560 360l-10 -5v10z"/>
+          <g class="dg-badge"><circle cx="520" cy="360" r="9"/><text x="520" y="360">A</text></g></g>
+        <g class="dg-edge dg-edge--dashed" data-edge="B"><path class="dg-line" d="M660 310V250H375V200"/><path class="dg-head" d="M375 190l-5 10h10z"/>
+          <g class="dg-badge"><circle cx="518" cy="250" r="9"/><text x="518" y="250">B</text></g></g>
+      </svg>
+      <ol class="diagram__steps">
+        <li data-step="1" data-nodes="f cr"><span lang="fr">Le formulaire envoie le lien et le prompt (<code>POST /summarize</code>).</span><span lang="en">The form posts the link and the prompt (<code>POST /summarize</code>).</span></li>
+        <li data-step="2" data-nodes="cr ap"><span lang="fr">Flask passe le lien à Gemini comme une vidéo.</span><span lang="en">Flask hands the link to Gemini as a video part.</span></li>
+        <li data-step="3" data-nodes="ap yt"><span lang="fr">Gemini va chercher la vidéo : il voit les images, il entend le son.</span><span lang="en">Gemini fetches the video: it sees the frames and hears the audio.</span></li>
+        <li data-step="4" data-nodes="ap cr"><span lang="fr">Le résumé revient à Flask.</span><span lang="en">The summary comes back to Flask.</span></li>
+        <li data-step="5" data-nodes="cr f"><span lang="fr">Flask affiche le résumé dans la page.</span><span lang="en">Flask renders the summary in the page.</span></li>
+        <li data-step="A" data-nodes="cs cb"><span lang="fr">Déploiement : une seule commande dans Cloud Shell.</span><span lang="en">Deploy: one command from Cloud Shell.</span></li>
+        <li data-step="B" data-nodes="cb cr"><span lang="fr">Cloud Build bâtit le conteneur, Cloud Run le sert.</span><span lang="en">Cloud Build builds the container, Cloud Run serves it.</span></li>
+      </ol>
+      <div class="diagram__controls"></div>
+    </figure>
+  </div>
+</section>
