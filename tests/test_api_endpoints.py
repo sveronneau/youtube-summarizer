@@ -72,6 +72,10 @@ async def run_endpoint_tests() -> None:
         assert res_index.headers.get("X-Frame-Options") == "SAMEORIGIN"
         assert '<html lang="en">' in res_index.text
         assert 'id="lang-bi" data-lang="bi" aria-pressed="true">EN / FR</button>' in res_index.text
+        assert 'Workshop' not in res_index.text
+        assert 'Atelier' not in res_index.text
+        assert 'Show &amp; Tell' in res_index.text
+        assert 'Builders' in res_index.text
         assert 'name="text-scale" content="scale"' in res_index.text
         assert 'id="lemonade-model-note" role="status"' in res_index.text
         assert 'id="card-gemma4"' not in res_index.text
@@ -231,7 +235,7 @@ async def run_endpoint_tests() -> None:
                 "app.main.get_video_transcript",
                 return_value={
                     "success": True,
-                    "transcript_text": "Hello GDG Ottawa Lemonade workshop!",
+                    "transcript_text": "Hello GDG Ottawa Builders Show & Tell!",
                     "language_name": "English",
                     "segment_count": 1,
                 },

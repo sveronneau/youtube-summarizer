@@ -4,8 +4,10 @@
 > **Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.**
 >
 > - **Event / Conférence :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — December 15, 2026 / 15 décembre 2026 · Online / En ligne
+> - **Format / Format :** Show & Tell · Follow-Along Session / Démo à suivre en direct
+> - **Audience / Public cible :** Builders / Bâtisseurs
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 26 (`2026-12-13 08:30`) — *Story Arc* (opening question, running scorecard, English-first / question d'ouverture, tableau de pointage progressif, anglais d'abord)
+> - **Version :** Release 27 (`2026-12-13 09:05`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -17,9 +19,10 @@
 *Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.*
 
 - **Date :** December 15, 2026 / 15 décembre 2026 · Online / En ligne
+- **Format · Audience / Public cible :** Show & Tell · Follow-Along (Builders) / Démo à suivre en direct (Bâtisseurs)
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 26 (`2026-12-13 08:30`)
+- **Version :** Release 27 (`2026-12-13 09:05`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -36,7 +39,7 @@
 
 *Roughly in this order. Roughly.* / *À peu près dans cet ordre. À peu près.*
 
-- **Pacing / Rythme :** `⏱ ~45 min · 5 live demos` | `5 démos live`
+- **Pacing / Rythme :** `⏱ ~45 min · Show & Tell · Follow-Along (Builders)` | `Démo à suivre en direct (Bâtisseurs)`
 
 | Part / Partie | Timing | EN | FR | Preview / Aperçu |
 |---|---|---|---|---|

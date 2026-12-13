@@ -84,7 +84,7 @@ if __name__ == "__main__":
 
     print("=" * 64)
     print(" 🎄✨  Video Summarizer • GDG Ottawa")
-    print("     Learn, Build & Jingle • Dec 15, 2026 (5:00–7:00 PM EST)")
+    print("     Learn, Build & Jingle • Dec 15, 2026 (5:00–7:00 PM EST) • Builders Show & Tell · Follow-Along")
     print("=" * 64)
     print(f" > Local URL:     http://localhost:{port}")
     if lan_ip and lan_ip != "127.0.0.1" and host == "0.0.0.0":

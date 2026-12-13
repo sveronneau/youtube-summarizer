@@ -1,10 +1,10 @@
 # 🎄✨ GDG Ottawa — Learn, Build & Jingle • AI Video & Song Summarizer
 
-Bilingual (**EN / FR**) AI-powered YouTube and local media (video/audio) summarizer, updated for **"Prompt. Build. Ship."** at **GDG Ottawa — Learn, Build & Jingle** (**Dec 15, 2026 • 5:00–7:00 PM EST • Virtual Holiday Workshop**).
+Bilingual (**EN / FR**) AI-powered YouTube and local media (video/audio) summarizer, updated for **"Prompt. Build. Ship."** at **GDG Ottawa — Learn, Build & Jingle** (**Dec 15, 2026 • 5:00–7:00 PM EST • Online Show & Tell · Follow-Along Session for Builders**).
 
-The talk takes one task—summarizing a video—and builds it five ways. **This repository is the app behind Ways 2 and 3.** Ways 1, 4, and 5 live elsewhere and are summarized below so you can reproduce the entire set.
+The session takes one task—summarizing a video—and shows five ways builders can tackle it, ready to follow along live or afterward. **This repository is the app behind Ways 2 and 3.** Ways 1, 4, and 5 live elsewhere and are summarized below so you can reproduce the entire set.
 
-📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) (`Release 26`, 27 slides) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
+📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) (`Release 27`, 27 slides) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
 
 ---
 
@@ -65,7 +65,7 @@ An uploaded local file skips steps 1–2 and goes straight to Whisper / keyframe
 4. It goes over localhost HTTP to whichever loaded model you picked in the **Lemonade** selector, streaming tokens back to the browser.
 5. The temporary file is deleted. Nothing leaves your machine.
 
-During the virtual presentation, Wi-Fi stays on to stream the event while live **Lemonade Server** logs prove that model inference is running 100% locally. When truly offline, local uploaded files work without any internet access once `python run.py --warmup` has cached Whisper on disk (the startup banner then shows `Whisper ASR: ✅ Cached offline`); a YouTube link still requires internet access. Plan for ~16 GB RAM and ~10 GB disk when running local models like Gemma 4 (`Gemma-4-E4B-it-GGUF`).
+During the live Show & Tell, Wi-Fi stays on to stream the event while live **Lemonade Server** logs prove that model inference is running 100% locally. When truly offline, local uploaded files work without any internet access once `python run.py --warmup` has cached Whisper on disk (the startup banner then shows `Whisper ASR: ✅ Cached offline`); a YouTube link still requires internet access. Plan for ~16 GB RAM and ~10 GB disk when running local models like Gemma 4 (`Gemma-4-E4B-it-GGUF`).
 
 ### Way 4 — Full SaaS (AI Studio Build)
 

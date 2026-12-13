@@ -65,7 +65,7 @@ app = FastAPI(
     title="Video Summarizer • GDG Ottawa — Learn, Build & Jingle",
     description=(
         "Summarize YouTube videos & local media files using Lemonade Server & Gemini 4 models "
-        "- GDG Ottawa Festive Google Codelab & Holiday Celebration (Dec 15, 2026)"
+        "- GDG Ottawa Learn, Build & Jingle — Show & Tell · Follow-Along Session for Builders (Dec 15, 2026)"
     ),
     version="2.2.0",
     lifespan=lifespan,
