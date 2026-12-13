@@ -926,7 +926,7 @@ async def generate_summary_with_gemini(
             else (
                 f"reasoning: {effective_level}"
                 if lang == "en"
-                else f"réflexion / reasoning: {effective_level}"
+                else f"reasoning / réflexion: {effective_level}"
             )
         )
         model_label = (
@@ -1115,12 +1115,12 @@ def _build_summary_prompt(
             )
         else:
             lang_instruction = (
-                "EXIGENCE STRICTE DE LANGUE / STRICT LANGUAGE REQUIREMENT : Rédigez une analyse **Bilingue structurée (Français en premier, puis Anglais)** / "
-                "Write a structured **Bilingual (French first, then English)** analysis. "
-                "Pour chaque section, présentez obligatoirement le paragraphe en français en premier, suivi de son équivalent en anglais (`Français d'abord, puis Anglais`). "
-                "Utilisez les titres bilingues avec le français en tête : "
-                "`## 🎵 Aperçu & Sens / Song Overview & Meaning`, `## 🎤 Thèmes & Paroles Clés / Themes & Standout Lyrics`, "
-                "et le cas échéant `## Contexte / Custom Context Insights`."
+                "STRICT LANGUAGE REQUIREMENT / EXIGENCE STRICTE DE LANGUE : Write a structured **Bilingual (English first, then French)** analysis / "
+                "Rédigez une analyse **Bilingue structurée (Anglais en premier, puis Français)**. "
+                "For each section, always present the English paragraph first, followed by its French equivalent (`English first, then French`). "
+                "Use these bilingual section headings with English first: "
+                "`## 🎵 Song Overview & Meaning / Aperçu & Sens`, `## 🎤 Themes & Standout Lyrics / Thèmes & Paroles Clés`, "
+                "and when custom context is provided `## Custom Context Insights / Contexte`."
             )
     else:
         if lang == "fr":
@@ -1141,12 +1141,12 @@ def _build_summary_prompt(
             )
         else:
             lang_instruction = (
-                "EXIGENCE STRICTE DE LANGUE / STRICT LANGUAGE REQUIREMENT : Rédigez un résumé **Bilingue structuré (Français en premier, puis Anglais)** / "
-                "Write a structured **Bilingual (French first, then English)** summary. "
-                "Pour chaque section, présentez obligatoirement le paragraphe ou la puce en français en premier, suivi de sa version en anglais (`Français d'abord, puis Anglais`). "
-                "Utilisez les titres bilingues avec le français en tête : "
-                "`## Résumé Exécutif / Executive Summary`, `## Points Clés / Key Takeaways`, "
-                "et le cas échéant `## Contexte / Custom Context Insights`."
+                "STRICT LANGUAGE REQUIREMENT / EXIGENCE STRICTE DE LANGUE : Write a structured **Bilingual (English first, then French)** summary / "
+                "Rédigez un résumé **Bilingue structuré (Anglais en premier, puis Français)**. "
+                "For each section, always present the English paragraph or bullet first, followed by its French version (`English first, then French`). "
+                "Use these bilingual section headings with English first: "
+                "`## Executive Summary / Résumé Exécutif`, `## Key Takeaways / Points Clés`, "
+                "and when custom context is provided `## Custom Context Insights / Contexte`."
             )
 
     default_context = (
@@ -1215,14 +1215,14 @@ def _build_summary_prompt(
 """
     else:
         role_intro = (
-            "Vous êtes un expert bilingue en analyse de contenu / You are a bilingual video and media summarizer (Français d'abord / French first)."
+            "You are a bilingual video and media summarizer (English first / Anglais en premier) / Vous êtes un expert bilingue en analyse de contenu."
         )
-        formatting_rules = f"""### Instructions de formatage et de langue / Response Formatting & Language Instructions (STRICT):
+        formatting_rules = f"""### Response Formatting & Language Instructions / Instructions de formatage et de langue (STRICT):
 1. {lang_instruction}
-2. Fournir un aperçu concis (Français d'abord, puis Anglais) / Provide a concise overview (French first, then English).
-3. Détailler les points clés sous forme de puces (Français d'abord, puis Anglais) / Detail key takeaways using bullet points (French first, then English).
-4. Répondre aux attentes spécifiques dans une section dédiée / Address user expectations in a dedicated section.
-5. Utiliser un format Markdown propre et structuré / Clean, well-structured Markdown formatting.
+2. Provide a concise overview (English first, then French) / Fournir un aperçu concis (Anglais d'abord, puis Français).
+3. Detail key takeaways using bullet points (English first, then French) / Détailler les points clés sous forme de puces (Anglais d'abord, puis Français).
+4. Address user expectations in a dedicated section / Répondre aux attentes spécifiques dans une section dédiée.
+5. Clean, well-structured Markdown formatting / Utiliser un format Markdown propre et structuré.
 """
 
     prompt = f"""{role_intro}

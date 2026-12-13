@@ -1,8 +1,8 @@
 # deck-site — build contract (read this first)
 
-Goal: turn the **Story Arc** talk deck ("Prompt. Build. Ship." — GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 23, 28 slides) into a **highly visual, highly interactive, bilingual EN/FR static website** that follows **Modern Web Guidance (MWG)**.
+Goal: turn the **Story Arc** talk deck ("Prompt. Build. Ship." — GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 26, 27 slides) into a **highly visual, highly interactive, bilingual EN/FR static website** that follows **Modern Web Guidance (MWG)**.
 
-Source of truth for all slide content: [`../DECK.md`](../DECK.md) (28 slides, already bilingual). Do not invent facts; reuse its wording. Event theme: Google colours (blue `#4285F4`, red `#EA4335`, yellow `#FBBC04`, green `#34A853`), dark `#1E1E1E` panels, light `#F1F3F4`, festive touches (❄ snowflakes, ornaments) used sparingly. Fonts: system stack + `"Google Sans", "Google Sans Text", Roboto` if available (no web-font downloads), monospace `"Google Sans Code", ui-monospace`.
+Source of truth for all slide content: [`../DECK.md`](../DECK.md) (27 slides, already bilingual). Do not invent facts; reuse its wording. Event theme: Google colours (blue `#4285F4`, red `#EA4335`, yellow `#FBBC04`, green `#34A853`), dark `#1E1E1E` panels, light `#F1F3F4`, festive touches (❄ snowflakes, ornaments) used sparingly. Fonts: system stack + `"Google Sans", "Google Sans Text", Roboto` if available (no web-font downloads), monospace `"Google Sans Code", ui-monospace`.
 
 ## Hard rules
 1. **Static, zero dependencies, zero network.** No CDNs, no npm runtime deps, no web fonts, no external images. Visuals = inline SVG + CSS. Must work when opened straight from disk (`file://`) — so **classic `<script defer>` only (no ES modules, no `fetch`)**.
@@ -24,7 +24,7 @@ deck-site/
   src/sections/01-title.html … 06-five-ways.html     shell
   src/sections/07-*.html … 14-*.html                  ways12
   src/sections/15-*.html … 24-*.html                  ways345
-  src/sections/25-*.html … 28-*.html                  finale
+  src/sections/25-*.html … 27-*.html                  finale
   css/base.css  js/app.js                             shell   (tokens, layout, nav, lang/theme toggles, presenter mode, progress, reveal-on-scroll)
   css/intro.css js/intro.js                           shell
   css/diagram.css js/diagram.js                       ways12  (shared pipeline + architecture step-through component)
@@ -53,18 +53,18 @@ Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data
 ## Slide map & timing (45 min talk; `data-time` / `data-dur`)
 | # | id | owner | content (see DECK.md) | time | dur (s) |
 |---|---|---|---|---|---|
-| 1 | title | shell | Prompt. Build. Ship. title, Release 23 | 0:00 | 120 |
-| 2 | question | shell | SI ÇA MARCHE SANS CODE… / IF IT WORKS WITHOUT CODE… | 2:00 | 30 |
-| 3 | menu | shell | Au menu / On the menu | 2:30 | 30 |
-| 4 | why-me | shell | Pourquoi moi? timeline | 3:00 | 60 |
-| 5 | one-task | shell | UNE TÂCHE. CINQ FAÇONS. | 4:00 | 5 |
-| 6 | five-ways | shell | map + lane pills + poll 1 | 4:05 | 125 |
+| 1 | title | shell | Prompt. Build. Ship. title, Release 26 | 0:00 | 120 |
+| 2 | question | shell | IF IT WORKS WITHOUT CODE… / SI ÇA MARCHE SANS CODE… | 2:00 | 30 |
+| 3 | menu | shell | On the menu / Au menu | 2:30 | 30 |
+| 4 | why-me | shell | Why listen to me? / Pourquoi m'écouter? timeline | 3:00 | 60 |
+| 5 | one-task | shell | ONE TASK. FIVE WAYS. | 4:00 | 5 |
+| 6 | five-ways | shell | map + lane pills | 4:05 | 125 |
 | 7 | way1 | ways12 | divider (SHIP) | 6:10 | 5 |
 | 8 | codelab | ways12 | codelab TL;DR + mock UI | 6:10 | 90 |
 | 9 | way1-demo | ways12 | Way 1 demo + architecture | 7:40 | 300 |
 | 10 | scorecard-1 | ways12 | running scorecard upto=1 | 12:40 | 15 |
 | 11 | way2 | ways12 | divider (BUILD) | 12:55 | 5 |
-| 12 | prompt | ways12 | "Le prompt, c'est le code" (copyable FR/EN prompts) | 13:00 | 120 |
+| 12 | prompt | ways12 | "The prompt is the code" (copyable EN/FR prompts) | 13:00 | 120 |
 | 13 | way2-demo | ways12 | Way 2 demo + architecture (+ Gemini 4 model note) | 15:00 | 390 |
 | 14 | scorecard-2 | ways12 | upto=2 | 21:30 | 15 |
 | 15 | way3 | ways345 | divider (BUILD): Antigravity → PY → Lemonade → Gemma | 21:45 | 5 |
@@ -76,11 +76,10 @@ Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data
 | 21 | scorecard-4 | ways345 | upto=4 | 33:00 | 15 |
 | 22 | way5 | ways345 | divider (PROMPT) | 33:15 | 5 |
 | 23 | way5-demo | ways345 | Way 5 demo + architecture | 33:20 | 240 |
-| 24 | which-one | ways345 | CINQ FAÇONS. LAQUELLE? | 37:20 | 5 |
-| 25 | scorecard | finale | full interactive scorecard + poll round two | 37:25 | 120 |
-| 26 | whats-next | finale | Et après? / What's next? | 39:25 | 90 |
-| 27 | build-or-not | finale | Prompt. Build. Ship. decision (make it an interactive 3-question wizard that recommends a way) | 40:55 | 180 |
-| 28 | thanks | finale | Merci! / Thank you! links | 43:55 | 60 |
+| 24 | which-one | ways345 | FIVE WAYS. WHICH ONE? | 37:20 | 5 |
+| 25 | scorecard | finale | full interactive scorecard | 37:25 | 120 |
+| 26 | build-or-not | finale | Prompt. Build. Ship. decision (make it an interactive 3-question wizard that recommends a way) | 39:25 | 180 |
+| 27 | thanks | finale | Thank you! / Merci! links | 42:25 | 60 |
 
 ## Done means
 - `node deck-site/build.mjs` succeeds and `deck-site/index.html` opens from disk with no console errors and no CSP violations.

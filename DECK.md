@@ -5,7 +5,7 @@
 >
 > - **Event / Conférence :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — December 15, 2026 / 15 décembre 2026 · Online / En ligne
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 23 (`2026-12-13 07:31`) — *Story Arc* (opening question, running scorecard, polls, English-first / question d'ouverture, tableau de pointage progressif, sondages, anglais d'abord)
+> - **Version :** Release 26 (`2026-12-13 08:30`) — *Story Arc* (opening question, running scorecard, English-first / question d'ouverture, tableau de pointage progressif, anglais d'abord)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -19,7 +19,7 @@
 - **Date :** December 15, 2026 / 15 décembre 2026 · Online / En ligne
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 23 (`2026-12-13 07:31`)
+- **Version :** Release 26 (`2026-12-13 08:30`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -36,29 +36,36 @@
 
 *Roughly in this order. Roughly.* / *À peu près dans cet ordre. À peu près.*
 
-| Section (EN) | Details (EN) | Section (FR) | Détails (FR) |
-|---|---|---|---|
-| **Intro** | Who's talking and why you should (kinda) listen | **Intro** | Qui parle et pourquoi écouter (un peu) |
-| **One task, five ways** | Cloud, local, 100% local, SaaS, zero code | **Une tâche, cinq façons** | Cloud, local, 100 % local, SaaS, zéro code |
-| **So, build it or not?** | *Prompt. Build. Ship* — when each approach wins, and what's next | **Alors, on code ou pas?** | *Prompt. Build. Ship* — quelle approche, quand, et la suite |
+- **Pacing / Rythme :** `⏱ ~45 min · 5 live demos` | `5 démos live`
+
+| Part / Partie | Timing | EN | FR | Preview / Aperçu |
+|---|---|---|---|---|
+| **01 · Intro** | `~2 min` | **Intro** — Who's talking and why you should (kinda) listen. | **Intro** — Qui parle et pourquoi écouter (un peu). | `💾 20+ floppies → ✨ AI agents` / `20+ disquettes → agents IA` |
+| **02 · Demos** | `~30 min` | **One task, five ways** — Cloud, local, 100% local, SaaS, zero code. | **Une tâche, cinq façons** — Cloud, local, 100 % local, SaaS, zéro code. | `1` `2` `3` `4` `5` · `5 live demos · running scorecard` / `5 démos live · pointage en direct` |
+| **03 · Verdict** | `~10 min` | **So, build it or not?** — *Prompt. Build. Ship* — when each approach wins. | **Alors, on code ou pas?** — *Prompt. Build. Ship* — quelle approche, et quand. | `PROMPT` `BUILD` `SHIP` · `3 questions · 1 decision rule` / `3 questions · 1 règle de choix` |
+
+> **EN :** Same YouTube link, **5 live demos** — and a 3-question rule to decide when to **prompt, build, or ship**.
+> **FR :** Même lien YouTube, **5 démos live** — et une règle en 3 questions pour choisir entre **prompt, build ou ship**.
 
 ---
 
-## Slide 4 — Why me? / Pourquoi moi?
+## Slide 4 — Why listen to me? / Pourquoi m'écouter?
+
+*From 20+ floppies to AI agents* / *De 20+ disquettes aux agents IA*
 
 **Stacy Véronneau**
-- **EN :** Senior Technical Solutions Advisor & Google Cloud Ambassador (Infra · Security) @ TELUS Digital. *Survivor of the Dot-com Bubble, the Great Cloud Migration, and 20+ floppy-disk OS installs. Today? An agent writes the code.*
-- **FR :** Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique. *Survivant de la bulle Dot-com, de la Grande Migration infonuagique et d'une installation d'OS sur 20+ disquettes. Aujourd'hui? Un agent écrit le code.*
+- **EN :** Senior Technical Solutions Advisor & Google Cloud Ambassador (Infra · Security) @ TELUS Digital
+- **FR :** Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique
+- **Badges :** `GDE · Cloud (2026)` · `GDG Mentor · Eastern Canada` · `GDG Cloud Montréal` · `30 yrs Infra & Security`
 
-| Era / Période | Journey (EN) | Parcours (FR) |
-|---|---|---|
-| **Mid-80s · Milieu '80** | Hooked on tech | Accro à la techno |
-| **1995** | Pro in tech: Infra, Security, DevOps/Platform Engineering | Pro en TI : infra, sécurité, DevOps/Platform Engineering |
-| **2006** | Playing in the cloud (S3 + EC2, that was it) | Premiers pas dans le cloud (S3 + EC2, c'est tout) |
-| **2018** | Google Cloud Advocate | Évangéliste Google Cloud |
-| **Oct. 2020** | Organizer, GDG Cloud Montréal | Organisateur, GDG Cloud Montréal |
-| **2022** | GenAI addict | Accro à l'IA générative |
-| **2026** | GDE (Cloud) & GDG Mentor (Eastern Canada) | GDE (Cloud) et mentor GDG (Est du Canada) |
+| Act / Acte | Era / Période | EN | FR |
+|---|---|---|---|
+| **Act 1** | **💾 1995 · Infra & Security** | **30 years keeping systems up & locked down.** Dot-com Bubble, Great Cloud Migration & 20+ floppy-disk OS installs — Infra, Security & DevOps. | **30 ans à bâtir et sécuriser des systèmes.** Bulle Dot-com, Grande Migration cloud et OS sur 20+ disquettes — Infra, sécurité et DevOps. |
+| **Act 2** | **☁️ 2006 → 2026 · Cloud & Community** | **S3 + EC2 pioneer → Cloud & GDG leader.** Early cloud (2006), Google Cloud Advocate (2018), GDG Cloud Montréal (2020), GDE & Mentor (2026). | **Pionnier S3 + EC2 → Leader Cloud et GDG.** Débuts cloud (2006), Évangéliste Google Cloud (2018), GDG Cloud Montréal (2020), GDE et mentor (2026). |
+| **Act 3** | **✨ 2022 → Today · The Plot Twist** | **GenAI addict — not a full-time dev.** Today, an agent writes the code — and helped me build & ship all 5 demos you're about to see. | **Accro à l'IA — pas dev à temps plein.** Aujourd'hui, un agent écrit le code — et m'a aidé à bâtir et livrer les 5 démos qui suivent. |
+
+> **EN :** **My lens tonight:** speed vs. cost vs. security — what actually ships, and the catch, no hype.
+> **FR :** **Mon angle ce soir :** vitesse vs coût vs sécurité — ce qui livre vraiment, et le hic, sans fla-fla.
 
 ---
 
@@ -83,8 +90,8 @@
 | **4** | `PROMPT` `SHIP` | Full SaaS. Let's go! | SaaS à fond. Let's go! | AI Studio · Build · Publish |
 | **5** | `PROMPT` | Why build it at all? | Pourquoi coder, au fond? | Gemini Notebook |
 
-> **EN :** *Prompt · Build · Ship*: three questions — answer at the end. 📊 Poll: which one would you pick?
-> **FR :** *Prompt · Build · Ship* : trois questions — réponse à la fin. 📊 Sondage : laquelle choisiriez-vous?
+> **EN :** *Prompt · Build · Ship*: three questions — answer at the end.
+> **FR :** *Prompt · Build · Ship* : trois questions — réponse à la fin.
 
 ---
 
@@ -555,27 +562,9 @@ flowchart LR
 
 *\* Offers, prices, and limits may change. / \* Offres, prix et limites susceptibles de changer.*
 
-> 📊 **Poll, round two: did you change your mind? / Sondage, 2e tour : avez-vous changé d'avis?**
-
 ---
 
-## Slide 26 — What's next? / Et après?
-
-*What's coming, and what to build next.* / *Ce qui s'en vient, et quoi bâtir ensuite.*
-
-1. **Models will watch AND read / Les modèles vont regarder ET lire**
-   - **EN :** Gemini 4 can move through the video and ask for the transcript, frames, or audio on its own.
-   - **FR :** Gemini 4 peut parcourir la vidéo et demander lui-même la transcription, des images ou l'audio.
-2. **1,000 videos, not one / 1 000 vidéos, pas une**
-   - **EN :** A playlist, a whole semester of lectures, in batch: same app, different scale.
-   - **FR :** Une playlist, une session de cours au complet, en lot : même app, autre échelle.
-3. **Ask your videos questions / Posez des questions à vos vidéos**
-   - **EN :** From summaries to multimodal RAG, with citations. Your next weekend project.
-   - **FR :** Du résumé au RAG multimodal, avec citations. Votre prochain projet de fin de semaine.
-
----
-
-## Slide 27 — So… build it or not? / Alors… on code ou pas?
+## Slide 26 — So… build it or not? / Alors… on code ou pas?
 
 *Three questions. Only move on when you have a reason.* / *Trois questions. On avance seulement avec une raison.*
 
@@ -608,7 +597,7 @@ flowchart LR
 
 ---
 
-## Slide 28 — Thank you! / Merci!
+## Slide 27 — Thank you! / Merci!
 
 *Go summarize responsibly. And clean up your Cloud Run!*
 *Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.*

@@ -1,13 +1,9 @@
-/* finale.js — slides 25–28 behaviour (owner: finale).
- * Poll round two (localStorage only; compares with poll 1 stored by shell as `pbs.poll1`),
- * Prompt → Build → Ship wizard (slide 27), snow pause control (slide 28).
+/* finale.js — slides 25–27 behaviour (owner: finale).
+ * Prompt → Build → Ship wizard (slide 26), snow pause control (slide 27).
  * DOM built with createElement/textContent only (no HTML-string sinks). Classic script.
  */
 (function () {
   'use strict';
-
-  var KEY1 = 'pbs.poll1';
-  var KEY2 = 'pbs.poll2';
 
   var FALLBACK_TITLES = {
     1: { fr: 'Tout dans Google Cloud', en: 'All-in on Google Cloud' },
@@ -37,101 +33,8 @@
     return f;
   }
   function clear(node) { node.replaceChildren(); }
-  function store(key, val) {
-    try {
-      if (val === null) window.localStorage.removeItem(key);
-      else window.localStorage.setItem(key, val);
-    } catch (e) { /* storage unavailable (privacy mode / file:// policy): keep in-memory only */ }
-  }
-  function read(key) {
-    try { return window.localStorage.getItem(key); } catch (e) { return null; }
-  }
-  function validWay(v) { return /^[1-5]$/.test(v || '') ? v : null; }
 
-  /* ---------- poll round two (slide 25) ---------- */
-  function initPoll() {
-    var root = document.querySelector('[data-poll2]');
-    if (!root) return;
-    var out = root.querySelector('[data-poll2-result]');
-    var reset = root.querySelector('[data-poll2-reset]');
-    var radios = root.querySelectorAll('input[name="poll2"]');
-    var memory = validWay(read(KEY2));
-
-    function roundBox(labelFr, labelEn, n) {
-      var box = el('div', 'poll2__round' + (n ? ' fin-way' + n : ' is-empty'));
-      var lab = el('span', 'poll2__rlabel'); lab.appendChild(bi(labelFr, labelEn));
-      box.appendChild(lab);
-      var num = el('span', 'fin-num', { 'aria-hidden': 'true' }); num.textContent = n || '?';
-      box.appendChild(num);
-      var t = el('span', 'poll2__rname');
-      if (n) { var tt = title(Number(n)); t.appendChild(bi('Façon ' + n + ' · ' + tt.fr, 'Way ' + n + ' · ' + tt.en)); }
-      else t.appendChild(bi('Pas de vote', 'No vote'));
-      box.appendChild(t);
-      return box;
-    }
-
-    function renderResult() {
-      var v2 = memory;
-      var v1 = validWay(read(KEY1));
-      clear(out);
-      reset.hidden = !v2;
-      root.classList.toggle('has-vote', !!v2);
-      if (!v2) {
-        var hint = el('p', 'poll2__hint');
-        hint.appendChild(bi('Choisissez une façon pour comparer avec votre vote du 1er tour.', 'Pick a way to compare with your round-one vote.'));
-        out.appendChild(hint);
-        return;
-      }
-      var cmp = el('div', 'poll2__compare');
-      cmp.appendChild(roundBox('Tour 1', 'Round 1', v1));
-      var arrow = el('span', 'poll2__arrow', { 'aria-hidden': 'true' }); arrow.textContent = '→';
-      cmp.appendChild(arrow);
-      cmp.appendChild(roundBox('Tour 2', 'Round 2', v2));
-      out.appendChild(cmp);
-
-      var verdict = el('p', 'poll2__verdict');
-      if (!v1) {
-        verdict.classList.add('is-none');
-        verdict.appendChild(bi('Pas de vote au 1er tour. ', 'No round-one vote. '));
-        var a = el('a', null, { href: '#s06' });
-        a.appendChild(bi('Voter à la diapo 6', 'Vote on slide 6'));
-        verdict.appendChild(a);
-      } else if (v1 === v2) {
-        verdict.classList.add('is-same');
-        verdict.appendChild(bi('Même choix : fidèle au poste! 🎯', 'Same pick: sticking with it! 🎯'));
-      } else {
-        verdict.classList.add('is-changed');
-        verdict.appendChild(bi('Vous avez changé d\u2019avis! 🔄', 'You changed your mind! 🔄'));
-      }
-      out.appendChild(verdict);
-    }
-
-    radios.forEach(function (r) {
-      if (r.value === memory) r.checked = true;
-      r.addEventListener('change', function () {
-        if (!r.checked) return;
-        memory = r.value;
-        store(KEY2, memory);
-        renderResult();
-      });
-    });
-    reset.addEventListener('click', function () {
-      memory = null;
-      store(KEY2, null);
-      radios.forEach(function (r) { r.checked = false; });
-      renderResult();
-      if (radios[0]) radios[0].focus();
-    });
-    /* poll 1 may change while the page is open (slide 6): refresh when we come back */
-    document.addEventListener('deck:slidechange', function (e) {
-      if (e.detail && e.detail.id === 's25') renderResult();
-    });
-    root.addEventListener('pointerenter', renderResult);
-    window.addEventListener('storage', function (e) { if (e.key === KEY1 || e.key === KEY2) { memory = validWay(read(KEY2)); renderResult(); } });
-    renderResult();
-  }
-
-  /* ---------- Prompt → Build → Ship wizard (slide 27) ---------- */
+  /* ---------- Prompt → Build → Ship wizard (slide 26) ---------- */
   function initWizard() {
     var root = document.querySelector('[data-wizard]');
     if (!root) return;
@@ -167,7 +70,7 @@
       track(n);
       back.disabled = history.length === 0;
       if (focus) {
-        var q = root.querySelector('#s27-q' + n);
+        var q = root.querySelector('#s26-q' + n);
         if (q) q.focus();
         say('Question ' + n + ' sur 3', 'Question ' + n + ' of 3');
       }
@@ -214,7 +117,7 @@
     showStep(1, false);
   }
 
-  /* ---------- snow (slide 28) ---------- */
+  /* ---------- snow (slide 27) ---------- */
   function initSnow() {
     var snow = document.querySelector('[data-snow]');
     var btn = document.querySelector('[data-snow-toggle]');
@@ -233,7 +136,7 @@
     });
   }
 
-  function init() { initPoll(); initWizard(); initSnow(); }
+  function init() { initWizard(); initSnow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

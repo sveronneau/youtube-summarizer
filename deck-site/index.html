@@ -101,7 +101,7 @@
         </div>
         <div>
           <dt>Version</dt>
-          <dd><span class="pill">Release 23</span> <code>2026-12-13 07:31</code></dd>
+          <dd><span class="pill">Release 26</span> <code>2026-12-13 08:30</code></dd>
         </div>
       </dl>
       <p class="hero__disclosure">
@@ -181,8 +181,13 @@
 <!-- ===== 03-menu.html ===== -->
 <section class="slide slide--menu" id="s03" data-slide="03" data-time="2:30" data-dur="30" aria-labelledby="s03-title">
   <div class="slide__inner menu">
-    <h2 id="s03-title"><span lang="en">On the menu</span><span lang="fr">Au menu</span></h2>
-    <p class="slide__sub"><span lang="en">Roughly in this order. Roughly.</span><span lang="fr">À peu près dans cet ordre. À peu près.</span></p>
+    <header class="menu__head">
+      <h2 id="s03-title"><span lang="en">On the menu</span><span lang="fr">Au menu</span></h2>
+      <p class="slide__sub menu__sub"><span lang="en">Roughly in this order. Roughly.</span><span lang="fr">À peu près dans cet ordre. À peu près.</span></p>
+      <p class="pill menu__meta">
+        <span>⏱ ~45 min · </span><span lang="en">5 live demos</span><span lang="fr">5 démos live</span>
+      </p>
+    </header>
 
     <div class="menu__track">
       <svg class="menu__road" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -192,134 +197,218 @@
       <ol class="menu__stops">
         <li class="menu__stop menu__stop--1 reveal">
           <a class="menu__link card" href="#s04">
-            <span class="menu__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="17" r="8"/><path d="M9 41c2-9 8-13 15-13s13 4 15 13"/></svg>
-            </span>
-            <span class="menu__num" aria-hidden="true">1</span>
+            <div class="menu__card-top">
+              <span class="menu__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="17" r="8"/><path d="M9 41c2-9 8-13 15-13s13 4 15 13"/></svg>
+              </span>
+              <span class="menu__tag">
+                <span lang="en">Part 1 · ~2 min</span>
+                <span lang="fr">Partie 1 · ~2 min</span>
+              </span>
+            </div>
+            <span class="menu__num" aria-hidden="true">01</span>
             <strong class="menu__name">Intro</strong>
-            <span class="menu__detail bi-stack no-sep"><span lang="en">Who's talking and why you should (kinda) listen</span><span lang="fr">Qui parle et pourquoi écouter (un peu)</span></span>
+            <span class="menu__detail bi-stack no-sep">
+              <span lang="en">Who's talking and why you should (kinda) listen.</span>
+              <span lang="fr">Qui parle et pourquoi écouter (un peu).</span>
+            </span>
+            <span class="menu__preview menu__preview--chip bi-stack no-sep">
+              <span lang="en">20+ floppies → AI agents</span>
+              <span lang="fr">20+ disquettes → agents IA</span>
+            </span>
           </a>
         </li>
+
         <li class="menu__stop menu__stop--2 reveal">
           <a class="menu__link card" href="#s06">
-            <span class="menu__icon menu__icon--ways" aria-hidden="true">
-              <svg viewBox="0 0 48 48" focusable="false">
-                <circle cx="8" cy="24" r="5" class="fill-blue"/><circle cx="16" cy="12" r="5" class="fill-red"/>
-                <circle cx="24" cy="24" r="5" class="fill-yellow"/><circle cx="32" cy="12" r="5" class="fill-green"/>
-                <circle cx="40" cy="24" r="5" class="fill-neutral"/>
-                <path d="M8 38h32" />
-              </svg>
+            <div class="menu__card-top">
+              <span class="menu__icon menu__icon--ways" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false">
+                  <circle cx="8" cy="24" r="5" class="fill-blue"/><circle cx="16" cy="12" r="5" class="fill-red"/>
+                  <circle cx="24" cy="24" r="5" class="fill-yellow"/><circle cx="32" cy="12" r="5" class="fill-green"/>
+                  <circle cx="40" cy="24" r="5" class="fill-neutral"/>
+                  <path d="M8 38h32" />
+                </svg>
+              </span>
+              <span class="menu__tag">
+                <span lang="en">Part 2 · ~30 min</span>
+                <span lang="fr">Partie 2 · ~30 min</span>
+              </span>
+            </div>
+            <span class="menu__num" aria-hidden="true">02</span>
+            <strong class="menu__name">
+              <span lang="en">One task, five ways</span>
+              <span lang="fr">Une tâche, cinq façons</span>
+            </strong>
+            <span class="menu__detail bi-stack no-sep">
+              <span lang="en">Cloud, local, 100% local, SaaS, zero code.</span>
+              <span lang="fr">Cloud, local, 100 % local, SaaS, zéro code.</span>
             </span>
-            <span class="menu__num" aria-hidden="true">2</span>
-            <strong class="menu__name"><span lang="en">One task, five ways</span><span lang="fr">Une tâche, cinq façons</span></strong>
-            <span class="menu__detail bi-stack no-sep"><span lang="en">Cloud, local, 100% local, SaaS, zero code</span><span lang="fr">Cloud, local, 100% local, SaaS, zéro code</span></span>
+            <div class="menu__preview">
+              <span class="menu__dots" aria-hidden="true">
+                <span class="menu__dot menu__dot--1">1</span>
+                <span class="menu__dot menu__dot--2">2</span>
+                <span class="menu__dot menu__dot--3">3</span>
+                <span class="menu__dot menu__dot--4">4</span>
+                <span class="menu__dot menu__dot--5">5</span>
+              </span>
+              <span class="menu__preview-cap bi-stack no-sep">
+                <span lang="en">5 live demos · running scorecard</span>
+                <span lang="fr">5 démos live · pointage en direct</span>
+              </span>
+            </div>
           </a>
         </li>
+
         <li class="menu__stop menu__stop--3 reveal">
-          <a class="menu__link card" href="#s27">
-            <span class="menu__icon" aria-hidden="true">
-              <svg viewBox="0 0 48 48" focusable="false"><path d="M24 6v36M24 14h14l4 5-4 5H24M24 26H10l-4 5 4 5h14"/></svg>
+          <a class="menu__link card" href="#s26">
+            <div class="menu__card-top">
+              <span class="menu__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" focusable="false"><path d="M24 6v36M24 14h14l4 5-4 5H24M24 26H10l-4 5 4 5h14"/></svg>
+              </span>
+              <span class="menu__tag">
+                <span lang="en">Part 3 · ~10 min</span>
+                <span lang="fr">Partie 3 · ~10 min</span>
+              </span>
+            </div>
+            <span class="menu__num" aria-hidden="true">03</span>
+            <strong class="menu__name">
+              <span lang="en">So, build it or not?</span>
+              <span lang="fr">Alors, on code ou pas?</span>
+            </strong>
+            <span class="menu__detail bi-stack no-sep">
+              <span lang="en"><em>Prompt. Build. Ship</em> — when each approach wins.</span>
+              <span lang="fr"><em>Prompt. Build. Ship</em> — quelle approche, et quand.</span>
             </span>
-            <span class="menu__num" aria-hidden="true">3</span>
-            <strong class="menu__name"><span lang="en">So, build it or not?</span><span lang="fr">Alors, on code ou pas?</span></strong>
-            <span class="menu__detail bi-stack no-sep"><span lang="en"><em>Prompt. Build. Ship</em> — when each approach wins, and what's next</span><span lang="fr"><em>Prompt. Build. Ship</em> — quelle approche, quand, et la suite</span></span>
+            <div class="menu__preview">
+              <span class="menu__lanes" aria-hidden="true">
+                <span class="lane lane--prompt">Prompt</span>
+                <span class="lane lane--build">Build</span>
+                <span class="lane lane--ship">Ship</span>
+              </span>
+              <span class="menu__preview-cap bi-stack no-sep">
+                <span lang="en">3 questions · 1 decision rule</span>
+                <span lang="fr">3 questions · 1 règle de choix</span>
+              </span>
+            </div>
           </a>
         </li>
       </ol>
     </div>
+
+    <aside class="menu__teaser card" aria-label="Talk overview">
+      <p lang="en">Same YouTube link, <strong class="menu__teaser-a">5 live demos</strong> — and a 3-question rule to decide when to <strong class="menu__teaser-b">prompt, build, or ship</strong>.</p>
+      <p lang="fr">Même lien YouTube, <strong class="menu__teaser-a">5 démos live</strong> — et une règle en 3 questions pour choisir entre <strong class="menu__teaser-b">prompt, build ou ship</strong>.</p>
+    </aside>
   </div>
 </section>
 
 <!-- ===== 04-why-me.html ===== -->
 <section class="slide slide--whyme" id="s04" data-slide="04" data-time="3:00" data-dur="60" aria-labelledby="s04-title">
   <div class="slide__inner whyme">
-    <h2 id="s04-title"><span lang="en">Why me?</span><span lang="fr">Pourquoi moi?</span></h2>
+    <header class="whyme__head">
+      <h2 id="s04-title"><span lang="en">Why listen to me?</span><span lang="fr">Pourquoi m'écouter?</span></h2>
+      <p class="slide__sub whyme__sub">
+        <span lang="en">From 20+ floppies to AI agents</span><span lang="fr">De 20+ disquettes aux agents IA</span>
+      </p>
+    </header>
 
-    <div class="whyme__grid">
-      <div class="whyme__bio card">
-        <div class="avatar" aria-hidden="true">
-          <svg viewBox="0 0 120 120" focusable="false">
-            <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--blue" pathLength="100"/>
-            <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--red" pathLength="100"/>
-            <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--yellow" pathLength="100"/>
-            <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--green" pathLength="100"/>
-            <circle cx="60" cy="60" r="45" class="avatar__face"/>
-            <text x="60" y="71" text-anchor="middle" class="avatar__initials">SV</text>
-          </svg>
-        </div>
-        <h3 class="whyme__name">Stacy Véronneau</h3>
-        <p lang="en" class="whyme__role">Senior Technical Solutions Advisor &amp; Google Cloud Ambassador (Infra · Security) @ TELUS Digital.</p>
-        <p lang="en" class="whyme__quip"><em>Survivor of the Dot-com Bubble, the Great Cloud Migration, and 20+ floppy-disk OS installs. Today? An agent writes the code.</em></p>
-        <p lang="fr" class="whyme__role">Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique.</p>
-        <p lang="fr" class="whyme__quip"><em>Survivant de la bulle Dot-com, de la Grande Migration infonuagique et d'une installation d'OS sur 20+ disquettes. Aujourd'hui? Un agent écrit le code.</em></p>
-        <div class="floppies" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
-          <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
-          <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
-          <span class="floppies__more">×20+</span>
-          <span class="floppies__arrow">→</span>
-          <svg viewBox="0 0 24 24" focusable="false" class="floppy floppy--agent"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
-        </div>
+    <div class="whyme__hero card">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 120 120" focusable="false">
+          <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--blue" pathLength="100"/>
+          <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--red" pathLength="100"/>
+          <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--yellow" pathLength="100"/>
+          <circle cx="60" cy="60" r="54" class="avatar__ring avatar__ring--green" pathLength="100"/>
+          <circle cx="60" cy="60" r="45" class="avatar__face"/>
+          <text x="60" y="71" text-anchor="middle" class="avatar__initials">SV</text>
+        </svg>
       </div>
 
-      <div class="whyme__timeline" data-era-timeline>
-        <div class="era-scrub" data-era-scrub hidden>
-          <label for="s04-era-range" class="era-scrub__label"><span lang="en">Scrub through time</span><span lang="fr">Remonter le temps</span></label>
-          <input type="range" id="s04-era-range" min="0" max="6" step="1" value="6" class="era-scrub__range" data-era-range>
+      <div class="whyme__id">
+        <div class="whyme__name-row">
+          <h3 class="whyme__name">Stacy Véronneau</h3>
+          <div class="floppies" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
+            <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
+            <svg viewBox="0 0 24 24" focusable="false" class="floppy"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
+            <span class="floppies__more">×20+</span>
+            <span class="floppies__arrow">→</span>
+            <svg viewBox="0 0 24 24" focusable="false" class="floppy floppy--agent"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
+          </div>
         </div>
-        <ol class="eras">
-          <li class="era" data-era="0">
-            <button type="button" class="era__btn" aria-pressed="false">
-              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4M6 8h5"/></svg>
-              <span class="era__when"><span lang="en">Mid-80s</span><span lang="fr">Milieu '80</span></span>
-              <span class="era__what"><span lang="en">Hooked on tech</span><span lang="fr">Accro à la techno</span></span>
-            </button>
-          </li>
-          <li class="era" data-era="1">
-            <button type="button" class="era__btn" aria-pressed="false">
-              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span class="era__when">1995</span>
-              <span class="era__what"><span lang="en">Pro in tech: Infra, Security, DevOps/Platform Engineering</span><span lang="fr">Pro en TI : infra, sécurité, DevOps/Platform Engineering</span></span>
-            </button>
-          </li>
-          <li class="era" data-era="2">
-            <button type="button" class="era__btn" aria-pressed="false">
-              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>
-              <span class="era__when">2006</span>
-              <span class="era__what"><span lang="en">Playing in the cloud (S3 + EC2, that was it)</span><span lang="fr">Premiers pas dans le cloud (S3 + EC2, c'est tout)</span></span>
-            </button>
-          </li>
-          <li class="era" data-era="3">
-            <button type="button" class="era__btn" aria-pressed="false">
-              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10v4l11 5V5zM14 8a4 4 0 0 1 0 8M6 14l1 6h3l-1-5"/></svg>
-              <span class="era__when">2018</span>
-              <span class="era__what"><span lang="en">Google Cloud Advocate</span><span lang="fr">Évangéliste Google Cloud</span></span>
-            </button>
-          </li>
-          <li class="era" data-era="4">
-            <button type="button" class="era__btn" aria-pressed="false">
-              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M13 15.5c1-.3 2-.5 3-.5 2.8 0 5.2 1.5 6 5"/></svg>
-              <span class="era__when">Oct. 2020</span>
-              <span class="era__what"><span lang="en">Organizer, GDG Cloud Montréal</span><span lang="fr">Organisateur, GDG Cloud Montréal</span></span>
-            </button>
-          </li>
-          <li class="era" data-era="5">
-            <button type="button" class="era__btn" aria-pressed="false">
-              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
-              <span class="era__when">2022</span>
-              <span class="era__what"><span lang="en">GenAI addict</span><span lang="fr">Accro à l'IA générative</span></span>
-            </button>
-          </li>
-          <li class="era" data-era="6">
-            <button type="button" class="era__btn" aria-pressed="true">
-              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8M12 6l1 2h2l-1.6 1.3.6 2.2-2-1.3-2 1.3.6-2.2L9 8h2z"/></svg>
-              <span class="era__when">2026</span>
-              <span class="era__what"><span lang="en">GDE (Cloud) &amp; GDG Mentor (Eastern Canada)</span><span lang="fr">GDE (Cloud) et mentor GDG (Est du Canada)</span></span>
-            </button>
-          </li>
-        </ol>
+        <p lang="en" class="whyme__role">Senior Technical Solutions Advisor &amp; Google Cloud Ambassador (Infra · Security) @ TELUS Digital</p>
+        <p lang="fr" class="whyme__role">Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique</p>
+        <ul class="whyme__badges">
+          <li class="pill whyme__badge whyme__badge--blue">GDE · Cloud (2026)</li>
+          <li class="pill whyme__badge whyme__badge--green"><span lang="en">GDG Mentor · Eastern Canada</span><span lang="fr">Mentor GDG · Est du Canada</span></li>
+          <li class="pill whyme__badge whyme__badge--red">GDG Cloud Montréal</li>
+          <li class="pill whyme__badge whyme__badge--yellow"><span lang="en">30 yrs Infra &amp; Security</span><span lang="fr">30 ans Infra &amp; Sécurité</span></li>
+        </ul>
       </div>
     </div>
+
+    <div class="whyme__timeline" data-era-timeline>
+      <div class="era-scrub" data-era-scrub hidden>
+        <label for="s04-era-range" class="era-scrub__label"><span lang="en">Scrub through the 3 acts</span><span lang="fr">Parcourir les 3 actes</span></label>
+        <input type="range" id="s04-era-range" min="0" max="2" step="1" value="2" class="era-scrub__range" data-era-range>
+      </div>
+      <ol class="eras acts">
+        <li class="era act act--1" data-era="0">
+          <button type="button" class="era__btn act__btn" aria-pressed="false">
+            <span class="act__top">
+              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h13l3 3v15H4z"/><path d="M8 3v6h8V3M7 14h10v7H7z"/></svg>
+              <span class="era__when"><span lang="en">1995 · Infra &amp; Security</span><span lang="fr">1995 · Infra et sécurité</span></span>
+            </span>
+            <span class="era__what">
+              <span lang="en">30 years keeping systems up &amp; locked down.</span>
+              <span lang="fr">30 ans à bâtir et sécuriser des systèmes.</span>
+            </span>
+            <span class="act__detail">
+              <span lang="en">Dot-com Bubble, Great Cloud Migration &amp; 20+ floppy-disk OS installs — Infra, Security &amp; DevOps.</span>
+              <span lang="fr">Bulle Dot-com, Grande Migration cloud et OS sur 20+ disquettes — Infra, sécurité et DevOps.</span>
+            </span>
+          </button>
+        </li>
+        <li class="era act act--2" data-era="1">
+          <button type="button" class="era__btn act__btn" aria-pressed="false">
+            <span class="act__top">
+              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></svg>
+              <span class="era__when"><span lang="en">2006 → 2026 · Cloud &amp; Community</span><span lang="fr">2006 → 2026 · Cloud et communauté</span></span>
+            </span>
+            <span class="era__what">
+              <span lang="en">S3 + EC2 pioneer → Cloud &amp; GDG leader.</span>
+              <span lang="fr">Pionnier S3 + EC2 → Leader Cloud et GDG.</span>
+            </span>
+            <span class="act__detail">
+              <span lang="en">Early cloud (2006), Google Cloud Advocate (2018), GDG Cloud Montréal (2020), GDE &amp; Mentor (2026).</span>
+              <span lang="fr">Débuts cloud (2006), Évangéliste Google Cloud (2018), GDG Cloud Montréal (2020), GDE et mentor (2026).</span>
+            </span>
+          </button>
+        </li>
+        <li class="era act act--3" data-era="2">
+          <button type="button" class="era__btn act__btn" aria-pressed="true">
+            <span class="act__top">
+              <svg class="era__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+              <span class="era__when"><span lang="en">2022 → Today · The Plot Twist</span><span lang="fr">2022 → Aujourd'hui · Le revirement</span></span>
+            </span>
+            <span class="era__what">
+              <span lang="en">GenAI addict — not a full-time dev.</span>
+              <span lang="fr">Accro à l'IA — pas dev à temps plein.</span>
+            </span>
+            <span class="act__detail">
+              <span lang="en">Today, an agent writes the code — and helped me build &amp; ship all 5 demos you're about to see.</span>
+              <span lang="fr">Aujourd'hui, un agent écrit le code — et m'a aidé à bâtir et livrer les 5 démos qui suivent.</span>
+            </span>
+          </button>
+        </li>
+      </ol>
+    </div>
+
+    <aside class="whyme__lens card" aria-label="Presentation lens">
+      <p lang="en"><strong>My lens tonight:</strong> <span class="whyme__lens-focus">speed vs. cost vs. security</span> — what actually ships, and the catch, no hype.</p>
+      <p lang="fr"><strong>Mon angle ce soir :</strong> <span class="whyme__lens-focus">vitesse vs coût vs sécurité</span> — ce qui livre vraiment, et le hic, sans fla-fla.</p>
+    </aside>
   </div>
 </section>
 
@@ -445,33 +534,6 @@
         <span lang="en"><em>Prompt · Build · Ship</em>: three questions — answer at the end.</span>
         <span lang="fr"><em>Prompt · Build · Ship</em> : trois questions — réponse à la fin.</span>
       </p>
-
-      <form class="poll card" data-poll aria-labelledby="s06-poll-title">
-        <h3 id="s06-poll-title" class="poll__title">
-          <span aria-hidden="true">📊</span>
-          <span lang="en">Poll: which one would you pick?</span><span lang="fr">Sondage : laquelle choisiriez-vous?</span>
-        </h3>
-        <fieldset class="poll__choices">
-          <legend class="visually-hidden"><span lang="en">Your pick</span><span lang="fr">Votre choix</span></legend>
-          <label class="poll__choice slide--way1"><input type="radio" name="s06-poll" value="1"><span class="poll__dot" aria-hidden="true"></span>1</label>
-          <label class="poll__choice slide--way2"><input type="radio" name="s06-poll" value="2"><span class="poll__dot" aria-hidden="true"></span>2</label>
-          <label class="poll__choice slide--way3"><input type="radio" name="s06-poll" value="3"><span class="poll__dot" aria-hidden="true"></span>3</label>
-          <label class="poll__choice slide--way4"><input type="radio" name="s06-poll" value="4"><span class="poll__dot" aria-hidden="true"></span>4</label>
-          <label class="poll__choice slide--way5"><input type="radio" name="s06-poll" value="5"><span class="poll__dot" aria-hidden="true"></span>5</label>
-        </fieldset>
-        <div class="poll__results" data-poll-results hidden>
-          <p class="poll__results-title"><span lang="en">Room tally (show of hands)</span><span lang="fr">Décompte de la salle (mains levées)</span></p>
-          <ol class="poll__bars" data-poll-bars></ol>
-          <div class="poll__actions">
-            <button type="button" class="btn btn--ghost poll__reset" data-poll-reset><span lang="en">Reset</span><span lang="fr">Réinitialiser</span></button>
-          </div>
-        </div>
-        <p class="poll__privacy no-sep">
-          <span lang="en">Stored only in this browser (localStorage). Nothing is sent.</span>
-          <span lang="fr">Stocké seulement dans ce navigateur (localStorage). Rien n'est envoyé.</span>
-        </p>
-        <p class="poll__status" role="status" data-poll-status></p>
-      </form>
     </div>
   </div>
 </section>
@@ -1895,92 +1957,15 @@
           <p class="fin-footnote"><span lang="en">* Offers, prices, and limits may change.</span> <span lang="fr">* Offres, prix et limites susceptibles de changer.</span></p>
         </noscript>
       </div>
-
-      <aside class="poll2" aria-labelledby="s25-poll-title" data-poll2>
-        <h3 id="s25-poll-title" class="poll2__title">
-          <span class="poll2__icon" aria-hidden="true">📊</span>
-          <span lang="en">Poll, round two: did you change your mind?</span>
-          <span lang="fr">Sondage, 2e tour : avez-vous changé d’avis?</span>
-        </h3>
-        <fieldset class="poll2__options">
-          <legend><span lang="en">Your pick now</span> <span lang="fr">Votre choix maintenant</span></legend>
-          <label class="poll2__opt fin-way1"><input type="radio" name="poll2" value="1"><span class="fin-num" aria-hidden="true">1</span><span class="poll2__txt"><span lang="en">All-in on Google Cloud</span><span lang="fr">Tout dans Google Cloud</span></span></label>
-          <label class="poll2__opt fin-way2"><input type="radio" name="poll2" value="2"><span class="fin-num" aria-hidden="true">2</span><span class="poll2__txt"><span lang="en">Local + Gemini API</span><span lang="fr">En local + API Gemini</span></span></label>
-          <label class="poll2__opt fin-way3"><input type="radio" name="poll2" value="3"><span class="fin-num" aria-hidden="true">3</span><span class="poll2__txt"><span lang="en">Fully local + Gemma 4</span><span lang="fr">Tout en local + Gemma 4</span></span></label>
-          <label class="poll2__opt fin-way4"><input type="radio" name="poll2" value="4"><span class="fin-num" aria-hidden="true">4</span><span class="poll2__txt"><span lang="en">Full SaaS. Let’s go!</span><span lang="fr">SaaS à fond. Let’s go!</span></span></label>
-          <label class="poll2__opt fin-way5"><input type="radio" name="poll2" value="5"><span class="fin-num" aria-hidden="true">5</span><span class="poll2__txt"><span lang="en">Why build it at all?</span><span lang="fr">Pourquoi coder, au fond?</span></span></label>
-        </fieldset>
-        <div class="poll2__result" data-poll2-result aria-live="polite"></div>
-        <p class="poll2__foot">
-          <button type="button" class="poll2__reset" data-poll2-reset hidden><span lang="en">Clear my vote</span> <span lang="fr">Effacer mon vote</span></button>
-          <small><span lang="en">Votes stay in this browser only.</span> <span lang="fr">Votes gardés seulement dans ce navigateur.</span></small>
-        </p>
-      </aside>
     </div>
   </div>
 </section>
 
-<!-- ===== 26-whats-next.html ===== -->
-<section class="slide fin-slide" id="s26" data-slide="26" data-time="39:25" data-dur="90" aria-labelledby="s26-title">
+<!-- ===== 26-build-or-not.html ===== -->
+<section class="slide fin-slide" id="s26" data-slide="26" data-time="39:25" data-dur="180" aria-labelledby="s26-title">
   <div class="slide__inner">
     <header class="fin-head">
-      <h2 id="s26-title" class="bi-stack"><span lang="en">What’s next?</span> <span lang="fr">Et après?</span></h2>
-      <p class="fin-sub"><span lang="en">What’s coming, and what to build next.</span> <span lang="fr">Ce qui s’en vient, et quoi bâtir ensuite.</span></p>
-    </header>
-
-    <ol class="next-cards">
-      <li class="next-card next-card--1 reveal">
-        <svg class="next-art next-art--watch" viewBox="0 0 160 100" aria-hidden="true" focusable="false">
-          <rect class="na-film" x="10" y="18" width="76" height="56" rx="8"/>
-          <path class="na-play" d="M40 34 L60 46 L40 58 Z"/>
-          <g class="na-holes"><rect x="14" y="22" width="6" height="5" rx="1"/><rect x="14" y="65" width="6" height="5" rx="1"/><rect x="76" y="22" width="6" height="5" rx="1"/><rect x="76" y="65" width="6" height="5" rx="1"/></g>
-          <g class="na-lines"><rect x="98" y="24" width="50" height="6" rx="3"/><rect x="98" y="38" width="40" height="6" rx="3"/><rect x="98" y="52" width="46" height="6" rx="3"/><rect x="98" y="66" width="30" height="6" rx="3"/></g>
-          <g class="na-eye"><path d="M64 88 Q86 72 108 88 Q86 104 64 88 Z"/><circle cx="86" cy="88" r="6"/></g>
-          <rect class="na-scan" x="10" y="18" width="4" height="56" rx="2"/>
-        </svg>
-        <span class="next-num" aria-hidden="true">1</span>
-        <h3 class="next-title"><span lang="en">Models will watch AND read</span> <span lang="fr">Les modèles vont regarder ET lire</span></h3>
-        <p lang="en">Gemini 4 can move through the video and ask for the transcript, frames, or audio on its own.</p>
-        <p lang="fr">Gemini 4 peut parcourir la vidéo et demander lui-même la transcription, des images ou l’audio.</p>
-      </li>
-
-      <li class="next-card next-card--2 reveal">
-        <svg class="next-art next-art--batch" viewBox="0 0 160 100" aria-hidden="true" focusable="false">
-          <g class="na-grid">
-            <rect x="8" y="10" width="24" height="16" rx="3"/><rect x="38" y="10" width="24" height="16" rx="3"/><rect x="68" y="10" width="24" height="16" rx="3"/><rect x="98" y="10" width="24" height="16" rx="3"/><rect x="128" y="10" width="24" height="16" rx="3"/>
-            <rect x="8" y="32" width="24" height="16" rx="3"/><rect x="38" y="32" width="24" height="16" rx="3"/><rect x="68" y="32" width="24" height="16" rx="3"/><rect x="98" y="32" width="24" height="16" rx="3"/><rect x="128" y="32" width="24" height="16" rx="3"/>
-            <rect x="8" y="54" width="24" height="16" rx="3"/><rect x="38" y="54" width="24" height="16" rx="3"/><rect x="68" y="54" width="24" height="16" rx="3"/><rect x="98" y="54" width="24" height="16" rx="3"/><rect x="128" y="54" width="24" height="16" rx="3"/>
-          </g>
-          <text class="na-count" x="80" y="94" text-anchor="middle">×1000</text>
-        </svg>
-        <span class="next-num" aria-hidden="true">2</span>
-        <h3 class="next-title"><span lang="en">1,000 videos, not one</span> <span lang="fr">1 000 vidéos, pas une</span></h3>
-        <p lang="en">A playlist, a whole semester of lectures, in batch: same app, different scale.</p>
-        <p lang="fr">Une playlist, une session de cours au complet, en lot : même app, autre échelle.</p>
-      </li>
-
-      <li class="next-card next-card--3 reveal">
-        <svg class="next-art next-art--ask" viewBox="0 0 160 100" aria-hidden="true" focusable="false">
-          <path class="na-q" d="M14 14 h80 a8 8 0 0 1 8 8 v22 a8 8 0 0 1 -8 8 h-60 l-12 10 v-10 h-8 a8 8 0 0 1 -8 -8 v-22 a8 8 0 0 1 8 -8 z"/>
-          <text class="na-qmark" x="54" y="40" text-anchor="middle">?</text>
-          <path class="na-a" d="M66 50 h80 a8 8 0 0 1 8 8 v22 a8 8 0 0 1 -8 8 h-8 v10 l-12 -10 h-60 a8 8 0 0 1 -8 -8 v-22 a8 8 0 0 1 8 -8 z"/>
-          <g class="na-alines"><rect x="74" y="60" width="54" height="5" rx="2.5"/><rect x="74" y="72" width="36" height="5" rx="2.5"/></g>
-          <rect class="na-cite" x="114" y="70" width="32" height="10" rx="5"/>
-        </svg>
-        <span class="next-num" aria-hidden="true">3</span>
-        <h3 class="next-title"><span lang="en">Ask your videos questions</span> <span lang="fr">Posez des questions à vos vidéos</span></h3>
-        <p lang="en">From summaries to multimodal RAG, with citations. Your next weekend project.</p>
-        <p lang="fr">Du résumé au RAG multimodal, avec citations. Votre prochain projet de fin de semaine.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ===== 27-build-or-not.html ===== -->
-<section class="slide fin-slide" id="s27" data-slide="27" data-time="40:55" data-dur="180" aria-labelledby="s27-title">
-  <div class="slide__inner">
-    <header class="fin-head">
-      <h2 id="s27-title" class="bi-stack"><span lang="en">So… build it or not?</span> <span lang="fr">Alors… on code ou pas?</span></h2>
+      <h2 id="s26-title" class="bi-stack"><span lang="en">So… build it or not?</span> <span lang="fr">Alors… on code ou pas?</span></h2>
       <p class="fin-sub"><span lang="en">Three questions. Only move on when you have a reason.</span> <span lang="fr">Trois questions. On avance seulement avec une raison.</span></p>
     </header>
 
@@ -2021,8 +2006,8 @@
         </ol>
       </div>
 
-      <div class="wiz__step" data-step="1" role="group" aria-labelledby="s27-q1">
-        <p class="wiz__q" id="s27-q1" tabindex="-1">
+      <div class="wiz__step" data-step="1" role="group" aria-labelledby="s26-q1">
+        <p class="wiz__q" id="s26-q1" tabindex="-1">
           <span class="lane lane--prompt">PROMPT</span>
           <span class="wiz__count"><span lang="en">Question 1 of 3</span> <span lang="fr">Question 1 sur 3</span></span>
           <strong class="wiz__qtext"><span lang="en">Can the model do the job?</span> <span lang="fr">Le modèle fait-il la job?</span></strong>
@@ -2034,8 +2019,8 @@
         </div>
       </div>
 
-      <div class="wiz__step" data-step="2" role="group" aria-labelledby="s27-q2" hidden>
-        <p class="wiz__q" id="s27-q2" tabindex="-1">
+      <div class="wiz__step" data-step="2" role="group" aria-labelledby="s26-q2" hidden>
+        <p class="wiz__q" id="s26-q2" tabindex="-1">
           <span class="lane lane--build">BUILD</span>
           <span class="wiz__count"><span lang="en">Question 2 of 3</span> <span lang="fr">Question 2 sur 3</span></span>
           <strong class="wiz__qtext"><span lang="en">What does it see, and where does it run?</span> <span lang="fr">Que voit le modèle, et où roule-t-il?</span></strong>
@@ -2047,8 +2032,8 @@
         </div>
       </div>
 
-      <div class="wiz__step" data-step="3" role="group" aria-labelledby="s27-q3" hidden>
-        <p class="wiz__q" id="s27-q3" tabindex="-1">
+      <div class="wiz__step" data-step="3" role="group" aria-labelledby="s26-q3" hidden>
+        <p class="wiz__q" id="s26-q3" tabindex="-1">
           <span class="lane lane--ship">SHIP</span>
           <span class="wiz__count"><span lang="en">Question 3 of 3</span> <span lang="fr">Question 3 sur 3</span></span>
           <strong class="wiz__qtext"><span lang="en">Where does it live, and who pays?</span> <span lang="fr">Où ça vit, et qui paie?</span></strong>
@@ -2128,16 +2113,16 @@
   </div>
 </section>
 
-<!-- ===== 28-thanks.html ===== -->
-<section class="slide fin-slide fin-thanks" id="s28" data-slide="28" data-time="43:55" data-dur="60" aria-labelledby="s28-title">
+<!-- ===== 27-thanks.html ===== -->
+<section class="slide fin-slide fin-thanks" id="s27" data-slide="27" data-time="42:25" data-dur="60" aria-labelledby="s27-title">
   <div class="fin-snow" aria-hidden="true" data-snow>
     <i>❄</i><i>❅</i><i>❆</i><i>❄</i><i>❅</i><i>❆</i><i>❄</i><i>❅</i><i>❆</i><i>❄</i><i>❅</i><i>❆</i>
     <i>❄</i><i>❅</i><i>❆</i><i>❄</i><i>❅</i><i>❆</i><i>❄</i><i>❅</i><i>❆</i><i>❄</i><i>❅</i><i>❆</i>
   </div>
   <div class="slide__inner">
     <header class="fin-head fin-head--center">
-      <svg class="fin-badge" viewBox="0 0 120 120" role="img" aria-labelledby="s28-badge-t">
-        <title id="s28-badge-t">GDG Ottawa 2026 · Learn, Build &amp; Jingle</title>
+      <svg class="fin-badge" viewBox="0 0 120 120" role="img" aria-labelledby="s27-badge-t">
+        <title id="s27-badge-t">GDG Ottawa 2026 · Learn, Build &amp; Jingle</title>
         <path class="gb-cap" d="M52 6 h16 v10 h-16 z"/>
         <path class="gb-hook" d="M60 0 a5 5 0 1 1 -0.1 0" fill="none"/>
         <circle class="gb-ball" cx="60" cy="66" r="50"/>
@@ -2146,7 +2131,7 @@
         <text class="gb-t1" x="60" y="80" text-anchor="middle">GDG Ottawa</text>
         <text class="gb-t2" x="60" y="34" text-anchor="middle">2026</text>
       </svg>
-      <h2 id="s28-title" class="thanks-title bi-stack"><span lang="en">Thank you!</span> <span lang="fr">Merci!</span></h2>
+      <h2 id="s27-title" class="thanks-title bi-stack"><span lang="en">Thank you!</span> <span lang="fr">Merci!</span></h2>
       <p class="fin-sub">
         <span lang="en">Go summarize responsibly. And clean up your Cloud Run!</span>
         <span lang="fr">Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.</span>
@@ -2176,8 +2161,8 @@
 </main>
 <footer class="site-footer">
   <p>
-    <span lang="en">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · December 15, 2026 · Stacy Véronneau · Release 23 · Static site, zero dependencies. Claude and Gemini were used to generate this presentation.</span>
-    <span lang="fr">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · 15 décembre 2026 · Stacy Véronneau · Release 23 · Site statique, sans dépendances. Claude et Gemini ont été utilisés pour générer cette présentation.</span>
+    <span lang="en">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · December 15, 2026 · Stacy Véronneau · Release 26 · Static site, zero dependencies. Claude and Gemini were used to generate this presentation.</span>
+    <span lang="fr">{ GDG } Ottawa 2026 · Learn, Build &amp; Jingle · 15 décembre 2026 · Stacy Véronneau · Release 26 · Site statique, sans dépendances. Claude et Gemini ont été utilisés pour générer cette présentation.</span>
   </p>
 </footer>
 <dialog id="help-dialog" class="help-dialog" data-help-dialog closedby="any" aria-labelledby="help-title">

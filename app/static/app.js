@@ -1,6 +1,6 @@
 /**
  * Video Summarizer - GDG Ottawa (Learn, Build & Jingle) Frontend Controller
- * Full Bilingual Interface (FR / EN / BILINGUE) with Live NDJSON Streaming & Accessibility
+ * Full Bilingual Interface (EN / EN-FR / FR) with Live NDJSON Streaming & Accessibility
  */
 
 (() => {
@@ -200,76 +200,76 @@
             ytPlaceholder: "https://www.youtube.com/watch?v=..."
         },
         bi: {
-            pageTitle: "Sommaire Vidéo IA • AI Video Summarizer | GDG Ottawa — Learn, Build & Jingle",
-            langLabel: "Langue / Language:",
-            tablistLabel: "Source média / Media source",
-            titlePrefix: "Sommaire Vidéo",
-            subtitle: "Codelab Google festif / Festive Google Codelab • GDG Ottawa",
-            eventMeta: "🎄 Atelier virtuel / Virtual Workshop • 15 déc. / Dec 15, 2026 • 17h–19h / 5:00–7:00 PM EST ☕",
-            tabYoutube: "Lien YouTube / YouTube Link",
-            tabUpload: "Fichier Vidéo ou Audio / Upload Media",
-            labelYoutube: "Lien de la vidéo YouTube / YouTube Video Link",
-            btnPaste: "Coller / Paste",
-            labelUpload: "Fichier vidéo ou audio local / Local Video or Audio File",
-            dropTextMain: "<strong>Cliquez pour parcourir</strong> ou glissez-déposez un fichier • <strong>Click to browse</strong> or drag &amp; drop",
-            dropTextSub: "Formats acceptés / Supported: .mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a",
-            tagMp4Loaded: "Média Prêt / Media Ready",
-            tagVideoReady: "Vidéo Prête / Video Ready",
-            labelSongMode: "Mode Chanson (2e passe paroles) / Song Mode (2nd-pass lyrics)",
-            tagSongPass: "Paroles / Lyrics",
-            descSongMode: "Cochez si le lien ou le fichier est une chanson pour extraire les paroles / Check if the input is a song to extract full lyrics.",
-            labelModelSelect: "Sélectionnez le modèle d'IA / Select AI Model",
-            tagLemonade: "Modèle local / Local Model",
-            descLemonade: "Modèle local privé via Lemonade Server / Private local model via Lemonade Server.",
-            tagHydrogen: "Rapide / Fast • 1M",
-            descHydrogen: "Vitesse élevée &amp; raisonnement efficace (1M) / Fast &amp; efficient reasoning (1M).",
-            tagNeon: "Équilibré / Balanced • 1M",
-            descNeon: "Intelligence quasi-pointe &amp; rapidité élevée (1M) / Near-flagship intelligence &amp; speed (1M).",
-            tagArgon: "Raisonnement / Reasoning • 1M",
-            descArgon: "Raisonnement approfondi &amp; analyse complexe / Deep multimodal reasoning.",
-            tagCarbon: "Pointe / Frontier • 1M",
-            descCarbon: "Raisonnement de pointe maximal / Maximum frontier reasoning (1M).",
-            btnRefreshModels: "Actualiser / Refresh",
-            labelLemonadeVariant: "Modèle chargé Lemonade / Loaded Model:",
-            optLemonadeEmpty: "Aucun modèle chargé dans Lemonade / No loaded models in Lemonade",
-            optLemonadeOffline: "Lemonade hors ligne / Lemonade Server offline (http://127.0.0.1:13305)",
-            noteLemonadeServer: "Vérification des modèles chargés dans Lemonade (/api/v1/health)...",
-            noteLemonadeEmpty: "Aucun modèle chargé dans Lemonade / No loaded models in Lemonade. Load a model, then Refresh.",
-            labelCarbonThinking: "Niveau de réflexion Gemini 4 Carbon / Reasoning Depth (Interactions API):",
-            noteCarbonThinking: "Gemini 4 Carbon utilise le niveau Moyen par défaut / Uses Medium reasoning by default (Low, Medium, High via thinking_level).",
-            labelArgonThinking: "Niveau de réflexion Gemini 4 Argon / Reasoning Depth (Interactions API):",
-            labelNeonThinking: "Niveau de réflexion Gemini 4 Neon / Reasoning Depth (Interactions API):",
-            noteNeonThinking: "Gemini 4 Neon supporte 4 niveaux / Supports 4 levels (Faible, Moyen, Élevé, Très élevé / Low, Medium, High, xhigh via thinking_level).",
-            labelHydrogenThinking: "Niveau de réflexion Gemini 4 Hydrogen / Reasoning Depth (Interactions API):",
-            noteHydrogenThinking: "Gemini 4 Hydrogen supporte 4 niveaux / Supports 4 levels (Faible, Moyen, Élevé, Très élevé / Low, Medium, High, xhigh via thinking_level).",
-            optThinkingXHigh: "Très élevé / Extra High (xhigh • Hydrogen / Neon)",
-            optThinkingHigh: "Élevé / High (Raisonnement approfondi / Deep Reasoning)",
-            optThinkingMedium: "Moyen / Medium (Équilibré • Recommandé / Balanced • Recommended)",
-            optThinkingLow: "Faible / Low (Rapide / Fast)",
-            noteArgonThinking: "Contrôle la profondeur de raisonnement pour Gemini 4 Argon / Controls reasoning depth (Low, Medium, High via thinking_level).",
-            labelContext: "Contexte additionnel et attentes / Extra Context &amp; Expectations",
-            tagOptional: "(Optionnel / Optional)",
-            contextPlaceholder: "Ex. : Mettre l'accent sur le code, 5 points clés... / E.g. Focus on code, 5 takeaways...",
-            toggleKeyText: "Clé API Gemini personnalisée (optionnelle) / Custom Gemini API Key",
-            apiKeyPlaceholder: "AIzaSy... (Laisser vide pour la clé serveur / Leave blank for server key)",
-            helpApiKey: "Optionnel. Votre clé ne sera jamais enregistrée / Never stored on server.",
-            btnSubmit: "Générer le sommaire / Generate Summary",
-            btnAnalyzing: "Analyse en cours / Analyzing...",
-            btnCancel: "Annuler / Cancel",
-            loadingTitle: "Extraction de la transcription et génération du sommaire / Generating summary...",
-            stageTranscript: "Étape 1/2 : Extraction transcription / Extracting transcript...",
-            stageFrames: "Étape 1/2 : Lecture visuelle de la vidéo / Extracting video keyframes...",
-            stageLlm: "Étape 2/2 : Génération en direct / Streaming summary...",
-            loadingSub: "Magie des Fêtes GDG Ottawa / Brewing with GDG Ottawa holiday cheer ☕🎄",
-            errorTitleDefault: "Impossible de générer le sommaire / Unable to generate summary",
-            btnCopy: "Copier / Copy",
-            btnCopied: "Copié ! / Copied!",
-            btnDownload: "Télécharger .md / Download .md",
-            btnViewTranscript: "Voir la transcription / View Transcript",
-            btnHideTranscript: "Masquer la transcription / Hide Transcript",
-            titleTranscript: "Transcription complète / Full Transcript",
-            footerText: "Conçu pour / Built for <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • 15 déc. / Dec 15, 2026 • <strong>Tokens &amp; Hot Cocoa</strong>",
-            transcriptLines: "lignes / lines",
+            pageTitle: "AI Video Summarizer • Sommaire Vidéo IA | GDG Ottawa — Learn, Build & Jingle",
+            langLabel: "Language / Langue:",
+            tablistLabel: "Media source / Source média",
+            titlePrefix: "AI Video Summarizer",
+            subtitle: "Festive Google Codelab / Codelab Google festif • GDG Ottawa",
+            eventMeta: "🎄 Virtual Workshop / Atelier virtuel • Dec 15 / 15 déc. 2026 • 5:00–7:00 PM / 17h–19h EST ☕",
+            tabYoutube: "YouTube Link / Lien YouTube",
+            tabUpload: "Upload Media / Fichier Vidéo ou Audio",
+            labelYoutube: "YouTube Video Link / Lien de la vidéo YouTube",
+            btnPaste: "Paste / Coller",
+            labelUpload: "Local Video or Audio File / Fichier vidéo ou audio local",
+            dropTextMain: "<strong>Click to browse</strong> or drag &amp; drop • <strong>Cliquez pour parcourir</strong> ou glissez-déposez un fichier",
+            dropTextSub: "Supported / Formats acceptés : .mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a",
+            tagMp4Loaded: "Media Ready / Média Prêt",
+            tagVideoReady: "Video Ready / Vidéo Prête",
+            labelSongMode: "Song Mode (2nd-pass lyrics) / Mode Chanson (2e passe paroles)",
+            tagSongPass: "Lyrics / Paroles",
+            descSongMode: "Check if the input is a song to extract full lyrics / Cochez si le lien ou le fichier est une chanson pour extraire les paroles.",
+            labelModelSelect: "Select AI Model / Sélectionnez le modèle d'IA",
+            tagLemonade: "Local Model / Modèle local",
+            descLemonade: "Private local model via Lemonade Server / Modèle local privé via Lemonade Server.",
+            tagHydrogen: "Fast / Rapide • 1M",
+            descHydrogen: "Fast &amp; efficient reasoning (1M) / Vitesse élevée &amp; raisonnement efficace (1M).",
+            tagNeon: "Balanced / Équilibré • 1M",
+            descNeon: "Near-flagship intelligence &amp; speed (1M) / Intelligence quasi-pointe &amp; rapidité élevée (1M).",
+            tagArgon: "Reasoning / Raisonnement • 1M",
+            descArgon: "Deep multimodal reasoning / Raisonnement approfondi &amp; analyse complexe.",
+            tagCarbon: "Frontier / Pointe • 1M",
+            descCarbon: "Maximum frontier reasoning (1M) / Raisonnement de pointe maximal (1M).",
+            btnRefreshModels: "Refresh / Actualiser",
+            labelLemonadeVariant: "Loaded Model / Modèle chargé Lemonade:",
+            optLemonadeEmpty: "No loaded models in Lemonade / Aucun modèle chargé dans Lemonade",
+            optLemonadeOffline: "Lemonade Server offline / Lemonade hors ligne (http://127.0.0.1:13305)",
+            noteLemonadeServer: "Checking loaded models in Lemonade (/api/v1/health)...",
+            noteLemonadeEmpty: "No loaded models in Lemonade / Aucun modèle chargé dans Lemonade. Load a model, then Refresh.",
+            labelCarbonThinking: "Reasoning Depth / Niveau de réflexion Gemini 4 Carbon (Interactions API):",
+            noteCarbonThinking: "Uses Medium reasoning by default (Low, Medium, High via thinking_level) / Gemini 4 Carbon utilise le niveau Moyen par défaut.",
+            labelArgonThinking: "Reasoning Depth / Niveau de réflexion Gemini 4 Argon (Interactions API):",
+            labelNeonThinking: "Reasoning Depth / Niveau de réflexion Gemini 4 Neon (Interactions API):",
+            noteNeonThinking: "Supports 4 levels (Low, Medium, High, xhigh via thinking_level) / Gemini 4 Neon supporte 4 niveaux.",
+            labelHydrogenThinking: "Reasoning Depth / Niveau de réflexion Gemini 4 Hydrogen (Interactions API):",
+            noteHydrogenThinking: "Supports 4 levels (Low, Medium, High, xhigh via thinking_level) / Gemini 4 Hydrogen supporte 4 niveaux.",
+            optThinkingXHigh: "Extra High / Très élevé (xhigh • Hydrogen / Neon)",
+            optThinkingHigh: "High / Élevé (Deep Reasoning / Raisonnement approfondi)",
+            optThinkingMedium: "Medium / Moyen (Balanced • Recommended / Équilibré • Recommandé)",
+            optThinkingLow: "Low / Faible (Fast / Rapide)",
+            noteArgonThinking: "Controls reasoning depth (Low, Medium, High via thinking_level) / Contrôle la profondeur de raisonnement pour Gemini 4 Argon.",
+            labelContext: "Extra Context &amp; Expectations / Contexte additionnel et attentes",
+            tagOptional: "(Optional / Optionnel)",
+            contextPlaceholder: "E.g. Focus on code, 5 takeaways... / Ex. : Mettre l'accent sur le code, 5 points clés...",
+            toggleKeyText: "Custom Gemini API Key / Clé API Gemini personnalisée (optionnelle)",
+            apiKeyPlaceholder: "AIzaSy... (Leave blank for server key / Laisser vide pour la clé serveur)",
+            helpApiKey: "Optional. Never stored on server / Optionnel. Votre clé ne sera jamais enregistrée.",
+            btnSubmit: "Generate Summary / Générer le sommaire",
+            btnAnalyzing: "Analyzing... / Analyse en cours",
+            btnCancel: "Cancel / Annuler",
+            loadingTitle: "Extracting transcript and generating summary... / Extraction de la transcription...",
+            stageTranscript: "Step 1/2: Extracting transcript... / Étape 1/2 : Extraction transcription...",
+            stageFrames: "Step 1/2: Extracting video keyframes... / Étape 1/2 : Lecture visuelle...",
+            stageLlm: "Step 2/2: Streaming summary... / Étape 2/2 : Génération en direct...",
+            loadingSub: "Brewing with GDG Ottawa holiday cheer / Magie des Fêtes GDG Ottawa ☕🎄",
+            errorTitleDefault: "Unable to generate summary / Impossible de générer le sommaire",
+            btnCopy: "Copy / Copier",
+            btnCopied: "Copied! / Copié !",
+            btnDownload: "Download .md / Télécharger .md",
+            btnViewTranscript: "View Transcript / Voir la transcription",
+            btnHideTranscript: "Hide Transcript / Masquer la transcription",
+            titleTranscript: "Full Transcript / Transcription complète",
+            footerText: "Built for / Conçu pour <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • Dec 15 / 15 déc. 2026 • <strong>Tokens &amp; Hot Cocoa</strong>",
+            transcriptLines: "lines / lignes",
             ytPlaceholder: "https://www.youtube.com/watch?v=..."
         }
     };
@@ -334,7 +334,7 @@
         const isFr = state.currentLang === 'fr';
 
         if (found) {
-            const prefix = isEn ? "Loaded in Lemonade: " : (isFr ? "Chargé dans Lemonade : " : "Chargé / Loaded in Lemonade: ");
+            const prefix = isEn ? "Loaded in Lemonade: " : (isFr ? "Chargé dans Lemonade : " : "Loaded / Chargé in Lemonade: ");
             const unitLabel = isFr ? "Go" : "GB";
             let text = `${prefix}<strong>${escapeHtml(found.name)}</strong>`;
             const meta = [found.recipe, found.device].filter(Boolean);
@@ -375,7 +375,7 @@
         }
 
         // Sync <html lang> and <title> for screen readers and browser tabs
-        document.documentElement.lang = (lang === 'en') ? 'en' : 'fr';
+        document.documentElement.lang = (lang === 'fr') ? 'fr' : 'en';
         const dict = translations[lang];
         if (dict.pageTitle) {
             document.title = dict.pageTitle;
@@ -386,7 +386,7 @@
             tablist.setAttribute('aria-label', dict.tablistLabel);
         }
 
-        ['fr', 'bi', 'en'].forEach(l => {
+        ['en', 'bi', 'fr'].forEach(l => {
             const btn = document.getElementById(`lang-${l}`);
             if (btn) {
                 const isActive = (l === lang);
@@ -517,9 +517,9 @@
 
         if (!isAudio && !isVideo) {
             showError(
-                state.currentLang === 'en'
-                    ? "Please select a valid video or audio file (.mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a)."
-                    : "Veuillez sélectionner un fichier vidéo ou audio valide (.mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a)."
+                state.currentLang === 'fr'
+                    ? "Veuillez sélectionner un fichier vidéo ou audio valide (.mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a)."
+                    : "Please select a valid video or audio file (.mp4, .mov, .mkv, .webm, .mp3, .wav, .m4a)."
             );
             return;
         }
@@ -644,9 +644,9 @@
             const urlInput = document.getElementById('youtube-url');
             if (urlInput) urlInput.focus();
             showError(
-                state.currentLang === 'en'
-                    ? "Clipboard permission denied. Please paste directly using Ctrl+V / Cmd+V."
-                    : "Accès au presse-papiers refusé. Veuillez coller directement avec Ctrl+V / Cmd+V."
+                state.currentLang === 'fr'
+                    ? "Accès au presse-papiers refusé. Veuillez coller directement avec Ctrl+V / Cmd+V."
+                    : "Clipboard permission denied. Please paste directly using Ctrl+V / Cmd+V."
             );
         }
     }
@@ -726,7 +726,7 @@
             const thinkingLevel = thinkingSelect ? thinkingSelect.value : 'medium';
             const isFr = state.currentLang === 'fr';
             const isEn = state.currentLang === 'en';
-            const reasonPrefix = isFr ? 'réflexion' : (isEn ? 'reasoning' : 'réflexion / reasoning');
+            const reasonPrefix = isFr ? 'réflexion' : (isEn ? 'reasoning' : 'reasoning / réflexion');
             if (modelUsedLabel === 'carbon' || modelUsedLabel === 'gemini-4-carbon') {
                 displayLabel = `Gemini (gemini-4-carbon • ${reasonPrefix}: ${thinkingLevel})`;
             } else if (modelUsedLabel === 'hydrogen' || modelUsedLabel === 'gemini-4-hydrogen') {
@@ -745,14 +745,14 @@
 
         if (transcriptInfo) {
             const langInfo = document.getElementById('res-lang-info');
-            const langName = escapeHtml(transcriptInfo.language || (state.currentLang === 'en' ? 'English' : 'Français'));
+            const langName = escapeHtml(transcriptInfo.language || (state.currentLang === 'fr' ? 'Français' : 'English'));
             const segCount = Number(transcriptInfo.segment_count) || 0;
             langInfo.innerHTML = `<i class="fa-solid fa-closed-captioning" aria-hidden="true"></i> ${langName} (${segCount} ${escapeHtml(dict.transcriptLines)})`;
 
             const transcriptEl = document.getElementById('transcript-text-content');
             if (transcriptEl) {
                 transcriptEl.textContent = transcriptInfo.full_transcript || (
-                    state.currentLang === 'en' ? "Transcript details unavailable." : "Détails de la transcription indisponibles."
+                    state.currentLang === 'fr' ? "Détails de la transcription indisponibles." : "Transcript details unavailable."
                 );
             }
         }
@@ -792,15 +792,15 @@
         const dict = translations[state.currentLang];
         let errTitle = dict.errorTitleDefault;
         if (errMsg.includes("Whisper") || errMsg.includes("Offline Speech Model")) {
-            errTitle = state.currentLang === 'en'
-                ? "Offline Speech Model Not Cached (Whisper)"
-                : "Modèle Vocal Hors-Ligne Non Mis en Cache (Whisper)";
+            errTitle = state.currentLang === 'fr'
+                ? "Modèle Vocal Hors-Ligne Non Mis en Cache (Whisper)"
+                : "Offline Speech Model Not Cached (Whisper)";
         } else if (errMsg.includes("Lemonade") || errMsg.includes("Local")) {
-            errTitle = state.currentLang === 'en' ? "Local Model Error (Lemonade)" : "Erreur Modèle Local (Lemonade)";
+            errTitle = state.currentLang === 'fr' ? "Erreur Modèle Local (Lemonade)" : "Local Model Error (Lemonade)";
         } else if (errMsg.includes("Gemini") || errMsg.includes("Remote")) {
-            errTitle = state.currentLang === 'en' ? "Remote Model Error (Gemini)" : "Erreur Modèle Distant (Gemini)";
+            errTitle = state.currentLang === 'fr' ? "Erreur Modèle Distant (Gemini)" : "Remote Model Error (Gemini)";
         } else if (errMsg.includes("transcript") || errMsg.includes("Captions")) {
-            errTitle = state.currentLang === 'en' ? "Transcript Error" : "Erreur Transcription";
+            errTitle = state.currentLang === 'fr' ? "Erreur Transcription" : "Transcript Error";
         }
         showError(errMsg, errTitle);
     }
@@ -902,9 +902,9 @@
             const lemonadeSelect = document.getElementById('lemonade-model-select');
             if (lemonadeSelect) lemonadeSelect.focus();
             showError(
-                state.currentLang === 'en'
-                    ? "No loaded models found in Lemonade Server. Load a model in Lemonade Server and click Refresh."
-                    : "Aucun modèle chargé détecté dans Lemonade Server. Chargez un modèle dans Lemonade Server puis cliquez sur Actualiser."
+                state.currentLang === 'fr'
+                    ? "Aucun modèle chargé détecté dans Lemonade Server. Chargez un modèle dans Lemonade Server puis cliquez sur Actualiser."
+                    : "No loaded models found in Lemonade Server. Load a model in Lemonade Server and click Refresh."
             );
             return;
         }
@@ -926,9 +926,9 @@
             if (!url) {
                 urlInput.focus();
                 showError(
-                    state.currentLang === 'en'
-                        ? "Please enter a YouTube video URL."
-                        : "Veuillez entrer une adresse URL YouTube valide."
+                    state.currentLang === 'fr'
+                        ? "Veuillez entrer une adresse URL YouTube valide."
+                        : "Please enter a YouTube video URL."
                 );
                 return;
             }
@@ -936,9 +936,9 @@
             const dropZone = document.getElementById('file-drop-zone');
             if (dropZone) dropZone.focus();
             showError(
-                state.currentLang === 'en'
-                    ? "Please select a video or audio file to upload."
-                    : "Veuillez sélectionner un fichier vidéo ou audio à téléverser."
+                state.currentLang === 'fr'
+                    ? "Veuillez sélectionner un fichier vidéo ou audio à téléverser."
+                    : "Please select a video or audio file to upload."
             );
             return;
         }
@@ -951,12 +951,12 @@
             if (state.currentSourceMode === 'youtube') {
                 const url = document.getElementById('youtube-url').value.trim();
                 const loadingMsg = songMode
-                    ? (state.currentLang === 'en'
-                        ? `🎵 Song Mode: Running 2nd-pass audio lyrics extraction & analyzing with ${effectiveModel}...`
-                        : `🎵 Mode Chanson : 2e passe d'extraction des paroles audio & analyse avec ${effectiveModel}...`)
-                    : (state.currentLang === 'en'
-                        ? `Extracting video transcript & analyzing with ${effectiveModel}...`
-                        : `Extraction de la transcription & analyse avec ${effectiveModel}...`);
+                    ? (state.currentLang === 'fr'
+                        ? `🎵 Mode Chanson : 2e passe d'extraction des paroles audio & analyse avec ${effectiveModel}...`
+                        : `🎵 Song Mode: Running 2nd-pass audio lyrics extraction & analyzing with ${effectiveModel}...`)
+                    : (state.currentLang === 'fr'
+                        ? `Extraction de la transcription & analyse avec ${effectiveModel}...`
+                        : `Extracting video transcript & analyzing with ${effectiveModel}...`);
                 showLoading(loadingMsg);
 
                 const response = await fetch('/api/summarize/stream', {
@@ -985,12 +985,12 @@
                 await consumeNdjsonStream(response, effectiveModel);
             } else {
                 const loadingMsg = songMode
-                    ? (state.currentLang === 'en'
-                        ? `🎵 Song Mode: Running 2nd-pass lyrics transcription (faster-whisper) & analyzing with ${effectiveModel}...`
-                        : `🎵 Mode Chanson : 2e passe de transcription des paroles (faster-whisper) & analyse avec ${effectiveModel}...`)
-                    : (state.currentLang === 'en'
-                        ? `Transcribing local media audio with faster-whisper & summarizing with ${effectiveModel}...`
-                        : `Transcription audio locale (faster-whisper) & génération du résumé avec ${effectiveModel}...`);
+                    ? (state.currentLang === 'fr'
+                        ? `🎵 Mode Chanson : 2e passe de transcription des paroles (faster-whisper) & analyse avec ${effectiveModel}...`
+                        : `🎵 Song Mode: Running 2nd-pass lyrics transcription (faster-whisper) & analyzing with ${effectiveModel}...`)
+                    : (state.currentLang === 'fr'
+                        ? `Transcription audio locale (faster-whisper) & génération du résumé avec ${effectiveModel}...`
+                        : `Transcribing local media audio with faster-whisper & summarizing with ${effectiveModel}...`);
                 showLoading(loadingMsg);
 
                 const formData = new FormData();
@@ -1023,10 +1023,10 @@
             if (err && err.name === 'AbortError') {
                 return;
             }
-            const connErr = state.currentLang === 'en'
-                ? `Network or Communication Failure: ${err.message}`
-                : `Échec de connexion ou réseau : ${err.message}`;
-            showError(connErr, state.currentLang === 'en' ? "Connection Failure" : "Échec de Connexion");
+            const connErr = state.currentLang === 'fr'
+                ? `Échec de connexion ou réseau : ${err.message}`
+                : `Network or Communication Failure: ${err.message}`;
+            showError(connErr, state.currentLang === 'fr' ? "Échec de Connexion" : "Connection Failure");
         } finally {
             if (state.summarizeAbortController === abortController) {
                 state.summarizeAbortController = null;
@@ -1115,7 +1115,7 @@
                 copyBtnText.textContent = dict.btnCopy;
             }, 2000);
         }).catch(() => {
-            showError(state.currentLang === 'en' ? "Failed to copy summary." : "Échec de la copie.");
+            showError(state.currentLang === 'fr' ? "Échec de la copie." : "Failed to copy summary.");
         });
     }
 
@@ -1243,7 +1243,7 @@
                 }
             });
             dropZone.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
+                if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
                     fileInput.click();
                 } else if (e.key === ' ') {
                     e.preventDefault();

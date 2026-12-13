@@ -1,4 +1,4 @@
-/* finale.css — slides 25–28 (owner: finale). Tokens from base.css.
+/* finale.css — slides 25–27 (owner: finale). Tokens from base.css.
  * MWG: motion (reduced motion opt-in, pause control for persistent snow, compositor-only
  * transforms), brand-consistent-forms (accent-color on radios), card, dark mode via tokens.
  */
@@ -37,172 +37,25 @@
 .fin-num--xl { inline-size: 4.5rem; block-size: 4.5rem; font-size: var(--step-3); }
 
 /* stacked bilingual helper used inside small widgets: EN line, smaller FR line below */
-html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel, .wiz__ans, .wiz__qtext, .wiz__name, .next-title, .bon-step__q, .res__name) > [lang="fr"] {
+html[data-lang="both"] .fin-slide :is(.wiz__ans, .wiz__qtext, .wiz__name, .bon-step__q, .res__name) > [lang="fr"] {
   display: block;
   font-size: 0.82em;
   font-weight: 500;
   color: var(--muted);
 }
-html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel, .wiz__ans, .wiz__qtext, .wiz__name, .next-title, .bon-step__q, .res__name) > [lang="fr"]::before {
+html[data-lang="both"] .fin-slide :is(.wiz__ans, .wiz__qtext, .wiz__name, .bon-step__q, .res__name) > [lang="fr"]::before {
   content: none;
 }
 
-/* ---------- 25 · scorecard + poll round two ---------- */
+/* ---------- 25 · scorecard ---------- */
 .fin-score-layout { display: grid; gap: var(--space-5); }
 .fin-static-table { inline-size: 100%; border-collapse: collapse; font-size: var(--step--1); }
 .fin-static-table :is(th, td) { border: 1px solid var(--border); padding: 0.4rem 0.6rem; text-align: start; }
 .fin-footnote { font-size: var(--step--1); color: var(--muted); font-style: italic; }
 
-.poll2 {
-  position: relative;
-  border-radius: var(--radius-lg);
-  padding: clamp(1rem, 0.8rem + 1vw, 1.5rem);
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(90deg, var(--way1), var(--way2), var(--way3), var(--way4)) border-box;
-  border: 3px solid transparent;
-  box-shadow: var(--shadow);
-}
-.poll2__title { font-size: var(--step-1); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.4em; margin-block-end: var(--space-3); }
-.poll2__icon { font-size: 1.3em; }
-.poll2__options { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
-.poll2__options legend { font-weight: 700; margin-block-end: var(--space-2); padding: 0; }
-.poll2__opt {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--radius);
-  border: 2px solid var(--border);
-  background: var(--bg);
-  cursor: pointer;
-  line-height: 1.25;
-  transition: border-color 0.15s, background-color 0.15s;
-}
-.poll2__opt input { accent-color: var(--w-text); inline-size: 1.15rem; block-size: 1.15rem; margin: 0; flex: none; }
-.poll2__opt:hover { border-color: var(--w); }
-.poll2__opt:has(input:checked) { border-color: var(--w); background: color-mix(in srgb, var(--w) 14%, var(--bg)); }
-.poll2__opt:has(input:focus-visible) { outline: 0.1875rem solid var(--focus); outline-offset: 2px; }
-.poll2__opt input:focus-visible { outline: none; }
-.poll2__opt .fin-num { inline-size: 1.75rem; block-size: 1.75rem; font-size: 0.9rem; }
-.poll2__txt { font-weight: 600; font-size: var(--step--1); }
-.poll2__result { margin-block-start: var(--space-4); min-block-size: 3rem; }
-.poll2__hint { margin: 0; color: var(--muted); }
-.poll2__compare { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.poll2__round {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 0.6rem;
-  align-items: center;
-  padding: 0.6rem 0.9rem;
-  border-radius: var(--radius);
-  border: 2px solid var(--w, var(--border));
-  background: color-mix(in srgb, var(--w, var(--surface-2)) 10%, var(--bg));
-  min-inline-size: 13rem;
-  flex: 1 1 13rem;
-}
-.poll2__round.is-empty { border-style: dashed; --w: var(--border); --w-on: var(--muted); }
-.poll2__round.is-empty .fin-num { background: transparent; box-shadow: inset 0 0 0 2px var(--border); }
-.poll2__rlabel { grid-column: 1 / -1; font-size: var(--step--1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.poll2__rname { font-weight: 700; font-size: var(--step--1); }
-.poll2__arrow { font-size: var(--step-2); color: var(--muted); }
-.poll2__verdict { margin: var(--space-3) 0 0; font-weight: 700; font-size: var(--step-0); }
-.poll2__verdict.is-changed { color: var(--blue-text); }
-.poll2__verdict.is-same { color: var(--green-text); }
-.poll2__verdict.is-none { font-weight: 500; color: var(--muted); }
-.poll2__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-3) 0 0; color: var(--muted); }
-.poll2__reset {
-  min-block-size: 2.25rem;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  border: 1px dashed var(--border);
-  background: transparent;
-}
-.poll2__reset:hover { border-color: var(--text); }
-@media (prefers-reduced-motion: no-preference) {
-  .poll2.has-vote .poll2__compare > * { animation: fin-pop 0.4s var(--ease-out) backwards; }
-  .poll2.has-vote .poll2__compare > :nth-child(2) { animation-delay: 0.1s; }
-  .poll2.has-vote .poll2__compare > :nth-child(3) { animation-delay: 0.2s; }
-}
 @keyframes fin-pop { from { opacity: 0; scale: 0.92; } }
 
-/* ---------- 26 · what's next ---------- */
-.next-cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-5);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  counter-reset: none;
-}
-.next-card {
-  --c: var(--way1);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-block-start: 0.4rem solid var(--c);
-  box-shadow: var(--shadow);
-}
-.next-card--2 { --c: var(--way2); }
-.next-card--3 { --c: var(--way4); }
-.next-card p { margin: 0; }
-.next-num {
-  position: absolute;
-  inset-block-start: var(--space-3);
-  inset-inline-end: var(--space-4);
-  font-size: var(--step-4);
-  font-weight: 800;
-  line-height: 1;
-  color: color-mix(in srgb, var(--c) 35%, transparent);
-}
-.next-title { font-size: var(--step-1); margin: 0 0 var(--space-1); padding-inline-end: 2.5rem; }
-.next-art { inline-size: 100%; max-inline-size: 16rem; block-size: auto; margin-block-end: var(--space-2); overflow: visible; }
-
-/* art: watch AND read */
-.na-film { fill: color-mix(in srgb, var(--way1) 20%, var(--bg)); stroke: var(--way1); stroke-width: 2; }
-.na-play { fill: var(--way1); }
-.na-holes rect { fill: var(--way1); opacity: 0.5; }
-.na-lines rect { fill: var(--muted); opacity: 0.55; }
-.na-eye path { fill: var(--bg); stroke: var(--text); stroke-width: 2; }
-.na-eye circle { fill: var(--text); }
-.na-scan { fill: var(--way3); opacity: 0.85; }
-/* art: batch */
-.na-grid rect { fill: color-mix(in srgb, var(--way2) 25%, var(--bg)); stroke: var(--way2); stroke-width: 1.5; }
-.na-count { fill: var(--text); font: 800 14px var(--font-mono); }
-/* art: ask */
-.na-q { fill: color-mix(in srgb, var(--way1) 18%, var(--bg)); stroke: var(--way1); stroke-width: 2; }
-.na-qmark { fill: var(--way1); font: 800 22px var(--font-sans); }
-.na-a { fill: color-mix(in srgb, var(--way4) 18%, var(--bg)); stroke: var(--way4); stroke-width: 2; }
-.na-alines rect { fill: var(--muted); opacity: 0.6; }
-.na-cite { fill: var(--way3); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .na-scan { animation: na-scan 3.2s ease-in-out infinite alternate; }
-  .na-eye { transform-box: fill-box; transform-origin: center; animation: na-blink 4s ease-in-out infinite; }
-  .na-grid rect { animation: na-tile 3s ease-in-out infinite; }
-  .na-grid rect:nth-child(5n + 2) { animation-delay: 0.15s; }
-  .na-grid rect:nth-child(5n + 3) { animation-delay: 0.3s; }
-  .na-grid rect:nth-child(5n + 4) { animation-delay: 0.45s; }
-  .na-grid rect:nth-child(5n + 5) { animation-delay: 0.6s; }
-  .na-grid rect:nth-child(n + 6) { animation-duration: 3.4s; }
-  .na-grid rect:nth-child(n + 11) { animation-duration: 3.8s; }
-  .na-a, .na-alines, .na-cite { transform-box: fill-box; transform-origin: right bottom; animation: na-bubble 4s var(--ease-out) infinite; }
-  .na-cite { animation-name: na-cite; }
-}
-@keyframes na-scan { to { translate: 72px 0; } }
-@keyframes na-blink { 0%, 92%, 100% { scale: 1 1; } 96% { scale: 1 0.1; } }
-@keyframes na-tile { 0%, 100% { opacity: 0.35; } 40%, 60% { opacity: 1; } }
-@keyframes na-bubble { 0%, 15% { opacity: 0; scale: 0.8; } 30%, 100% { opacity: 1; scale: 1; } }
-@keyframes na-cite { 0%, 35% { opacity: 0; } 50%, 100% { opacity: 1; } }
-
-/* ---------- 27 · build it or not? ---------- */
+/* ---------- 26 · build it or not? ---------- */
 .bon-steps {
   list-style: none;
   margin: 0 0 var(--space-5);
@@ -370,7 +223,7 @@ html[data-lang="both"] .fin-slide :is(.poll2__txt, .poll2__rname, .poll2__rlabel
   .bon-quote.is-lit { animation: fin-pop 0.5s var(--ease-out); }
 }
 
-/* ---------- 28 · thank you ---------- */
+/* ---------- 27 · thank you ---------- */
 .fin-thanks { overflow: hidden; }
 .fin-thanks .slide__inner { position: relative; z-index: 1; }
 .thanks-title { font-size: var(--step-5); margin-block: var(--space-2); }
@@ -496,6 +349,3 @@ html[data-lang="both"] .fin-slide .thanks-who > [lang="fr"]::before { content: n
   50%  { translate: 1.5rem 55dvh; }
   100% { translate: -1rem 110dvh; rotate: 360deg; }
 }
-
-/* ---------- presenter mode tweaks ---------- */
-.is-presenting #s25 .poll2__foot small { display: none; }
