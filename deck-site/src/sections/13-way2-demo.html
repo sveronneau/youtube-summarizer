@@ -1,0 +1,185 @@
+<section class="slide slide--way2" id="s13" data-slide="13" data-time="15:00" data-dur="390" aria-labelledby="s13-title">
+  <div class="slide__inner">
+    <header class="w12-head">
+      <p class="w12-tags">
+        <span class="lane lane--build">Build@GDG</span>
+        <span class="pill w12-wifi">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="w12-wifi__ico"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.5"/></svg>
+          Wi-Fi ON
+        </span>
+        <span class="badge badge--demo"><span lang="fr">DÉMO LIVE</span><span lang="en">LIVE DEMO</span></span>
+      </p>
+      <h2 id="s13-title">
+        <span class="w12-num-chip" aria-hidden="true">2</span>
+        <span class="bi-stack"><span lang="fr">En local + API Gemini</span><span lang="en">Local + Gemini API</span></span>
+      </h2>
+      <p class="slide__sub w12-sub">
+        <span lang="fr">Code dans Antigravity, modèle chez Google</span>
+        <span lang="en">Code in Antigravity, model at Google</span>
+      </p>
+    </header>
+
+    <ol class="pipeline" aria-label="Pipeline">
+      <li class="pipeline__stage">
+        <span class="pipeline__icon" aria-hidden="true">🎞</span>
+        <strong class="pipeline__name">YouTube · clip.mp4</strong>
+        <span class="pipeline__meta"><span lang="fr">URL ou fichier</span><span lang="en">URL or file</span></span>
+      </li>
+      <li class="pipeline__stage">
+        <span class="pipeline__icon" aria-hidden="true">📝</span>
+        <strong class="pipeline__name">Transcription</strong>
+        <code class="pipeline__meta">CC → Whisper → images</code>
+      </li>
+      <li class="pipeline__stage pipeline__stage--accent">
+        <span class="pipeline__icon" aria-hidden="true">✦</span>
+        <strong class="pipeline__name">Gemini API</strong>
+        <span class="pipeline__meta"><span lang="fr">4 modèles</span><span lang="en">4 models</span></span>
+      </li>
+      <li class="pipeline__stage">
+        <span class="pipeline__icon" aria-hidden="true">💻</span>
+        <strong class="pipeline__name"><span lang="fr">Résumé</span><span lang="en">Summary</span></strong>
+        <span class="pipeline__meta">Machine</span>
+      </li>
+    </ol>
+
+    <div class="w12-cards">
+      <article class="card w12-card w12-card--pitch">
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">💡</span> <span lang="fr">En bref</span><span lang="en">The pitch</span></h3>
+        <p lang="fr">Code local, modèle dans le cloud. Lien YouTube ou fichier local : l’app en tire une transcription pour Gemini.</p>
+        <p lang="en">Local code, model in the cloud. YouTube link or local file: the app turns it into a transcript for Gemini.</p>
+      </article>
+      <article class="card w12-card w12-card--great">
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">✅</span> <span lang="fr">Idéal pour</span><span lang="en">Great for</span></h3>
+        <p lang="fr">Itérer et déboguer en local avec la puissance de Gemini. Hydrogen, Neon, Argon ou Carbon d’un clic (Neon, Argon, Carbon : clé payante).</p>
+        <p lang="en">Iterating and debugging locally with Gemini’s horsepower. Hydrogen, Neon, Argon or Carbon in one click (Neon, Argon, Carbon: paid key).</p>
+      </article>
+      <article class="card w12-card w12-card--catch">
+        <h3 class="w12-card__kicker"><span aria-hidden="true" class="w12-card__ico">⚠️</span> <span lang="fr">Le hic</span><span lang="en">The catch</span></h3>
+        <p lang="fr">La transcription part chez Google et chaque requête coûte des jetons. Gemini lit le texte; l’écran, seulement si la vidéo est muette.</p>
+        <p lang="en">The transcript goes to Google, and every request costs tokens. Gemini reads the text; the screen only if the video is silent.</p>
+      </article>
+    </div>
+
+    <div class="code-block w12-cmd">
+      <pre><code><span class="w12-prompt-sign" aria-hidden="true">$ </span><span id="s13-cmd">echo GEMINI_API_KEY=… &gt; .env &amp;&amp; python run.py</span></code></pre>
+      <button type="button" class="copy-btn" data-copy-target="s13-cmd"></button>
+    </div>
+
+    <!-- Gemini 4 model picker (radios; panels switch with :has(), no JS required) -->
+    <div class="w12-models">
+      <fieldset class="w12-models__set">
+        <legend class="w12-models__legend">
+          <span lang="fr">Modèles Gemini 4</span><span lang="en">Gemini 4 models</span>
+          <small class="w12-models__note">
+            <span lang="fr">dans l’app, niveau de réflexion « medium » par défaut</span>
+            <span lang="en">in the app, "medium" thinking level by default</span>
+          </small>
+        </legend>
+        <div class="w12-models__tiles">
+          <input type="radio" name="s13-model" id="s13-r-hydrogen" value="hydrogen" checked aria-describedby="s13-m-hydrogen">
+          <label for="s13-r-hydrogen" class="w12-tile w12-tile--h"><span class="w12-tile__z" aria-hidden="true">1</span><span class="w12-tile__sym" aria-hidden="true">H</span><span class="w12-tile__name">Hydrogen</span></label>
+          <input type="radio" name="s13-model" id="s13-r-neon" value="neon" aria-describedby="s13-m-neon">
+          <label for="s13-r-neon" class="w12-tile w12-tile--ne"><span class="w12-tile__z" aria-hidden="true">10</span><span class="w12-tile__sym" aria-hidden="true">Ne</span><span class="w12-tile__name">Neon</span></label>
+          <input type="radio" name="s13-model" id="s13-r-argon" value="argon" aria-describedby="s13-m-argon">
+          <label for="s13-r-argon" class="w12-tile w12-tile--ar"><span class="w12-tile__z" aria-hidden="true">18</span><span class="w12-tile__sym" aria-hidden="true">Ar</span><span class="w12-tile__name">Argon</span></label>
+          <input type="radio" name="s13-model" id="s13-r-carbon" value="carbon" aria-describedby="s13-m-carbon">
+          <label for="s13-r-carbon" class="w12-tile w12-tile--c"><span class="w12-tile__z" aria-hidden="true">6</span><span class="w12-tile__sym" aria-hidden="true">C</span><span class="w12-tile__name">Carbon</span></label>
+        </div>
+      </fieldset>
+      <div class="w12-models__panels">
+        <div class="w12-model" id="s13-m-hydrogen">
+          <code class="w12-model__id">gemini-4-hydrogen</code>
+          <p class="w12-model__line"><span lang="fr">rapide</span><span lang="en">fast</span></p>
+        </div>
+        <div class="w12-model" id="s13-m-neon">
+          <code class="w12-model__id">gemini-4-neon</code>
+          <p class="w12-model__line"><span lang="fr">quasi-Carbon à la vitesse Hydrogen</span><span lang="en">near-Carbon at Hydrogen speed</span></p>
+          <span class="pill w12-model__paid"><span lang="fr">clé payante</span><span lang="en">paid key</span></span>
+        </div>
+        <div class="w12-model" id="s13-m-argon">
+          <code class="w12-model__id">gemini-4-argon</code>
+          <p class="w12-model__line"><span lang="fr">raisonnement</span><span lang="en">deep reasoning</span></p>
+          <span class="pill w12-model__paid"><span lang="fr">clé payante</span><span lang="en">paid key</span></span>
+        </div>
+        <div class="w12-model" id="s13-m-carbon">
+          <code class="w12-model__id">gemini-4-carbon</code>
+          <p class="w12-model__line"><span lang="fr">frontière</span><span lang="en">frontier</span></p>
+          <span class="pill w12-model__paid"><span lang="fr">clé payante</span><span lang="en">paid key</span></span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="diagram" data-diagram id="s13-arch">
+      <figcaption>
+        <span aria-hidden="true">🧭</span>
+        <span lang="fr">Architecture — étape par étape</span>
+        <span lang="en">Architecture — step by step</span>
+      </figcaption>
+      <svg class="diagram__svg" viewBox="0 0 1000 520" role="img" aria-labelledby="s13-arch-t s13-arch-d">
+        <title id="s13-arch-t">Architecture · Façon 2 / Way 2</title>
+        <desc id="s13-arch-d">Machine (Wi-Fi ON) : navigateur et FastAPI (youtube_service, transcription_service, llm_service, .env) → YouTube et Gemini API. Laptop (Wi-Fi ON): browser and FastAPI (youtube_service, transcription_service, llm_service, .env) → YouTube and Gemini API.</desc>
+
+        <g class="dg-zone dg-zone--red"><rect x="10" y="10" width="620" height="500" rx="16"/><text class="dg-zone__title" x="26" y="34">Machine — Wi-Fi ON</text></g>
+        <g class="dg-zone dg-zone--plain"><rect x="255" y="45" width="360" height="450" rx="14"/><text class="dg-zone__title" x="270" y="68">FastAPI + uvicorn · python run.py</text></g>
+        <g class="dg-zone dg-zone--neutral"><rect x="680" y="40" width="305" height="160" rx="14"/><text class="dg-zone__title" x="694" y="62">Internet</text></g>
+        <g class="dg-zone dg-zone--neutral"><rect x="680" y="260" width="305" height="170" rx="14"/><text class="dg-zone__title" x="694" y="282">Google</text></g>
+
+        <g class="dg-node" data-node="ui"><rect x="30" y="60" width="200" height="85" rx="10"/>
+          <text class="dg-t" x="130" y="92">Navigateur · Browser</text>
+          <text class="dg-s" x="130" y="118">HTML + JS · localhost:8000</text></g>
+        <g class="dg-node" data-node="mp4"><rect x="30" y="390" width="200" height="80" rx="10"/>
+          <text class="dg-t" x="130" y="422">clip.mp4</text>
+          <text class="dg-s" x="130" y="446">fichier local · local file</text></g>
+        <g class="dg-node" data-node="ys"><rect x="285" y="85" width="300" height="78" rx="10"/>
+          <text class="dg-t" x="435" y="115">youtube_service</text>
+          <text class="dg-s" x="435" y="140">youtube-transcript-api · yt-dlp</text></g>
+        <g class="dg-node" data-node="ts"><rect x="285" y="195" width="300" height="78" rx="10"/>
+          <text class="dg-t" x="435" y="225">transcription_service</text>
+          <text class="dg-s" x="435" y="250">faster-whisper · PyAV + Pillow</text></g>
+        <g class="dg-node" data-node="ls"><rect x="285" y="305" width="300" height="100" rx="10"/>
+          <text class="dg-t" x="435" y="333">llm_service</text>
+          <text class="dg-s" x="435" y="358">prompt structuré · structured prompt</text>
+          <text class="dg-s" x="435" y="380">google-genai</text></g>
+        <g class="dg-node" data-node="env"><rect x="285" y="432" width="300" height="46" rx="10"/>
+          <text class="dg-s" x="435" y="460">.env → GEMINI_API_KEY</text></g>
+        <g class="dg-node" data-node="yt"><rect x="700" y="78" width="265" height="100" rx="10"/>
+          <text class="dg-t" x="832" y="106">YouTube</text>
+          <text class="dg-s" x="832" y="132">titre · sous-titres · audio</text>
+          <text class="dg-s" x="832" y="153">title · captions · audio</text></g>
+        <g class="dg-node" data-node="ga"><rect x="700" y="300" width="265" height="100" rx="10"/>
+          <text class="dg-t" x="832" y="330">Gemini API</text>
+          <text class="dg-s" x="832" y="355">Gemini 4 Hydrogen · Neon</text>
+          <text class="dg-s" x="832" y="376">Argon · Carbon</text></g>
+
+        <!-- unnumbered: clip.mp4 → browser, .env ⇢ llm_service -->
+        <g class="dg-edge"><path class="dg-line" d="M130 390V155"/><path class="dg-head" d="M130 145l-5 10h10z"/></g>
+        <g class="dg-edge dg-edge--dashed"><path class="dg-line" d="M435 432V415"/><path class="dg-head" d="M435 405l-5 10h10z"/></g>
+
+        <g class="dg-edge" data-edge="1"><path class="dg-line" d="M230 110H275"/><path class="dg-head" d="M285 110l-10 -5v10z"/>
+          <g class="dg-badge"><circle cx="252" cy="110" r="9"/><text x="252" y="110">1</text></g></g>
+        <g class="dg-edge" data-edge="2"><path class="dg-line" d="M585 120H690"/><path class="dg-head" d="M700 120l-10 -5v10z"/>
+          <g class="dg-badge"><circle cx="645" cy="120" r="9"/><text x="645" y="120">2</text></g></g>
+        <g class="dg-edge" data-edge="3"><path class="dg-line" d="M435 163V185"/><path class="dg-head" d="M435 195l-5 -10h10z"/>
+          <g class="dg-badge"><circle cx="458" cy="179" r="9"/><text x="458" y="179">3</text></g></g>
+        <g class="dg-edge" data-edge="4"><path class="dg-line" d="M435 273V295"/><path class="dg-head" d="M435 305l-5 -10h10z"/>
+          <g class="dg-badge"><circle cx="458" cy="289" r="9"/><text x="458" y="289">4</text></g></g>
+        <g class="dg-edge" data-edge="5"><path class="dg-line" d="M585 335H690"/><path class="dg-head" d="M700 335l-10 -5v10z"/>
+          <g class="dg-badge"><circle cx="645" cy="335" r="9"/><text x="645" y="335">5</text></g></g>
+        <g class="dg-edge" data-edge="6"><path class="dg-line" d="M700 372H595"/><path class="dg-head" d="M585 372l10 -5v10z"/>
+          <g class="dg-badge"><circle cx="645" cy="372" r="9"/><text x="645" y="372">6</text></g></g>
+        <g class="dg-edge" data-edge="7"><path class="dg-line" d="M285 355H185V155"/><path class="dg-head" d="M185 145l-5 10h10z"/>
+          <g class="dg-badge"><circle cx="235" cy="355" r="9"/><text x="235" y="355">7</text></g></g>
+      </svg>
+      <ol class="diagram__steps">
+        <li data-step="1" data-nodes="ui ys"><span lang="fr">Un lien YouTube ou un fichier part vers l’app (<code>/api/summarize/stream</code>).</span><span lang="en">A YouTube link or a file goes to the app (<code>/api/summarize/stream</code>).</span></li>
+        <li data-step="2" data-nodes="ys yt"><span lang="fr">L’app récupère le titre et les sous-titres; sinon, l’audio.</span><span lang="en">The app fetches the title and captions; failing that, the audio.</span></li>
+        <li data-step="3" data-nodes="ys ts"><span lang="fr">Sans sous-titres : Whisper transcrit. Sans paroles : 8 images clés.</span><span lang="en">No captions: Whisper transcribes. No speech: 8 keyframes.</span></li>
+        <li data-step="4" data-nodes="ts ls"><span lang="fr">La transcription entre dans un prompt structuré.</span><span lang="en">The transcript goes into one structured prompt.</span></li>
+        <li data-step="5" data-nodes="ls ga env"><span lang="fr">Appel à Gemini 4, avec la clé du fichier <code>.env</code>.</span><span lang="en">Call to Gemini 4, with the key from the <code>.env</code> file.</span></li>
+        <li data-step="6" data-nodes="ga ls"><span lang="fr">La réponse revient en streaming.</span><span lang="en">The answer streams back.</span></li>
+        <li data-step="7" data-nodes="ls ui"><span lang="fr">Le navigateur affiche le résumé au fil des mots.</span><span lang="en">The browser renders the summary as the words arrive.</span></li>
+      </ol>
+      <div class="diagram__controls"></div>
+    </figure>
+  </div>
+</section>
