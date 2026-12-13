@@ -1,0 +1,83 @@
+<section class="slide slide--way4" id="s19" data-slide="19" data-time="28:10" data-dur="20" aria-labelledby="s19-title">
+  <div class="slide__inner w345-prompt">
+    <p class="w345-badges">
+      <span class="lane lane--prompt">Prompt@GDG</span>
+    </p>
+    <h2 id="s19-title" class="bi-stack">
+      <span lang="fr">Un prompt, une app</span>
+      <span lang="en">One prompt, one app</span>
+    </h2>
+    <p class="slide__sub">
+      <span lang="fr">Ce que j'ai demandé à AI Studio Build (façon 4).</span>
+      <span lang="en">What I asked AI Studio Build (way 4).</span>
+    </p>
+
+    <div class="w345-prompt__grid">
+      <div class="w345-prompt__chat">
+        <div class="w345-bubble reveal">
+          <span class="w345-bubble__who">Prompt (FR)</span>
+          <div class="code-block w345-bubble__code">
+            <pre lang="fr-CA"><code id="s19-prompt-fr">Bâtis une app web qui résume une vidéo YouTube à partir d'un lien, avec un choix de style : court, détaillé, ou comme si j'avais 5 ans.</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="s19-prompt-fr"></button>
+          </div>
+        </div>
+        <div class="w345-bubble reveal">
+          <span class="w345-bubble__who">Prompt (EN)</span>
+          <div class="code-block w345-bubble__code">
+            <pre lang="en-CA"><code id="s19-prompt-en">Build a web app that summarizes a YouTube video from a link, with a choice of style: short, detailed, or like I'm five.</code></pre>
+            <button type="button" class="copy-btn" data-copy-target="s19-prompt-en"></button>
+          </div>
+        </div>
+        <aside class="w345-tip card reveal">
+          <svg class="w345-tip__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+          <p lang="fr"><strong>Astuce :</strong> une phrase suffit pour démarrer. Le reste se règle en conversant, puis on clique sur <em>Publish</em>.</p>
+          <p lang="en"><strong>Tip:</strong> one sentence is enough to start. Refine by chatting, then hit <em>Publish</em>.</p>
+        </aside>
+      </div>
+
+      <figure class="w345-mock reveal" data-w345-style aria-labelledby="s19-mock-cap">
+        <div class="w345-mock__bar" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span class="w345-mock__url">https://…run.app</span>
+        </div>
+        <figcaption id="s19-mock-cap" class="w345-mock__cap">
+          <span lang="fr">L'app générée (maquette)</span><span lang="en">The generated app (mock-up)</span>
+          <span class="w345-log__tag"><span lang="fr">exemple illustratif</span><span lang="en">illustrative example</span></span>
+        </figcaption>
+        <div class="w345-mock__body">
+          <p class="w345-mock__field" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>
+            youtube.com/watch?v=…
+          </p>
+          <fieldset class="w345-seg">
+            <legend class="w345-seg__legend"><span lang="fr">Style du résumé</span><span lang="en">Summary style</span></legend>
+            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="short" checked><span lang="fr">Court</span><span lang="en">Short</span></label>
+            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="detailed"><span lang="fr">Détaillé</span><span lang="en">Detailed</span></label>
+            <label class="w345-seg__opt"><input type="radio" name="s19-style" value="eli5"><span lang="fr">Comme si j'avais 5 ans</span><span lang="en">Like I'm five</span></label>
+          </fieldset>
+          <div class="w345-out" aria-live="polite">
+            <div class="w345-out__panel" data-variant="short">
+              <p class="w345-out__title"><span lang="fr">« Emballer un cadeau en 3 minutes »</span><span lang="en">“Wrap a gift in 3 minutes”</span></p>
+              <p lang="fr">Mesurez le papier, pliez les bords, scotchez. Un ruban, c'est fini.</p>
+              <p lang="en">Measure the paper, fold the edges, tape. Add a ribbon, done.</p>
+            </div>
+            <div class="w345-out__panel" data-variant="detailed">
+              <p class="w345-out__title"><span lang="fr">« Emballer un cadeau en 3 minutes »</span><span lang="en">“Wrap a gift in 3 minutes”</span></p>
+              <ol class="w345-out__list">
+                <li><span lang="fr">Coupez le papier : le tour de la boîte + 5 cm.</span><span lang="en">Cut the paper: around the box + 5 cm.</span></li>
+                <li><span lang="fr">Repliez les bords pour une finition nette.</span><span lang="en">Fold the edges under for a clean finish.</span></li>
+                <li><span lang="fr">Fermez les côtés en triangles, puis scotchez.</span><span lang="en">Close the ends as triangles, then tape.</span></li>
+                <li><span lang="fr">Ruban et étiquette pour terminer.</span><span lang="en">Ribbon and tag to finish.</span></li>
+              </ol>
+            </div>
+            <div class="w345-out__panel" data-variant="eli5">
+              <p class="w345-out__title"><span lang="fr">« Emballer un cadeau en 3 minutes »</span><span lang="en">“Wrap a gift in 3 minutes”</span></p>
+              <p lang="fr">On met le cadeau dans une couverture de papier toute belle, et on colle pour que personne ne triche avant Noël! 🎁</p>
+              <p lang="en">You tuck the present into a pretty paper blanket, then tape it so nobody peeks before the holidays! 🎁</p>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

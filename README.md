@@ -4,7 +4,7 @@ Bilingual (**FR / EN**) AI-powered YouTube and local media (video/audio) summari
 
 The talk takes one task—summarizing a video—and builds it five ways. **This repository is the app behind Ways 2 and 3.** Ways 1, 4, and 5 live elsewhere and are summarized below so you can reproduce the entire set.
 
-📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md)
+📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
 
 ---
 
