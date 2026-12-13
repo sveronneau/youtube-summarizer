@@ -179,8 +179,8 @@ flowchart LR
 
 *On remplit au fur et à mesure.* / *Filling it in as we go.*
 
-Tableau de pointage progressif : seule la rangée 1 est remplie; les rangées 2 à 5 sont grisées. Le tableau complet est à la [diapositive 26](#slide-26--le-pointage--the-scorecard).
-*Running scorecard: only row 1 is filled in; rows 2–5 are grayed out. The full table is on [slide 26](#slide-26--le-pointage--the-scorecard).*
+Tableau de pointage progressif : seule la rangée 1 est remplie; les rangées 2 à 5 sont grisées. Le tableau complet est à la [diapositive 25](#slide-25--le-pointage--the-scorecard).
+*Running scorecard: only row 1 is filled in; rows 2–5 are grayed out. The full table is on [slide 25](#slide-25--le-pointage--the-scorecard).*
 
 ---
 
@@ -541,23 +541,7 @@ flowchart LR
 
 ---
 
-## Slide 25 — Cinq résumés / Five summaries
-
-*Même vidéo, même prompt. Les résultats côte à côte.* / *Same video, same prompt. Results side by side.*
-
-| # | Approche / Way | Temps · Time | Coût · Cost | Longueur · Length | Points clés · Key points | Exact? · Accurate? | Verdict |
-|---|---|---|---|---|---|---|---|
-| **1** | Google Cloud | … | … | … | … | … | … |
-| **2** | Antigravity + API | … | … | … | … | … | … |
-| **3** | Antigravity + Gemma 4 | … | … | … | … | … | … |
-| **4** | AI Studio | … | … | … | … | … | … |
-| **5** | Gemini Notebook | … | … | … | … | … | … |
-
-*Même vidéo, même prompt, même machine. Mesuré à la répétition générale. / Same video, same prompt, same machine. Measured at the dress rehearsal.*
-
----
-
-## Slide 26 — Le pointage / The scorecard
+## Slide 25 — Le pointage / The scorecard
 
 *Aucune option ne gagne sur toute la ligne.* / *No single way wins everywhere.*
 
@@ -575,7 +559,7 @@ flowchart LR
 
 ---
 
-## Slide 27 — Et après? / What's next?
+## Slide 26 — Et après? / What's next?
 
 *Ce qui s'en vient, et quoi bâtir ensuite.* / *What's coming, and what to build next.*
 
@@ -591,7 +575,7 @@ flowchart LR
 
 ---
 
-## Slide 28 — Alors… on code ou pas? / So… build it or not?
+## Slide 27 — Alors… on code ou pas? / So… build it or not?
 
 *Trois questions. On avance seulement avec une raison.* / *Three questions. Only move on when you have a reason.*
 
@@ -624,7 +608,7 @@ flowchart LR
 
 ---
 
-## Slide 29 — Merci! / Thank you!
+## Slide 28 — Merci! / Thank you!
 
 *Résumez de façon responsable. Et faites le ménage dans votre Cloud Run.*
 *Go summarize responsibly. And clean up your Cloud Run!*
