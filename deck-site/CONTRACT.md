@@ -1,6 +1,6 @@
 # deck-site — build contract (read this first)
 
-Goal: turn the **Story Arc** talk deck ("Prompt. Build. Ship." — GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 23, 28 slides) into a **highly visual, highly interactive, bilingual EN/FR static website** that follows **Modern Web Guidance (MWG)**.
+Goal: turn the **Story Arc** talk deck ("Prompt. Build. Ship." — GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 24, 28 slides) into a **highly visual, highly interactive, bilingual EN/FR static website** that follows **Modern Web Guidance (MWG)**.
 
 Source of truth for all slide content: [`../DECK.md`](../DECK.md) (28 slides, already bilingual). Do not invent facts; reuse its wording. Event theme: Google colours (blue `#4285F4`, red `#EA4335`, yellow `#FBBC04`, green `#34A853`), dark `#1E1E1E` panels, light `#F1F3F4`, festive touches (❄ snowflakes, ornaments) used sparingly. Fonts: system stack + `"Google Sans", "Google Sans Text", Roboto` if available (no web-font downloads), monospace `"Google Sans Code", ui-monospace`.
 
@@ -53,7 +53,7 @@ Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data
 ## Slide map & timing (45 min talk; `data-time` / `data-dur`)
 | # | id | owner | content (see DECK.md) | time | dur (s) |
 |---|---|---|---|---|---|
-| 1 | title | shell | Prompt. Build. Ship. title, Release 23 | 0:00 | 120 |
+| 1 | title | shell | Prompt. Build. Ship. title, Release 24 | 0:00 | 120 |
 | 2 | question | shell | SI ÇA MARCHE SANS CODE… / IF IT WORKS WITHOUT CODE… | 2:00 | 30 |
 | 3 | menu | shell | Au menu / On the menu | 2:30 | 30 |
 | 4 | why-me | shell | Pourquoi moi? timeline | 3:00 | 60 |

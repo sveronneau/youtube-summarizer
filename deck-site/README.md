@@ -1,7 +1,7 @@
 # Prompt. Build. Ship. — the deck as a website
 
 A **static, zero-dependency, bilingual (EN/FR)** website version of the *Story Arc* talk
-“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 23, 28 slides).
+“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle, 2026-12-15, Release 24, 28 slides).
 Content comes from [`../DECK.md`](../DECK.md).
 
 ## Build

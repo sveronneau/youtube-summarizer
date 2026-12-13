@@ -5,7 +5,7 @@
 >
 > - **Event / Conférence :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — December 15, 2026 / 15 décembre 2026 · Online / En ligne
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 23 (`2026-12-13 07:31`) — *Story Arc* (opening question, running scorecard, polls, English-first / question d'ouverture, tableau de pointage progressif, sondages, anglais d'abord)
+> - **Version :** Release 24 (`2026-12-13 08:05`) — *Story Arc* (opening question, running scorecard, polls, English-first / question d'ouverture, tableau de pointage progressif, sondages, anglais d'abord)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -19,7 +19,7 @@
 - **Date :** December 15, 2026 / 15 décembre 2026 · Online / En ligne
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 23 (`2026-12-13 07:31`)
+- **Version :** Release 24 (`2026-12-13 08:05`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -44,21 +44,23 @@
 
 ---
 
-## Slide 4 — Why me? / Pourquoi moi?
+## Slide 4 — Why listen to me? / Pourquoi m'écouter?
+
+*From 20+ floppies to AI agents* / *De 20+ disquettes aux agents IA*
 
 **Stacy Véronneau**
-- **EN :** Senior Technical Solutions Advisor & Google Cloud Ambassador (Infra · Security) @ TELUS Digital. *Survivor of the Dot-com Bubble, the Great Cloud Migration, and 20+ floppy-disk OS installs. Today? An agent writes the code.*
-- **FR :** Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique. *Survivant de la bulle Dot-com, de la Grande Migration infonuagique et d'une installation d'OS sur 20+ disquettes. Aujourd'hui? Un agent écrit le code.*
+- **EN :** Senior Technical Solutions Advisor & Google Cloud Ambassador (Infra · Security) @ TELUS Digital
+- **FR :** Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique
+- **Badges :** `GDE · Cloud (2026)` · `GDG Mentor · Eastern Canada` · `GDG Cloud Montréal` · `30 yrs Infra & Security`
 
-| Era / Période | Journey (EN) | Parcours (FR) |
-|---|---|---|
-| **Mid-80s · Milieu '80** | Hooked on tech | Accro à la techno |
-| **1995** | Pro in tech: Infra, Security, DevOps/Platform Engineering | Pro en TI : infra, sécurité, DevOps/Platform Engineering |
-| **2006** | Playing in the cloud (S3 + EC2, that was it) | Premiers pas dans le cloud (S3 + EC2, c'est tout) |
-| **2018** | Google Cloud Advocate | Évangéliste Google Cloud |
-| **Oct. 2020** | Organizer, GDG Cloud Montréal | Organisateur, GDG Cloud Montréal |
-| **2022** | GenAI addict | Accro à l'IA générative |
-| **2026** | GDE (Cloud) & GDG Mentor (Eastern Canada) | GDE (Cloud) et mentor GDG (Est du Canada) |
+| Act / Acte | Era / Période | EN | FR |
+|---|---|---|---|
+| **Act 1** | **💾 1995 · Infra & Security** | **30 years keeping systems up & locked down.** Dot-com Bubble, Great Cloud Migration & 20+ floppy-disk OS installs — Infra, Security & DevOps. | **30 ans à bâtir et sécuriser des systèmes.** Bulle Dot-com, Grande Migration cloud et OS sur 20+ disquettes — Infra, sécurité et DevOps. |
+| **Act 2** | **☁️ 2006 → 2026 · Cloud & Community** | **S3 + EC2 pioneer → Cloud & GDG leader.** Early cloud (2006), Google Cloud Advocate (2018), GDG Cloud Montréal (2020), GDE & Mentor (2026). | **Pionnier S3 + EC2 → Leader Cloud et GDG.** Débuts cloud (2006), Évangéliste Google Cloud (2018), GDG Cloud Montréal (2020), GDE et mentor (2026). |
+| **Act 3** | **✨ 2022 → Today · The Plot Twist** | **GenAI addict — not a full-time dev.** Today, an agent writes the code — and helped me build & ship all 5 demos you're about to see. | **Accro à l'IA — pas dev à temps plein.** Aujourd'hui, un agent écrit le code — et m'a aidé à bâtir et livrer les 5 démos qui suivent. |
+
+> **EN :** **My lens tonight:** speed vs. cost vs. security — what actually ships, and the catch, no hype.
+> **FR :** **Mon angle ce soir :** vitesse vs coût vs sécurité — ce qui livre vraiment, et le hic, sans fla-fla.
 
 ---
 
