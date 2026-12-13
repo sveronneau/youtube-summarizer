@@ -1,0 +1,115 @@
+<section class="slide slide--fiveways" id="s06" data-slide="06" data-time="4:05" data-dur="125" aria-labelledby="s06-title">
+  <div class="slide__inner fiveways">
+    <h2 id="s06-title"><span lang="en">Same task. Five ways.</span><span lang="fr">Même tâche. Cinq façons.</span></h2>
+    <p class="slide__sub"><span lang="en">Link in, summary out. The rest? Your call.</span><span lang="fr">Un lien entre, un résumé sort. Le reste? À vous de voir.</span></p>
+
+    <ol class="pipe" aria-label="Pipeline">
+      <li class="pipe__step pipe__step--link">
+        <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+        <strong><span lang="en">Link</span><span lang="fr">Lien</span></strong>
+        <small>YouTube</small>
+      </li>
+      <li class="pipe__step pipe__step--app">
+        <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+        <strong>App</strong>
+        <small><span lang="en">your call</span><span lang="fr">votre choix</span></small>
+      </li>
+      <li class="pipe__step pipe__step--model">
+        <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>
+        <strong><span lang="en">Model</span><span lang="fr">Modèle</span></strong>
+        <small>Gemini · Gemma</small>
+      </li>
+      <li class="pipe__step pipe__step--summary">
+        <svg class="pipe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM9 10h7M9 14h7M9 18h4"/></svg>
+        <strong><span lang="en">Summary</span><span lang="fr">Résumé</span></strong>
+        <small><span lang="en">text</span><span lang="fr">texte</span></small>
+      </li>
+    </ol>
+
+    <div class="lane-filter" role="group" aria-labelledby="s06-filter-label" data-lane-filter hidden>
+      <span id="s06-filter-label" class="lane-filter__label"><span lang="en">Filter by lane</span><span lang="fr">Filtrer par voie</span></span>
+      <button type="button" class="lane-filter__btn" data-lane="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button>
+      <button type="button" class="lane-filter__btn" data-lane="prompt" aria-pressed="false"><span class="lane lane--prompt">Prompt</span></button>
+      <button type="button" class="lane-filter__btn" data-lane="build" aria-pressed="false"><span class="lane lane--build">Build</span></button>
+      <button type="button" class="lane-filter__btn" data-lane="ship" aria-pressed="false"><span class="lane lane--ship">Ship</span></button>
+      <span class="visually-hidden" role="status" data-lane-status></span>
+    </div>
+
+    <ol class="ways" data-ways>
+      <li class="way slide--way1 reveal" data-lanes="ship">
+        <a class="way__link" href="#s07">
+          <span class="way__num" aria-hidden="true">1</span>
+          <span class="way__lanes"><span class="lane lane--ship">Ship</span></span>
+          <strong class="way__name bi-stack no-sep"><span lang="en">All-in on Google Cloud</span><span lang="fr">Tout dans Google Cloud</span></strong>
+          <span class="way__stack">Cloud Shell Editor · Cloud Run · Gemini</span>
+        </a>
+      </li>
+      <li class="way slide--way2 reveal" data-lanes="build">
+        <a class="way__link" href="#s11">
+          <span class="way__num" aria-hidden="true">2</span>
+          <span class="way__lanes"><span class="lane lane--build">Build</span></span>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Local + Gemini API</span><span lang="fr">En local + API Gemini</span></strong>
+          <span class="way__stack">Antigravity · FastAPI · Gemini API</span>
+        </a>
+      </li>
+      <li class="way slide--way3 reveal" data-lanes="build">
+        <a class="way__link" href="#s15">
+          <span class="way__num" aria-hidden="true">3</span>
+          <span class="way__lanes"><span class="lane lane--build">Build</span></span>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Fully local + Gemma 4</span><span lang="fr">Tout en local + Gemma 4</span></strong>
+          <span class="way__stack">Antigravity · FastAPI · Lemonade · Gemma 4</span>
+        </a>
+      </li>
+      <li class="way slide--way4 reveal" data-lanes="prompt ship">
+        <a class="way__link" href="#s18">
+          <span class="way__num" aria-hidden="true">4</span>
+          <span class="way__lanes"><span class="lane lane--prompt">Prompt</span> <span class="lane lane--ship">Ship</span></span>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Full SaaS. Let's go!</span><span lang="fr">SaaS à fond. Let's go!</span></strong>
+          <span class="way__stack">AI Studio · Build · Publish</span>
+        </a>
+      </li>
+      <li class="way slide--way5 reveal" data-lanes="prompt">
+        <a class="way__link" href="#s22">
+          <span class="way__num" aria-hidden="true">5</span>
+          <span class="way__lanes"><span class="lane lane--prompt">Prompt</span></span>
+          <strong class="way__name bi-stack no-sep"><span lang="en">Why build it at all?</span><span lang="fr">Pourquoi coder, au fond?</span></strong>
+          <span class="way__stack">Gemini Notebook</span>
+        </a>
+      </li>
+    </ol>
+
+    <div class="fiveways__foot">
+      <p class="fiveways__note no-sep">
+        <span lang="en"><em>Prompt · Build · Ship</em>: three questions — answer at the end.</span>
+        <span lang="fr"><em>Prompt · Build · Ship</em> : trois questions — réponse à la fin.</span>
+      </p>
+
+      <form class="poll card" data-poll aria-labelledby="s06-poll-title">
+        <h3 id="s06-poll-title" class="poll__title">
+          <span aria-hidden="true">📊</span>
+          <span lang="en">Poll: which one would you pick?</span><span lang="fr">Sondage : laquelle choisiriez-vous?</span>
+        </h3>
+        <fieldset class="poll__choices">
+          <legend class="visually-hidden"><span lang="en">Your pick</span><span lang="fr">Votre choix</span></legend>
+          <label class="poll__choice slide--way1"><input type="radio" name="s06-poll" value="1"><span class="poll__dot" aria-hidden="true"></span>1</label>
+          <label class="poll__choice slide--way2"><input type="radio" name="s06-poll" value="2"><span class="poll__dot" aria-hidden="true"></span>2</label>
+          <label class="poll__choice slide--way3"><input type="radio" name="s06-poll" value="3"><span class="poll__dot" aria-hidden="true"></span>3</label>
+          <label class="poll__choice slide--way4"><input type="radio" name="s06-poll" value="4"><span class="poll__dot" aria-hidden="true"></span>4</label>
+          <label class="poll__choice slide--way5"><input type="radio" name="s06-poll" value="5"><span class="poll__dot" aria-hidden="true"></span>5</label>
+        </fieldset>
+        <div class="poll__results" data-poll-results hidden>
+          <p class="poll__results-title"><span lang="en">Room tally (show of hands)</span><span lang="fr">Décompte de la salle (mains levées)</span></p>
+          <ol class="poll__bars" data-poll-bars></ol>
+          <div class="poll__actions">
+            <button type="button" class="btn btn--ghost poll__reset" data-poll-reset><span lang="en">Reset</span><span lang="fr">Réinitialiser</span></button>
+          </div>
+        </div>
+        <p class="poll__privacy no-sep">
+          <span lang="en">Stored only in this browser (localStorage). Nothing is sent.</span>
+          <span lang="fr">Stocké seulement dans ce navigateur (localStorage). Rien n'est envoyé.</span>
+        </p>
+        <p class="poll__status" role="status" data-poll-status></p>
+      </form>
+    </div>
+  </div>
+</section>

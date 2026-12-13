@@ -1,0 +1,451 @@
+/* diagram.css — shared pipeline + architecture step-through component (owner: ways12)
+ *
+ * 1) .pipeline  — horizontal chain of stages (static markup, CSS-only motion)
+ *    <ol class="pipeline" aria-label="…">
+ *      <li class="pipeline__stage">
+ *        <span class="pipeline__icon" aria-hidden="true">▶</span>
+ *        <strong class="pipeline__name">YouTube</strong>
+ *        <code class="pipeline__meta">watch?v=…</code>
+ *      </li> …
+ *    </ol>
+ *    Optional modifiers on a stage: .pipeline__stage--accent (highlight), .pipeline__stage--off (greyed).
+ *
+ * 2) .diagram[data-diagram] — architecture figure stepped by js/diagram.js.
+ *    SVG helper classes (use inside .diagram__svg; units are SVG user units):
+ *      zones   <g class="dg-zone dg-zone--blue|red|yellow|green|neutral"><rect …/><text class="dg-zone__title">…</text></g>
+ *      nodes   <g class="dg-node [dg-node--off]" data-node="ID"><rect …/><text class="dg-t">Title</text><text class="dg-s">mono sub</text></g>
+ *      edges   <g class="dg-edge [dg-edge--dashed]" data-edge="1"><path class="dg-line" d="…"/><path class="dg-head" d="…"/>
+ *                <g class="dg-badge"><circle …/><text>1</text></g></g>
+ */
+
+/* ------------------------------------------------------------------ pipeline */
+.pipeline {
+  --pl-accent: var(--accent, #4285f4);
+  list-style: none;
+  margin: var(--space-4, 1.5rem) 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5, 2rem);
+  counter-reset: pl;
+}
+
+.pipeline__stage {
+  position: relative;
+  flex: 1 1 9rem;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.25rem;
+  padding: var(--space-3, 1rem) var(--space-2, 0.75rem);
+  text-align: center;
+  background: var(--surface, Canvas);
+  color: var(--text, CanvasText);
+  border: 1px solid var(--border, GrayText);
+  border-radius: var(--radius-lg, 1rem);
+  box-shadow: var(--shadow, none);
+}
+
+.pipeline__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  line-height: 1;
+  background: color-mix(in srgb, var(--pl-accent) 16%, transparent);
+  color: var(--text, CanvasText);
+}
+
+.pipeline__name {
+  font-size: var(--step-0, 1rem);
+}
+
+.pipeline__meta {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--step--1, 0.85rem);
+  color: var(--muted, GrayText);
+  overflow-wrap: anywhere;
+}
+
+.pipeline__stage--accent {
+  border-color: var(--pl-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pl-accent) 40%, transparent), var(--shadow, none);
+}
+
+.pipeline__stage--off {
+  border-style: dashed;
+  color: var(--muted, GrayText);
+  background: transparent;
+  box-shadow: none;
+}
+
+/* connector: a line + arrowhead sitting in the gap before every stage but the first */
+.pipeline__stage + .pipeline__stage::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: 100%;
+  inset-block-start: calc(var(--space-3, 1rem) + 1.375rem);
+  inline-size: var(--space-5, 2rem);
+  block-size: 2px;
+  background: linear-gradient(to right, var(--muted, GrayText) 0 calc(100% - 0.5rem), transparent 0);
+}
+
+.pipeline__stage + .pipeline__stage::after {
+  /* arrowhead */
+  content: "";
+  position: absolute;
+  inset-inline-end: 100%;
+  inset-block-start: calc(var(--space-3, 1rem) + 1.375rem - 0.3rem);
+  border-block: 0.3rem solid transparent;
+  border-inline-start: 0.5rem solid var(--muted, GrayText);
+}
+
+/* the travelling packet rides on the connector (motion only when allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  .pipeline__stage + .pipeline__stage::before {
+    background:
+      radial-gradient(circle, var(--pl-accent) 0 0.22rem, transparent 0.26rem) no-repeat,
+      linear-gradient(to right, var(--muted, GrayText) 0 calc(100% - 0.5rem), transparent 0);
+    background-size: 0.6rem 0.6rem, 100% 2px;
+    background-repeat: no-repeat;
+    background-position: -0.6rem 50%, 0 50%;
+    block-size: 0.6rem;
+    margin-block-start: -0.3rem;
+    animation: pl-packet 2.4s linear infinite;
+  }
+  @supports (animation-delay: calc(sibling-index() * 1s)) {
+    .pipeline__stage + .pipeline__stage::before { animation-delay: calc((sibling-index() - 2) * 0.6s); }
+  }
+  @supports not (animation-delay: calc(sibling-index() * 1s)) {
+    .pipeline__stage:nth-child(3)::before { animation-delay: 0.6s; }
+    .pipeline__stage:nth-child(4)::before { animation-delay: 1.2s; }
+    .pipeline__stage:nth-child(5)::before { animation-delay: 1.8s; }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .pipeline__stage {
+      animation: pl-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes pl-packet {
+  0% { background-position: -0.6rem 50%, 0 50%; }
+  70%, 100% { background-position: calc(100% + 0.6rem) 50%, 0 50%; }
+}
+
+@keyframes pl-rise {
+  from { opacity: 0; translate: 0 1.5rem; }
+}
+
+@media (width < 40rem) {
+  .pipeline {
+    flex-direction: column;
+    gap: var(--space-4, 1.5rem);
+  }
+  .pipeline__stage { flex-basis: auto; }
+  .pipeline__stage + .pipeline__stage::before {
+    inset-inline: calc(50% - 1px) auto;
+    inset-block: auto 100%;
+    inline-size: 2px;
+    block-size: var(--space-4, 1.5rem);
+    margin: 0;
+    animation: none;
+    background: var(--muted, GrayText);
+  }
+  .pipeline__stage + .pipeline__stage::after {
+    inset-inline: calc(50% - 0.3rem) auto;
+    inset-block: auto calc(100% - 0.1rem);
+    border-inline: 0.3rem solid transparent;
+    border-block: 0.5rem solid var(--muted, GrayText);
+    border-block-end: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ diagram */
+.diagram {
+  --dg-accent: var(--accent, #4285f4);
+  --dg-on-accent: var(--on-accent, #fff);
+  --dg-line: var(--muted, GrayText);
+  margin: var(--space-4, 1.5rem) 0;
+  padding: var(--space-3, 1rem);
+  background: var(--surface, Canvas);
+  color: var(--text, CanvasText);
+  border: 1px solid var(--border, GrayText);
+  border-radius: var(--radius-lg, 1rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3, 1rem);
+  grid-template-areas: "cap" "svg" "controls" "steps";
+}
+
+.diagram > figcaption { grid-area: cap; font-weight: 700; }
+.diagram__svg { grid-area: svg; inline-size: 100%; block-size: auto; overflow: visible; display: block; }
+.diagram__viewport { grid-area: svg; min-inline-size: 0; overflow-x: auto; overscroll-behavior-x: contain; border-radius: var(--radius, 0.5rem); }
+.diagram__viewport:focus-visible { outline: 3px solid var(--focus, var(--dg-accent)); outline-offset: 2px; }
+@media (width < 48rem) {
+  /* keep labels readable: scroll the drawing sideways instead of shrinking it */
+  .diagram__viewport .diagram__svg { min-inline-size: 44rem; }
+}
+.diagram__controls { grid-area: controls; }
+.diagram__steps { grid-area: steps; }
+
+
+
+/* controls */
+.diagram__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+
+.diagram__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: var(--step--1, 0.9rem);
+  font-weight: 600;
+  color: var(--text, CanvasText);
+  background: var(--surface-2, ButtonFace);
+  border: 1px solid var(--border, ButtonBorder);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.diagram__btn:hover:not(:disabled) {
+  border-color: var(--dg-accent);
+}
+
+.diagram__btn:focus-visible {
+  outline: 3px solid var(--focus, var(--dg-accent));
+  outline-offset: 2px;
+}
+
+.diagram__btn[hidden] { display: none; }
+
+.diagram__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.diagram__btn--play,
+.diagram.is-playing .diagram__btn--play {
+  background: var(--dg-accent);
+  color: var(--dg-on-accent);
+  border-color: var(--dg-accent);
+}
+
+.diagram__btn--prev .diagram__btn-label,
+.diagram__btn--next .diagram__btn-label {
+  /* icon-only visually; the label stays available to assistive tech */
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.diagram__icon { font-size: 0.95em; line-height: 1; }
+
+.diagram__counter {
+  min-inline-size: 3.5rem;
+  text-align: center;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted, GrayText);
+}
+
+/* step list */
+.diagram__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-1, 0.35rem) var(--space-3, 0.75rem);
+  font-size: var(--step--1, 0.9rem);
+}
+
+.diagram__steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  column-gap: var(--space-2, 0.5rem);
+  align-items: start;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--radius, 0.5rem);
+  border: 1px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.diagram__steps > li > * { grid-column: 2; }
+/* EN / FR on their own lines inside a step (no inline " / " separator) */
+.diagram .diagram__steps > li > span[lang] { display: block; }
+html[data-lang="both"] .diagram .diagram__steps > li > span[lang="fr"]::before { content: none; }
+html[data-lang="both"] .diagram .diagram__steps > li > span[lang="fr"] { color: var(--muted, GrayText); }
+
+.diagram__steps > li::before {
+  content: attr(data-step);
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: var(--surface-2, ButtonFace);
+  border: 1.5px solid var(--dg-line);
+}
+
+.diagram__step { cursor: pointer; }
+
+.diagram.is-stepping .diagram__steps > li:not(.is-active):not(.is-done) { opacity: 0.6; }
+
+.diagram__steps > li.is-done::before {
+  border-color: var(--dg-accent);
+}
+
+.diagram__steps > li.is-active {
+  background: color-mix(in srgb, var(--dg-accent) 12%, transparent);
+  border-color: var(--dg-accent);
+}
+
+.diagram__steps > li.is-active::before {
+  background: var(--dg-accent);
+  border-color: var(--dg-accent);
+  color: var(--dg-on-accent);
+}
+
+/* ---------- SVG vocabulary ---------- */
+.diagram__svg text {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  fill: var(--text, CanvasText);
+}
+
+.dg-zone > rect {
+  --zone: var(--muted, GrayText);
+  fill: color-mix(in srgb, var(--zone) 10%, var(--surface, Canvas));
+  stroke: color-mix(in srgb, var(--zone) 60%, var(--text, CanvasText));
+  stroke-width: 1.25;
+}
+.dg-zone--blue > rect { --zone: var(--g-blue, #4285f4); }
+.dg-zone--red > rect { --zone: var(--g-red, #ea4335); }
+.dg-zone--yellow > rect { --zone: var(--g-yellow, #fbbc04); }
+.dg-zone--green > rect { --zone: var(--g-green, #34a853); }
+.dg-zone--neutral > rect { --zone: var(--muted, GrayText); }
+.dg-zone--plain > rect { fill: var(--surface, Canvas); }
+
+.dg-zone__title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.dg-node > rect {
+  fill: var(--surface, Canvas);
+  stroke: var(--text, CanvasText);
+  stroke-width: 1.5;
+  transition: stroke 0.2s, fill 0.2s, stroke-width 0.2s;
+}
+
+.dg-node,
+.dg-edge {
+  transition: opacity 0.25s;
+}
+
+.diagram__svg .dg-node text { text-anchor: middle; }
+.diagram__svg .dg-t { font-size: 15px; font-weight: 700; }
+.diagram__svg .dg-s {
+  font-size: 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  fill: var(--muted, GrayText);
+}
+.diagram__svg .dg-icon { font-size: 18px; }
+
+.dg-node--off > rect {
+  fill: transparent;
+  stroke: var(--muted, GrayText);
+  stroke-dasharray: 5 4;
+}
+.diagram__svg .dg-node--off text { fill: var(--muted, GrayText); }
+
+.dg-line {
+  fill: none;
+  stroke: var(--dg-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s, stroke-width 0.2s;
+}
+.dg-edge--dashed .dg-line { stroke-dasharray: 6 5; }
+
+.dg-head {
+  fill: var(--dg-line);
+  stroke: none;
+  transition: fill 0.2s;
+}
+
+.dg-badge circle {
+  fill: var(--surface, Canvas);
+  stroke: var(--dg-line);
+  stroke-width: 1.5;
+  transition: fill 0.2s, stroke 0.2s;
+}
+.diagram__svg .dg-badge text {
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* states */
+.diagram.is-stepping .dg-edge:not(.is-active):not(.is-done) { opacity: 0.25; }
+.diagram.is-stepping .dg-node:not(.is-active):not(.is-done) { opacity: 0.5; }
+
+.dg-edge.is-done .dg-line { stroke: color-mix(in srgb, var(--dg-accent) 55%, var(--dg-line)); }
+.dg-edge.is-done .dg-head { fill: color-mix(in srgb, var(--dg-accent) 55%, var(--dg-line)); }
+
+.dg-edge.is-active .dg-line { stroke: var(--dg-accent); stroke-width: 3.5; }
+.dg-edge.is-active .dg-head { fill: var(--dg-accent); }
+.dg-edge.is-active .dg-badge circle { fill: var(--dg-accent); stroke: var(--dg-accent); }
+.diagram__svg .dg-edge.is-active .dg-badge text { fill: var(--dg-on-accent); }
+
+.dg-node.is-done > rect { stroke: color-mix(in srgb, var(--dg-accent) 60%, var(--text, CanvasText)); }
+.dg-node.is-active > rect {
+  stroke: var(--dg-accent);
+  stroke-width: 3;
+  fill: color-mix(in srgb, var(--dg-accent) 12%, var(--surface, Canvas));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-edge.is-active .dg-line {
+    stroke-dasharray: 9 6;
+    animation: dg-flow 0.8s linear infinite;
+  }
+}
+
+@keyframes dg-flow {
+  to { stroke-dashoffset: -15; }
+}
+
+@media (forced-colors: active) {
+  .dg-edge.is-active .dg-line { stroke: Highlight; }
+  .dg-edge.is-active .dg-head,
+  .dg-edge.is-active .dg-badge circle { fill: Highlight; }
+  .dg-node.is-active > rect { stroke: Highlight; }
+  .diagram__steps > li.is-active { border-color: Highlight; }
+  .pipeline__stage + .pipeline__stage::before { background: CanvasText; }
+}

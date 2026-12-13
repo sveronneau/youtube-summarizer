@@ -1,0 +1,77 @@
+<section class="slide slide--way2" id="s12" data-slide="12" data-time="13:00" data-dur="120" aria-labelledby="s12-title">
+  <div class="slide__inner">
+    <header class="w12-head">
+      <p class="w12-tags"><span class="lane lane--build">Build@GDG</span></p>
+      <h2 id="s12-title" class="bi-stack">
+        <span lang="en">The prompt is the code</span>
+        <span lang="fr">Le prompt, c’est le code</span>
+      </h2>
+      <p class="slide__sub w12-sub">
+        <span lang="en">What I asked the Antigravity agent (ways 2 and 3).</span>
+        <span lang="fr">Ce que j’ai demandé à l’agent d’Antigravity (façons 2 et 3).</span>
+      </p>
+    </header>
+
+    <div class="w12-prompt" data-prompt-root>
+      <div class="w12-decisions" role="group" aria-labelledby="s12-dec-label">
+        <p class="w12-decisions__label" id="s12-dec-label">
+          <span lang="en">The decisions, line by line</span>
+          <span lang="fr">Les décisions, ligne par ligne</span>
+        </p>
+        <button type="button" class="w12-decision" data-line="0" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">✦</span><span class="w12-decision__t"><span lang="en">Stack: Python + FastAPI, local</span><span lang="fr">Stack : Python + FastAPI, en local</span></span></button>
+        <button type="button" class="w12-decision" data-line="1" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">1</span><span class="w12-decision__t"><span lang="en">Inputs: YouTube OR MP4</span><span lang="fr">Entrées : YouTube OU MP4</span></span></button>
+        <button type="button" class="w12-decision" data-line="2" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">2</span><span class="w12-decision__t"><span lang="en">Cloud or local: Gemini 4 OR Gemma 4</span><span lang="fr">Cloud ou local : Gemini 4 OU Gemma 4</span></span></button>
+        <button type="button" class="w12-decision" data-line="3" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">3</span><span class="w12-decision__t"><span lang="en">Structured output</span><span lang="fr">Sortie structurée</span></span></button>
+        <button type="button" class="w12-decision" data-line="4" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">4</span><span class="w12-decision__t"><span lang="en">Transparency: see the transcript</span><span lang="fr">Transparence : voir la transcription</span></span></button>
+        <button type="button" class="w12-decision" data-line="5" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">5</span><span class="w12-decision__t"><span lang="en">Security: no key in the code</span><span lang="fr">Sécurité : aucune clé dans le code</span></span></button>
+        <button type="button" class="w12-decision" data-line="6" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">6</span><span class="w12-decision__t"><span lang="en">No speech: keyframes</span><span lang="fr">Sans paroles : images clés</span></span></button>
+        <button type="button" class="w12-decision" data-line="7" aria-pressed="false"><span class="w12-decision__n" aria-hidden="true">?</span><span class="w12-decision__t"><span lang="en">The plan before the code</span><span lang="fr">Le plan avant le code</span></span></button>
+      </div>
+
+      <div class="two-col w12-prompts">
+        <div lang="en" class="w12-prompt__col">
+          <h3 class="w12-prompt__h">Prompt (EN)</h3>
+          <div class="code-block w12-prompt__code">
+            <pre><code id="s12-prompt-en"><span class="w12-pl" data-pl="0">Build a local Python web app (FastAPI) that summarizes a video.</span>
+
+<span class="w12-pl" data-pl="1">1. Two inputs: a YouTube link (fetch the captions) OR an MP4 file (transcribe the audio on this machine with faster-whisper).</span>
+<span class="w12-pl" data-pl="2">2. Pick the model: Gemini 4 (Hydrogen, Neon, Argon or Carbon) OR Gemma 4 running locally through Lemonade.</span>
+<span class="w12-pl" data-pl="3">3. Output: executive summary, key points, plus an optional "context" field.</span>
+<span class="w12-pl" data-pl="4">4. A button to view the transcript sent to the model.</span>
+<span class="w12-pl" data-pl="5">5. The API key is never hardcoded.</span>
+<span class="w12-pl" data-pl="6">6. No speech: send keyframes to the model.</span>
+
+<span class="w12-pl" data-pl="7">Before you code, show me your plan.</span></code></pre>
+            <button type="button" class="copy-btn" data-copy-target="s12-prompt-en"></button>
+          </div>
+        </div>
+        <div lang="fr" class="w12-prompt__col">
+          <h3 class="w12-prompt__h">Prompt (FR)</h3>
+          <div class="code-block w12-prompt__code">
+            <pre><code id="s12-prompt-fr"><span class="w12-pl" data-pl="0">Bâtis une app web locale en Python (FastAPI) qui résume une vidéo.</span>
+
+<span class="w12-pl" data-pl="1">1. Deux entrées : un lien YouTube (récupère les sous-titres) OU un fichier MP4 (transcris l’audio sur la machine avec faster-whisper).</span>
+<span class="w12-pl" data-pl="2">2. Modèle au choix : Gemini 4 (Hydrogen, Neon, Argon ou Carbon) OU Gemma 4 en local via Lemonade.</span>
+<span class="w12-pl" data-pl="3">3. Sortie : sommaire exécutif, points clés, plus un champ « contexte » optionnel.</span>
+<span class="w12-pl" data-pl="4">4. Un bouton pour voir la transcription envoyée au modèle.</span>
+<span class="w12-pl" data-pl="5">5. La clé API ne figure jamais dans le code.</span>
+<span class="w12-pl" data-pl="6">6. Sans paroles : envoie des images clés.</span>
+
+<span class="w12-pl" data-pl="7">Avant de coder, montre-moi ton plan.</span></code></pre>
+            <button type="button" class="copy-btn" data-copy-target="s12-prompt-fr"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="w12-tip" aria-labelledby="s12-tip-t">
+      <svg class="w12-tip__ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M20 5a11 11 0 0 0-6 20v5h12v-5a11 11 0 0 0-6-20z" class="w12-ico-ring"/>
+        <path d="M15 34h10" class="w12-ico-stroke"/>
+      </svg>
+      <p id="s12-tip-t" class="w12-tip__t"><span lang="en">Tip</span><span lang="fr">Astuce</span></p>
+      <p lang="en">Read the agent’s plan before you say yes. That’s where "watch or read" and "cloud or local" get decided.</p>
+      <p lang="fr">Lisez le plan de l’agent avant de dire oui. C’est là que se décident « regarder ou lire » et « cloud ou local ».</p>
+    </aside>
+  </div>
+</section>

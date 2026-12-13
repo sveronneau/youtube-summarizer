@@ -1,0 +1,476 @@
+/* ways345.css — slides 15–24 (Way 3, Way 4, Way 5, "which one?")   owner: ways345
+ * Uses base.css tokens (--bg --surface --text --muted --border --accent --accent-text …)
+ * and the shared .pipeline / .diagram (diagram.css) + .scorecard (scorecard.css) components.
+ * Motion: everything is opt-in under (prefers-reduced-motion: no-preference); decorative
+ * loops are finite (≤ 5 s) except the Audio Overview waveform, which has a Pause button.
+ */
+
+/* ------------------------------------------------------------------ shared bits */
+.w345-badges {
+  display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center;
+  margin: 0 0 var(--space-3);
+}
+.w345-local {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+}
+.w345-local__chip {
+  inline-size: 1.15em; block-size: 1.15em;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.w345-ico {
+  inline-size: 1.5rem; block-size: 1.5rem;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.w345-log__tag {
+  display: inline-block;
+  padding: 0.05em 0.55em; margin-inline-start: 0.35em;
+  border: 1px dashed color-mix(in srgb, var(--g-yellow) 70%, var(--text));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--g-yellow) 18%, var(--surface));
+  color: var(--text);
+  font-size: var(--step--1); font-weight: 600; font-style: normal;
+  letter-spacing: 0.02em; text-transform: lowercase; vertical-align: middle;
+}
+.w345-log__tag [lang] { color: inherit; }
+
+/* ------------------------------------------------------------------ dividers (15, 18, 22) */
+.w345-divider { display: grid; justify-items: center; gap: var(--space-3); }
+.w345-divider__kicker {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2);
+  margin: 0;
+  font-size: var(--step-0); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent-text);
+}
+.w345-divider__num {
+  display: inline-grid; place-items: center;
+  inline-size: 2.4em; block-size: 2.4em; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent);
+  font-size: var(--step-1); letter-spacing: 0;
+  box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.w345-divider__title { margin: 0; }
+.w345-divider__sub {
+  margin: 0; font-size: var(--step-1); font-style: italic; color: var(--muted);
+}
+html[data-lang="both"] .w345-divider__sub > [lang] { display: block; }
+html[data-lang="both"] .w345-divider__sub > [lang="fr"]::before { content: none; }
+html[data-lang="both"] .w345-divider__sub > [lang="fr"] { font-size: 0.85em; }
+
+/* ------------------------------------------------------------------ divider flow art */
+.w345-flow { margin: var(--space-4) 0 0; inline-size: min(100%, 52rem); }
+.w345-flow__svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+.w345-flow__machine {
+  fill: none; stroke: color-mix(in srgb, var(--accent) 65%, var(--text)); stroke-width: 2; stroke-dasharray: 10 8;
+}
+.w345-flow__tile { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+.w345-flow__node--1 .w345-flow__tile { stroke: color-mix(in srgb, var(--g-blue) 60%, var(--border)); }
+.w345-flow__wire {
+  fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9;
+}
+.w345-flow__pulse {
+  fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round;
+  stroke-dasharray: 18 400; stroke-dashoffset: 18; opacity: 0;
+}
+.w345-flow__label { fill: var(--text); font-family: var(--font-sans); font-size: 19px; font-weight: 700; }
+/* Antigravity tile */
+.w345-flow__orbit { fill: none; stroke: var(--g-blue); stroke-width: 3; }
+.w345-flow__ag { fill: var(--text); }
+.w345-flow__spark { fill: var(--g-red); }
+/* PY tile (two-tone) */
+.w345-flow__py-a { fill: var(--g-blue); }
+.w345-flow__py-b { fill: var(--g-yellow); }
+.w345-flow__tiletext {
+  fill: #FFFFFF; font-family: var(--font-mono); font-size: 22px; font-weight: 800;
+  paint-order: stroke; stroke: #1E1E1E; stroke-width: 3px;
+}
+/* Lemonade tile */
+.w345-flow__lemon { fill: var(--g-yellow); }
+.w345-flow__lemon-in { fill: color-mix(in srgb, var(--g-yellow) 45%, #FFFFFF); }
+.w345-flow__lemon-seg { fill: none; stroke: var(--g-yellow); stroke-width: 3; stroke-linecap: round; }
+/* Gemma tile */
+.w345-flow__gem { fill: color-mix(in srgb, var(--g-blue) 75%, var(--g-green)); }
+.w345-flow__gem-cut { fill: none; stroke: rgb(255 255 255 / 0.7); stroke-width: 2; stroke-linejoin: round; }
+/* Way 4 tiles */
+.w345-flow__typing { fill: var(--muted); }
+.w345-flow__code { fill: none; stroke: var(--text); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.w345-flow__spark4 { fill: var(--g-blue); }
+.w345-flow__url { fill: var(--surface-2); stroke: var(--border); }
+.w345-flow__urltext { fill: var(--muted); font-family: var(--font-mono); font-size: 14px; }
+.w345-flow__globe { fill: color-mix(in srgb, var(--accent) 25%, var(--surface)); stroke: var(--accent-text); stroke-width: 3; }
+.w345-flow__globe-l { fill: none; stroke: var(--accent-text); stroke-width: 2.5; }
+/* Way 5 tiles */
+.w345-flow__yt { fill: var(--g-red); }
+.w345-flow__yt-play { fill: #FFFFFF; }
+.w345-flow__book { fill: var(--bg); stroke: var(--text); stroke-width: 3; stroke-linejoin: round; }
+.w345-flow__book-spine { stroke: var(--text); stroke-width: 3; }
+.w345-flow__book-lines { stroke: var(--muted); stroke-width: 4; stroke-linecap: round; }
+.w345-flow__spark5 { fill: var(--g-blue); }
+.w345-flow__bar { fill: var(--g-blue); }
+.w345-flow__bar--b, .w345-flow__bar--b2, .w345-flow__bar--b3 { fill: var(--g-green); }
+
+.w345-flow__node, .w345-flow__bar, .w345-flow__typing,
+.w345-flow__spark, .w345-flow__spark4, .w345-flow__spark5 {
+  transform-box: fill-box; transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* JS arms the art when it can observe visibility; un-armed art stays fully visible */
+  .w345-armed:not(.w345-in) .w345-flow__node { opacity: 0; }
+  .w345-in .w345-flow__node { animation: w345-pop 0.55s var(--ease-out, ease-out) backwards; }
+  .w345-in .w345-flow__node--2 { animation-delay: 0.25s; }
+  .w345-in .w345-flow__node--3 { animation-delay: 0.5s; }
+  .w345-in .w345-flow__node--4 { animation-delay: 0.75s; }
+  .w345-in .w345-flow__pulse { animation: w345-pulse 1.4s linear 0.8s 3; }
+  .w345-in .w345-flow__pulse--2 { animation-delay: 1.1s; }
+  .w345-in .w345-flow__pulse--3 { animation-delay: 1.4s; }
+  .w345-in .w345-flow__spark,
+  .w345-in .w345-flow__spark4,
+  .w345-in .w345-flow__spark5 { animation: w345-twinkle 1.2s ease-in-out 1s 3; }
+  .w345-in .w345-flow__typing { animation: w345-typing 1s ease-in-out 0.6s 4; }
+  .w345-in .w345-flow__typing--2 { animation-delay: 0.75s; }
+  .w345-in .w345-flow__typing--3 { animation-delay: 0.9s; }
+  .w345-in .w345-flow__bar { animation: w345-eq 0.6s ease-in-out 1s 6 alternate; }
+  .w345-in .w345-flow__bar--2, .w345-in .w345-flow__bar--b2 { animation-delay: 1.15s; }
+  .w345-in .w345-flow__bar--3, .w345-in .w345-flow__bar--b3 { animation-delay: 1.3s; }
+
+  /* scroll-driven entrance of the whole figure (decorative → progressive enhancement only) */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    html:not(.is-presenting) .w345-art {
+      animation: w345-rise auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes w345-pop { from { opacity: 0; scale: 0.6; translate: 0 1.5rem; } }
+@keyframes w345-rise { from { opacity: 0; scale: 0.92; } }
+@keyframes w345-pulse {
+  0% { opacity: 1; stroke-dashoffset: 18; }
+  85% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -110; }
+}
+@keyframes w345-twinkle { 50% { scale: 1.35; rotate: 20deg; } }
+@keyframes w345-typing { 0%, 100% { translate: 0 0; } 40% { translate: 0 -10px; } }
+@keyframes w345-eq { to { scale: 1 0.45; } }
+
+/* ------------------------------------------------------------------ demo slides (16, 20, 23) */
+.w345-demo { display: grid; gap: var(--space-4); }
+.w345-demo__head h2 { margin-block-end: var(--space-2); }
+.w345-demo__head .slide__sub, .w345-demo__sub { margin: 0; font-size: var(--step-1); color: var(--muted); font-style: italic; }
+.w345-pipe { margin-block: var(--space-2); }
+.w345-pipe .pipeline__icon { color: var(--text); }
+
+.w345-volets {
+  display: grid; gap: var(--space-4); margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.w345-volet { border-block-start: 0.375rem solid var(--accent); }
+.w345-volet--catch { border-block-start-color: var(--red-text); }
+.w345-volet dt {
+  margin-block-end: var(--space-2);
+  font-size: var(--step--1); font-weight: 800; letter-spacing: 0.08em; color: var(--accent-text);
+}
+.w345-volet--catch dt { color: var(--red-text); }
+.w345-volet dd { margin: 0; }
+.w345-volet p { margin-block-end: var(--space-2); }
+.w345-volet p:last-child { margin-block-end: 0; }
+html[data-lang="both"] .w345-volet p[lang="fr"] { font-size: 0.94em; }
+
+.w345-split {
+  display: grid; gap: var(--space-4); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.w345-split__col { display: grid; gap: var(--space-4); }
+.w345-split__col > * { margin: 0; }
+.w345-note { font-size: var(--step--1); }
+.w345-note p { margin-block-end: var(--space-2); }
+.w345-note__impl { padding-block-start: var(--space-2); border-block-start: 1px dashed var(--border); }
+
+/* ------------------------------------------------------------------ Lemonade log (illustrative) */
+.w345-log {
+  margin: 0; color-scheme: dark;
+  background: #1E1E1E; color: #E8EAED;
+  border: 1px solid #3C4043; border-radius: var(--radius-lg);
+  overflow: hidden; box-shadow: var(--shadow);
+}
+.w345-log__bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: #2A2B2E; border-block-end: 1px solid #3C4043;
+}
+.w345-log__dots { display: inline-flex; gap: 0.35rem; }
+.w345-log__dots i { inline-size: 0.7rem; block-size: 0.7rem; border-radius: 50%; background: #5F6368; }
+.w345-log__dots i:nth-child(1) { background: #F28B82; }
+.w345-log__dots i:nth-child(2) { background: #FDD663; }
+.w345-log__dots i:nth-child(3) { background: #81C995; }
+.w345-log__title { flex: 1; font-size: var(--step--1); font-weight: 700; color: #E8EAED; }
+.w345-log__title [lang] { color: inherit; }
+.w345-log .w345-log__tag { background: rgb(253 214 99 / 0.14); border-color: #FDD663; color: #FDD663; }
+.w345-log__replay {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  min-block-size: 2.25rem; padding: 0.2em 0.75em;
+  border: 1px solid #5F6368; border-radius: 999px; background: transparent; color: #E8EAED;
+  font-size: var(--step--1); font-weight: 600;
+}
+.w345-log__replay:hover { background: #3C4043; }
+.w345-log__replay[hidden] { display: none; }
+.w345-log__replay [lang] { color: inherit; }
+.w345-log__replay svg { inline-size: 1em; block-size: 1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.w345-log__lines {
+  list-style: none; margin: 0; padding: var(--space-3) var(--space-4);
+  display: grid; gap: 0.3rem;
+  font-family: var(--font-mono); font-size: var(--step--1); line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.w345-log__lines [lang] { color: inherit; }
+.w345-log__prompt { color: #81C995; font-weight: 700; }
+.w345-log__lvl {
+  display: inline-block; min-inline-size: 3.2em; margin-inline-end: 0.4em;
+  color: #8AB4F8; font-weight: 700;
+}
+.w345-log__lvl--ok { color: #81C995; }
+.w345-log__lvl--off { color: #A8ACB1; }
+.w345-log__wifi { color: #A8ACB1; }
+.w345-log__disclaimer {
+  margin: 0; padding: var(--space-2) var(--space-4) var(--space-3);
+  font-size: var(--step--1); color: #A8ACB1; font-style: italic;
+}
+.w345-log__disclaimer [lang] { color: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .w345-log.w345-armed:not(.is-playing) .w345-log__lines > li { opacity: 0; }
+  .w345-log.is-playing .w345-log__lines > li {
+    --w345-step: 0.5s;
+    animation: w345-line 0.35s var(--ease-out, ease-out) both;
+  }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .w345-log.is-playing .w345-log__lines > li { animation-delay: calc(sibling-index() * var(--w345-step)); }
+  }
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .w345-log.is-playing .w345-log__lines > li:nth-child(1) { animation-delay: 0.5s; }
+    .w345-log.is-playing .w345-log__lines > li:nth-child(2) { animation-delay: 1s; }
+    .w345-log.is-playing .w345-log__lines > li:nth-child(3) { animation-delay: 1.5s; }
+    .w345-log.is-playing .w345-log__lines > li:nth-child(4) { animation-delay: 2s; }
+    .w345-log.is-playing .w345-log__lines > li:nth-child(5) { animation-delay: 2.5s; }
+    .w345-log.is-playing .w345-log__lines > li:nth-child(6) { animation-delay: 3s; }
+    .w345-log.is-playing .w345-log__lines > li:nth-child(7) { animation-delay: 3.5s; }
+  }
+}
+@keyframes w345-line { from { opacity: 0; translate: -0.75rem 0; } }
+
+/* ------------------------------------------------------------------ architecture tweaks */
+.w345-arch > figcaption.w345-arch__cap {
+  font-size: var(--step--1); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+}
+.w345-zone--off > rect { stroke-dasharray: 6 5; fill: transparent; }
+.diagram__svg .w345-zone--off .dg-zone__title { fill: var(--muted); }
+.w345-node--accent > rect {
+  stroke: color-mix(in srgb, var(--accent) 80%, var(--text)); stroke-width: 2.5;
+  fill: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+.w345-edge--off .dg-line { stroke: var(--muted); opacity: 0.8; }
+.w345-xmark circle { fill: var(--surface); stroke: var(--red-text); stroke-width: 2; }
+.w345-xmark path { fill: none; stroke: var(--red-text); stroke-width: 2.5; stroke-linecap: round; }
+
+/* ------------------------------------------------------------------ scorecards (17, 21) */
+.w345-score h2 { margin-block-end: var(--space-2); }
+.w345-score__sub { font-size: var(--step-1); font-style: italic; color: var(--muted); }
+.w345-score__note { margin-block-start: var(--space-4); font-size: var(--step--1); color: var(--muted); }
+
+/* ------------------------------------------------------------------ slide 19: prompt + style demo */
+.w345-prompt__grid {
+  display: grid; gap: var(--space-5); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+.w345-prompt__chat { display: grid; gap: var(--space-4); }
+.w345-bubble { display: grid; gap: var(--space-1); }
+.w345-bubble__who {
+  justify-self: start;
+  font-size: var(--step--1); font-weight: 800; letter-spacing: 0.08em; color: var(--accent-text);
+}
+.w345-bubble__code { margin: 0; border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 0.25rem; }
+.w345-bubble__code code { font-size: var(--step-0); }
+.w345-bubble__code pre { padding: 3rem var(--space-4) var(--space-4); }
+.w345-demo .code-block pre { padding-block-start: 3rem; padding-inline-end: var(--space-4); }
+.w345-tip { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); align-items: start; }
+.w345-tip > p { grid-column: 2; margin-block-end: var(--space-2); }
+.w345-tip > p:last-child { margin-block-end: 0; }
+.w345-tip__icon {
+  grid-row: 1 / span 2; inline-size: 2rem; block-size: 2rem;
+  fill: color-mix(in srgb, var(--g-yellow) 35%, transparent); stroke: var(--text); stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.w345-mock {
+  margin: 0; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.w345-mock__bar {
+  display: flex; align-items: center; gap: 0.35rem;
+  padding: var(--space-2) var(--space-3); background: var(--surface-2);
+}
+.w345-mock__bar i { inline-size: 0.65rem; block-size: 0.65rem; border-radius: 50%; background: var(--muted); opacity: 0.6; }
+.w345-mock__url {
+  flex: 1; margin-inline-start: var(--space-2); padding: 0.1rem 0.75rem; border-radius: 999px;
+  background: var(--bg); color: var(--muted); font-family: var(--font-mono); font-size: var(--step--1);
+}
+.w345-mock__cap { padding: var(--space-3) var(--space-4) 0; font-weight: 700; }
+.w345-mock__body { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); }
+.w345-mock__field {
+  display: flex; align-items: center; gap: var(--space-2); margin: 0;
+  padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius);
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted);
+}
+.w345-mock__field svg { inline-size: 1.25rem; block-size: 1.25rem; fill: none; stroke: var(--red-text); stroke-width: 1.8; flex: none; }
+
+.w345-seg { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); min-inline-size: 0; }
+.w345-seg__legend { padding: 0; margin-block-end: var(--space-2); font-size: var(--step--1); font-weight: 700; color: var(--muted); }
+.w345-seg__opt {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  min-block-size: 2.75rem; padding: 0.3em 0.95em;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
+  font-size: var(--step--1); font-weight: 600; cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.w345-seg__opt input { accent-color: var(--accent); margin: 0; inline-size: 1.05em; block-size: 1.05em; }
+.w345-seg__opt:hover { border-color: var(--accent-text); }
+.w345-seg__opt:has(:checked) {
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface)); border-color: var(--accent-text);
+}
+.w345-seg__opt:has(:focus-visible) { outline: 0.1875rem solid var(--focus); outline-offset: 0.15rem; }
+.w345-seg__opt input:focus-visible { outline: none; }
+
+.w345-out { min-block-size: 9rem; }
+.w345-out__panel {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius); background: var(--surface);
+  border-inline-start: 0.3rem solid var(--accent);
+}
+.w345-out__panel + .w345-out__panel { margin-block-start: var(--space-2); }
+.w345-out__panel[hidden] { display: none; }
+.w345-out__title { font-weight: 700; margin-block-end: var(--space-2); }
+.w345-out__panel p:last-child { margin-block-end: 0; }
+.w345-out__list { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.2rem; }
+html[data-lang="both"] .w345-out__list span[lang="fr"] { display: block; font-size: 0.92em; }
+html[data-lang="both"] .w345-out__list span[lang="fr"]::before { content: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .w345-out__panel { animation: w345-fade 0.3s var(--ease-out, ease-out); }
+}
+@keyframes w345-fade { from { opacity: 0; translate: 0 0.5rem; } }
+
+/* ------------------------------------------------------------------ flow crumbs (20, 23) */
+.w345-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; }
+.w345-crumbs__label { font-size: var(--step--1); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.w345-crumbs__list { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.w345-crumb code {
+  display: inline-block; padding: 0.3em 0.8em; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.w345-crumb--go code { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 700; }
+.w345-crumb__sep { color: var(--muted); font-weight: 700; }
+
+/* ------------------------------------------------------------------ slide 23: zeros + Audio Overview */
+.w345-zeros { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.w345-zero {
+  display: grid; justify-items: center; min-inline-size: 7rem;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: var(--step--1); font-weight: 700; color: var(--muted);
+}
+.w345-zero b { font-size: var(--step-4); line-height: 1; color: var(--text); }
+html[data-lang="both"] .w345-zero > [lang] { display: block; }
+html[data-lang="both"] .w345-zero > [lang="fr"]::before { content: none; }
+
+.w345-audio {
+  margin: 0; display: grid; gap: var(--space-3);
+  padding: var(--space-4); border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--g-blue) 14%, var(--surface)), color-mix(in srgb, var(--g-green) 12%, var(--surface)));
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.w345-audio__head { display: flex; gap: var(--space-3); align-items: center; }
+.w345-audio__icon { inline-size: 2.5rem; block-size: 2.5rem; flex: none; fill: none; stroke: var(--text); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.w345-audio__cap { font-size: var(--step-1); font-weight: 800; }
+.w345-audio__kind { display: block; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+.w345-audio__cap .w345-log__tag { margin: var(--space-1) 0 0; }
+.w345-audio__hosts { display: grid; gap: var(--space-2); }
+.w345-audio__host { display: flex; align-items: center; gap: var(--space-3); }
+.w345-audio__avatar {
+  display: grid; place-items: center; flex: none;
+  inline-size: 2.25rem; block-size: 2.25rem; border-radius: 50%;
+  font-weight: 800; color: #FFFFFF; background: #1A63D2;
+}
+.w345-audio__host--b .w345-audio__avatar { background: #137333; }
+.w345-audio__wave { flex: 1; display: flex; align-items: center; gap: 3px; block-size: 3rem; }
+.w345-audio__wave i {
+  flex: 1; min-inline-size: 2px; block-size: calc(var(--h, 0.5) * 100%);
+  border-radius: 999px; background: var(--g-blue); transform-origin: center;
+}
+.w345-audio__host--b .w345-audio__wave i { background: var(--g-green); }
+.w345-audio__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.w345-audio__toggle {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  min-block-size: 2.75rem; padding: 0.3em 1em;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text);
+  font-size: var(--step--1); font-weight: 700;
+}
+.w345-audio__toggle[hidden] { display: none; }
+.w345-audio__toggle:hover { border-color: var(--text); }
+.w345-audio__ic { inline-size: 1.1em; block-size: 1.1em; fill: currentColor; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.w345-audio:not(.is-playing) .w345-audio__ic--pause,
+.w345-audio.is-playing .w345-audio__ic--play { display: none; }
+.w345-audio__time { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); white-space: nowrap; overflow: hidden; }
+
+/* Waveform runs only while .is-playing (JS sets it by default only when motion is OK; the
+   button lets anyone start or stop it — WCAG 2.2.2 Pause, Stop, Hide) */
+.w345-audio.is-playing .w345-audio__wave i {
+  animation: w345-wave var(--d, 0.9s) ease-in-out infinite alternate;
+  animation-delay: var(--dl, 0s);
+}
+.w345-audio.is-playing .w345-audio__host { animation: w345-turn 6s steps(1, end) infinite; }
+.w345-audio.is-playing .w345-audio__host--b { animation-delay: -3s; }
+.w345-audio.is-offscreen .w345-audio__wave i,
+.w345-audio.is-offscreen .w345-audio__host { animation-play-state: paused; }
+@keyframes w345-wave { from { scale: 1 0.25; } to { scale: 1 1; } }
+@keyframes w345-turn { 0% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ------------------------------------------------------------------ slide 24: which one? */
+.w345-which { display: grid; justify-items: center; gap: var(--space-4); }
+.w345-which__art { inline-size: min(100%, 40rem); block-size: auto; overflow: visible; }
+.w345-which__title { margin: 0; }
+.w345-which__beam { stroke: var(--border); stroke-width: 4; stroke-linecap: round; }
+.w345-which__way circle { stroke: var(--bg); stroke-width: 4; }
+.w345-which__way text { font-family: var(--font-sans); font-size: 34px; font-weight: 800; }
+.w345-which__way--1 circle { fill: var(--way1); }
+.w345-which__way--2 circle { fill: var(--way2); }
+.w345-which__way--3 circle { fill: var(--way3); }
+.w345-which__way--4 circle { fill: var(--way4); }
+.w345-which__way--5 circle { fill: var(--way5); }
+.w345-which__way--1 text, .w345-which__way--2 text, .w345-which__way--4 text { fill: #FFFFFF; }
+.w345-which__way--3 text, .w345-which__way--5 text { fill: #1E1E1E; }
+.w345-which__q text { fill: var(--text); font-family: var(--font-sans); font-size: 96px; font-weight: 800; }
+.w345-which__snow { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; }
+.w345-which__way, .w345-which__q, .w345-which__snow { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .w345-armed:not(.w345-in) .w345-which__way, .w345-armed:not(.w345-in) .w345-which__q { opacity: 0; }
+  .w345-in .w345-which__way { animation: w345-drop 0.6s var(--ease-out, ease-out) backwards; }
+  .w345-in .w345-which__way--2 { animation-delay: 0.12s; }
+  .w345-in .w345-which__way--3 { animation-delay: 0.24s; }
+  .w345-in .w345-which__way--4 { animation-delay: 0.36s; }
+  .w345-in .w345-which__way--5 { animation-delay: 0.48s; }
+  .w345-in .w345-which__q { animation: w345-pop 0.6s var(--ease-out, ease-out) 0.7s backwards, w345-bob 1.2s ease-in-out 1.3s 3; }
+  .w345-in .w345-which__snow { animation: w345-spin 4s linear 1; }
+}
+@keyframes w345-drop { from { opacity: 0; translate: 0 -60px; } }
+@keyframes w345-bob { 50% { translate: 0 -8px; rotate: -6deg; } }
+@keyframes w345-spin { to { rotate: 180deg; } }
+
+/* ------------------------------------------------------------------ forced colours */
+@media (forced-colors: active) {
+  .w345-flow__pulse { display: none; }
+  .w345-flow__tile, .w345-flow__book { stroke: CanvasText; }
+  .w345-seg__opt:has(:checked) { outline: 2px solid Highlight; }
+  .w345-crumb--go code { border: 1px solid CanvasText; }
+  .w345-audio__wave i { background: CanvasText; }
+}

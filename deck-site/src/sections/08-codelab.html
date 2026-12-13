@@ -1,0 +1,122 @@
+<section class="slide slide--way1" id="s08" data-slide="08" data-time="6:10" data-dur="90" aria-labelledby="s08-title">
+  <div class="slide__inner">
+    <header class="w12-head">
+      <h2 id="s08-title" class="bi-stack">
+        <span lang="en">The codelab · TL;DR</span>
+        <span lang="fr">Le codelab en bref</span>
+      </h2>
+      <p class="slide__sub w12-sub">
+        <span lang="en">Paste a YouTube link. Gemini does the rest.</span>
+        <span lang="fr">Collez un lien YouTube. Gemini s’occupe du reste.</span>
+      </p>
+    </header>
+
+    <div class="w12-codelab">
+      <!-- Interactive mock of the codelab app (illustrative, no network) -->
+      <figure class="w12-mock" aria-labelledby="s08-mock-cap">
+        <figcaption id="s08-mock-cap" class="w12-mock__cap">
+          <span lang="en">UI Preview</span>
+          <span lang="fr">Aperçu de l’interface</span>
+          <span class="pill w12-mock__pill">
+            <span lang="en">interactive mock · no network request</span>
+            <span lang="fr">maquette interactive · aucune requête réseau</span>
+          </span>
+        </figcaption>
+        <div class="w12-window">
+          <div class="w12-window__bar" aria-hidden="true">
+            <span class="w12-window__dots"><i></i><i></i><i></i></span>
+            <span class="w12-window__url">🔒 amazing-gemini-app-….run.app</span>
+          </div>
+          <form class="w12-mock__form" id="s08-mock-form" novalidate>
+            <p class="w12-mock__title">
+              <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false" class="w12-yt"><rect width="28" height="20" rx="6"/><path d="M11 6l7 4-7 4z"/></svg>
+              YouTube Summarizer
+            </p>
+            <label class="w12-field">
+              <span class="w12-field__label">
+                <span lang="en">YouTube link</span>
+                <span lang="fr">Lien YouTube</span>
+              </span>
+              <input type="url" name="url" id="s08-url" placeholder="youtube.com/watch?v=…" autocomplete="off" spellcheck="false" inputmode="url">
+            </label>
+            <label class="w12-field">
+              <span class="w12-field__label">
+                <span lang="en">Model</span>
+                <span lang="fr">Modèle</span>
+              </span>
+              <select name="model" id="s08-model-select">
+                <option value="gemini-4-hydrogen" selected>Gemini 4 Hydrogen</option>
+              </select>
+            </label>
+            <label class="w12-field">
+              <span class="w12-field__label">Prompt</span>
+              <textarea name="prompt" id="s08-prompt" rows="2" placeholder="Additional prompt… e.g., &quot;explain it to me like I am five years old&quot;"></textarea>
+            </label>
+            <button type="submit" class="w12-mock__submit">Summarize</button>
+            <div class="w12-mock__out" id="s08-mock-out" hidden>
+              <p class="w12-mock__out-label">
+                <span lang="en">Summary (illustration only)</span>
+                <span lang="fr">Résumé (illustration seulement)</span>
+              </p>
+              <div class="w12-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <p class="visually-hidden" id="s08-mock-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </figure>
+
+      <!-- Key points -->
+      <ul class="w12-keys" role="list">
+        <li class="card w12-key">
+          <svg class="w12-key__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <circle cx="24" cy="24" r="19" class="w12-ico-ring"/>
+            <path class="w12-ico-sweep" d="M24 24 L24 5 A19 19 0 1 1 7.5 33.5 Z"/>
+            <path d="M24 12v12l8 5" class="w12-ico-stroke"/>
+          </svg>
+          <p class="w12-key__big"><span lang="en">~40 minutes</span><span lang="fr">≈ 40 minutes</span></p>
+          <p class="w12-key__small"><span lang="en">At home, at your own pace</span><span lang="fr">Chez vous, à votre rythme</span></p>
+        </li>
+        <li class="card w12-key">
+          <svg class="w12-key__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect x="6" y="9" width="36" height="30" rx="5" class="w12-ico-ring"/>
+            <path d="M14 20l5 4-5 4M23 29h10" class="w12-ico-stroke"/>
+          </svg>
+          <p class="w12-key__big"><span lang="en">Python + Flask + a pinch of HTML</span><span lang="fr">Python + Flask + un soupçon de HTML</span></p>
+          <p class="w12-key__small"><span lang="en">All in Cloud Shell, nothing to install</span><span lang="fr">Tout dans Cloud Shell, rien à installer</span></p>
+        </li>
+        <li class="card w12-key">
+          <svg class="w12-key__icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <circle cx="24" cy="24" r="18" class="w12-ico-ring"/>
+            <path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36" class="w12-ico-stroke"/>
+          </svg>
+          <p class="w12-key__big"><span lang="en">A live URL at the end</span><span lang="fr">Une URL en ligne à la fin</span></p>
+          <p class="w12-key__small"><span lang="en">On Cloud Run, ready to share with colleagues</span><span lang="fr">Sur Cloud Run, à partager avec vos collègues</span></p>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Change one line -->
+    <aside class="w12-diff" aria-labelledby="s08-diff-title">
+      <p class="w12-diff__title" id="s08-diff-title">
+        <span aria-hidden="true">⚠️</span>
+        <span lang="en">Change one line</span>
+        <span lang="fr">Changez une ligne</span>
+      </p>
+      <div class="code-block w12-diff__code">
+        <pre><code><del class="w12-del"><span aria-hidden="true">- </span>gemini-2.0-flash-001</del>
+<ins class="w12-add"><span aria-hidden="true">+ </span><span id="s08-newmodel">gemini-4-hydrogen</span></ins></code></pre>
+        <button type="button" class="copy-btn" data-copy-target="s08-newmodel"></button>
+      </div>
+      <p class="w12-diff__note">
+        <span lang="en">See the <a href="../README.md#way-1--all-in-on-google-cloud-the-codelab-finished">README</a> for all 3 required edits.</span>
+        <span lang="fr">Voir aussi le <a href="../README.md#way-1--all-in-on-google-cloud-the-codelab-finished">README</a> pour les 3 ajustements complets.</span>
+      </p>
+      <p class="w12-diff__link">
+        <a href="https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer" rel="noopener noreferrer">
+          <span lang="en">Codelab: build-youtube-summarizer</span>
+          <span lang="fr">Codelab : build-youtube-summarizer</span>
+        </a>
+      </p>
+    </aside>
+  </div>
+</section>
