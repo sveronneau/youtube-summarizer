@@ -1,4 +1,4 @@
-"""LLM orchestration service supporting local Ollama, local Lemonade Server, and Google Gemini APIs (batch & streaming)."""
+"""LLM orchestration service supporting local Lemonade Server and Google Gemini APIs (batch & streaming)."""
 
 import asyncio
 import base64
@@ -19,16 +19,14 @@ logger = logging.getLogger(__name__)
 
 _ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434")
 LEMONADE_HOST = os.getenv("LEMONADE_HOST", "http://127.0.0.1:13305")
 LEMONADE_DEFAULT_MODEL = os.getenv("LEMONADE_DEFAULT_MODEL", "Gemma-4-E4B-it-GGUF")
 MAX_TRANSCRIPT_CHARS = int(os.getenv("MAX_TRANSCRIPT_CHARS", "120000"))
 
 MODEL_MAPPING = {
-    "gemma4": "gemma4:latest",
-    "gemma4:latest": "gemma4:latest",
-    "gemma": "gemma4:latest",
-    "ollama": "gemma4:latest",
+    "gemma4": f"lemonade:{LEMONADE_DEFAULT_MODEL}",
+    "gemma": f"lemonade:{LEMONADE_DEFAULT_MODEL}",
+    "local": f"lemonade:{LEMONADE_DEFAULT_MODEL}",
     "lemonade": f"lemonade:{LEMONADE_DEFAULT_MODEL}",
     "lemonade-gemma4": f"lemonade:{LEMONADE_DEFAULT_MODEL}",
     "flash": "gemini-3.8-flash",
@@ -52,7 +50,6 @@ MODEL_MAPPING = {
 
 _llm_http_client: Optional[httpx.AsyncClient] = None
 _gemini_clients: "OrderedDict[str, genai.Client]" = OrderedDict()
-_ollama_context_lengths: Dict[str, int] = {}
 
 
 def get_llm_http_client() -> httpx.AsyncClient:
@@ -149,7 +146,7 @@ def _strip_lemonade_prefix(model_name: str) -> str:
 def resolve_model_name(requested_model: str) -> str:
     """Resolve user selection to official model identifier."""
     if not requested_model:
-        return "gemma4:latest"
+        return f"lemonade:{LEMONADE_DEFAULT_MODEL}"
     stripped = requested_model.strip()
     if stripped.lower().startswith("lemonade:"):
         raw_id = stripped.split(":", 1)[1].strip() or LEMONADE_DEFAULT_MODEL
@@ -159,10 +156,8 @@ def resolve_model_name(requested_model: str) -> str:
     req_lower = stripped.lower()
     if req_lower in MODEL_MAPPING:
         return MODEL_MAPPING[req_lower]
-    if "lemonade" in req_lower:
+    if "lemonade" in req_lower or "gemma" in req_lower:
         return f"lemonade:{LEMONADE_DEFAULT_MODEL}"
-    if "gemma" in req_lower or "ollama" in req_lower:
-        return "gemma4:latest"
     if "carbon" in req_lower:
         return "gemini-4-carbon"
     if "hydrogen" in req_lower:
@@ -255,271 +250,6 @@ def _fit_transcript_to_budget(
 
     parts = [intro_text.strip(), *sampled_mids, outro_text.strip()]
     return "\n\n[...]\n\n".join(p for p in parts if p)
-
-
-def _compute_ollama_options(prompt: str, model_name: str) -> Optional[Dict[str, Any]]:
-    """Compute an appropriate Ollama `num_ctx` when the prompt exceeds default 4k context."""
-    approx_tokens = len(prompt) // 3 + 1536
-    if approx_tokens <= 4096:
-        return None
-    max_model_ctx = _ollama_context_lengths.get(model_name, 32768) or 32768
-    # Snap up to clean power/step capped at model's advertised context length (max 65536 for RAM safety)
-    cap = min(max_model_ctx, 65536)
-    target_ctx = min(cap, max(8192, ((approx_tokens + 2047) // 2048) * 2048))
-    return {"num_ctx": target_ctx}
-
-
-async def get_ollama_models() -> Dict[str, Any]:
-    """Retrieve currently loaded models from local Ollama `/api/ps`."""
-    url = f"{OLLAMA_HOST.rstrip('/')}/api/ps"
-    client = get_llm_http_client()
-    try:
-        res = await client.get(url, timeout=10.0)
-        if res.status_code == 200:
-            data = res.json()
-            models = []
-            for m in data.get("models", []):
-                name = str(m.get("name") or m.get("model") or "").strip()
-                if not name:
-                    continue
-                details = m.get("details") or {}
-                param_size = str(details.get("parameter_size") or "")
-                size_bytes = m.get("size", 0)
-                size_gb = round(size_bytes / (1024 ** 3), 1) if size_bytes else 0
-                vram_bytes = m.get("size_vram", 0)
-                size_vram_gb = round(vram_bytes / (1024 ** 3), 1) if vram_bytes else 0
-                ctx_len = int(m.get("context_length") or details.get("context_length") or 0)
-                if ctx_len:
-                    _ollama_context_lengths[name] = ctx_len
-
-                is_gemma = (
-                    "gemma" in name.lower()
-                    or "gemma" in str(details.get("family") or "").lower()
-                )
-
-                label = name
-                meta_parts: List[str] = []
-                if param_size:
-                    meta_parts.append(param_size)
-                if size_vram_gb:
-                    meta_parts.append(f"{size_vram_gb} GB VRAM")
-                elif size_gb:
-                    meta_parts.append(f"{size_gb} GB")
-                if meta_parts:
-                    label += f" ({' • '.join(meta_parts)})"
-
-                models.append(
-                    {
-                        "name": name,
-                        "model": m.get("model", name),
-                        "label": label,
-                        "parameter_size": param_size,
-                        "size_gb": size_gb,
-                        "size_vram_gb": size_vram_gb,
-                        "is_gemma": is_gemma,
-                        "context_length": ctx_len,
-                        "expires_at": m.get("expires_at", ""),
-                        "loaded": True,
-                    }
-                )
-
-            models.sort(key=lambda x: (not x["is_gemma"], x["name"]))
-            return {
-                "success": True,
-                "models": models,
-                "count": len(models),
-                "loaded_only": True,
-            }
-        return {
-            "success": False,
-            "error": f"Ollama HTTP {res.status_code}",
-            "models": [],
-            "loaded_only": True,
-        }
-    except Exception as exc:
-        logger.debug("Could not query Ollama /api/ps: %s", exc)
-        return {
-            "success": False,
-            "error": f"Could not connect to Ollama at {OLLAMA_HOST}: {str(exc)}",
-            "models": [],
-            "loaded_only": True,
-        }
-
-
-async def generate_summary_with_ollama(
-    prompt: str,
-    model_name: str = "gemma4:latest",
-    images_b64: Optional[List[str]] = None,
-) -> Dict[str, Any]:
-    """Call local Ollama instance with comprehensive error handling and optional vision keyframes."""
-    url = f"{OLLAMA_HOST.rstrip('/')}/api/generate"
-    payload: Dict[str, Any] = {"model": model_name, "prompt": prompt, "stream": False}
-    options = _compute_ollama_options(prompt, model_name)
-    if options:
-        payload["options"] = options
-    if images_b64:
-        payload["images"] = images_b64
-
-    client = get_llm_http_client()
-    try:
-        res = await client.post(url, json=payload, timeout=180.0)
-
-        if res.status_code not in (200, 404) and images_b64:
-            payload.pop("images", None)
-            res = await client.post(url, json=payload, timeout=180.0)
-
-        if res.status_code == 200:
-            data = res.json()
-            response_text = data.get("response", "").strip()
-            if response_text:
-                return {
-                    "success": True,
-                    "summary": response_text,
-                    "model_used": f"Ollama ({model_name})",
-                }
-            return {
-                "success": False,
-                "error": (
-                    f"Local Ollama Model Error: Model '{model_name}' completed the request "
-                    "but returned an empty response."
-                ),
-            }
-        if res.status_code == 404:
-            return {
-                "success": False,
-                "error": (
-                    f"Local Model Not Found: Model '{model_name}' is not installed in Ollama. "
-                    f"Run 'ollama pull {model_name}' in your terminal to download it."
-                ),
-            }
-        return {
-            "success": False,
-            "error": f"Local Ollama Server Error (HTTP {res.status_code}): {res.text}",
-        }
-    except httpx.ConnectError:
-        return {
-            "success": False,
-            "error": (
-                f"Local Ollama Connection Error: Could not connect to Ollama at {OLLAMA_HOST}. "
-                "Please verify that Ollama is running on your machine (e.g. run 'ollama serve' in your terminal)."
-            ),
-        }
-    except httpx.TimeoutException:
-        return {
-            "success": False,
-            "error": (
-                f"Local Ollama Timeout: Model '{model_name}' took longer than 180 seconds to respond. "
-                "The video transcript may be very long or your system resources may be constrained."
-            ),
-        }
-    except Exception as exc:
-        logger.warning("Unexpected Ollama error: %s", exc)
-        return {
-            "success": False,
-            "error": f"Local Ollama Unexpected Error: {str(exc)}",
-        }
-
-
-async def _stream_summary_with_ollama(
-    prompt: str,
-    model_name: str = "gemma4:latest",
-    images_b64: Optional[List[str]] = None,
-) -> AsyncIterator[Dict[str, Any]]:
-    """Stream tokens incrementally from local Ollama `/api/generate`."""
-    url = f"{OLLAMA_HOST.rstrip('/')}/api/generate"
-    payload: Dict[str, Any] = {"model": model_name, "prompt": prompt, "stream": True}
-    options = _compute_ollama_options(prompt, model_name)
-    if options:
-        payload["options"] = options
-    if images_b64:
-        payload["images"] = images_b64
-
-    client = get_llm_http_client()
-    full_chunks: List[str] = []
-
-    try:
-        async with client.stream("POST", url, json=payload, timeout=180.0) as res:
-            if res.status_code == 404:
-                yield {
-                    "type": "error",
-                    "error": (
-                        f"Local Model Not Found: Model '{model_name}' is not installed in Ollama. "
-                        f"Run 'ollama pull {model_name}' in your terminal to download it."
-                    ),
-                }
-                return
-
-            if res.status_code != 200 and images_b64:
-                # Retry non-vision fallback via batch generator
-                fallback = await generate_summary_with_ollama(
-                    prompt, model_name, images_b64=None
-                )
-                if fallback.get("success"):
-                    yield {"type": "chunk", "delta": fallback["summary"]}
-                    yield {
-                        "type": "done_llm",
-                        "summary": fallback["summary"],
-                        "model_used": fallback["model_used"],
-                    }
-                else:
-                    yield {"type": "error", "error": fallback.get("error", "Ollama error")}
-                return
-
-            if res.status_code != 200:
-                body = (await res.aread()).decode("utf-8", errors="replace")
-                yield {
-                    "type": "error",
-                    "error": f"Local Ollama Server Error (HTTP {res.status_code}): {body}",
-                }
-                return
-
-            async for line in res.aiter_lines():
-                if not line.strip():
-                    continue
-                try:
-                    chunk_obj = json.loads(line)
-                except Exception:
-                    continue
-                piece = chunk_obj.get("response", "")
-                if piece:
-                    full_chunks.append(piece)
-                    yield {"type": "chunk", "delta": piece}
-                if chunk_obj.get("done"):
-                    break
-
-        final_text = "".join(full_chunks).strip()
-        if final_text:
-            yield {
-                "type": "done_llm",
-                "summary": final_text,
-                "model_used": f"Ollama ({model_name})",
-            }
-        else:
-            yield {
-                "type": "error",
-                "error": (
-                    f"Local Ollama Model Error: Model '{model_name}' completed the request "
-                    "but returned an empty response."
-                ),
-            }
-    except httpx.ConnectError:
-        yield {
-            "type": "error",
-            "error": (
-                f"Local Ollama Connection Error: Could not connect to Ollama at {OLLAMA_HOST}. "
-                "Please verify that Ollama is running on your machine (e.g. run 'ollama serve' in your terminal)."
-            ),
-        }
-    except httpx.TimeoutException:
-        yield {
-            "type": "error",
-            "error": (
-                f"Local Ollama Timeout: Model '{model_name}' took longer than 180 seconds to respond."
-            ),
-        }
-    except Exception as exc:
-        logger.warning("Unexpected Ollama stream error: %s", exc)
-        yield {"type": "error", "error": f"Local Ollama Unexpected Error: {str(exc)}"}
 
 
 async def get_lemonade_models(
@@ -1519,7 +1249,7 @@ def _build_summary_prompt(
 async def generate_youtube_summary(
     video_metadata: Dict[str, Any],
     transcript_text: str,
-    model_choice: str = "gemma4",
+    model_choice: str = "lemonade",
     custom_context: Optional[str] = None,
     api_key_override: Optional[str] = None,
     thinking_level: str = "medium",
@@ -1528,7 +1258,7 @@ async def generate_youtube_summary(
     video_frames: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     """
-    Generate structured summary using local Ollama, local Lemonade Server,
+    Generate structured summary using local Lemonade Server
     or Gemini API with top-level try/except.
     Adapts output language to user selection ('fr', 'en', or 'bi') and supports Song/Lyrics mode
     as well as multimodal visual video keyframes when no captions or spoken audio are present.
@@ -1550,10 +1280,6 @@ async def generate_youtube_summary(
                 model_name,
                 images_b64=video_frames,
                 api_key_override=api_key_override,
-            )
-        elif "gemma" in model_name.lower() or "ollama" in model_choice.lower():
-            result = await generate_summary_with_ollama(
-                prompt, model_name, images_b64=video_frames
             )
         else:
             result = await generate_summary_with_gemini(
@@ -1584,7 +1310,7 @@ async def generate_youtube_summary(
 async def stream_youtube_summary(
     video_metadata: Dict[str, Any],
     transcript_text: str,
-    model_choice: str = "gemma4",
+    model_choice: str = "lemonade",
     custom_context: Optional[str] = None,
     api_key_override: Optional[str] = None,
     thinking_level: str = "medium",
@@ -1610,11 +1336,6 @@ async def stream_youtube_summary(
                 model_name,
                 images_b64=video_frames,
                 api_key_override=api_key_override,
-            ):
-                yield event
-        elif "gemma" in model_name.lower() or "ollama" in model_choice.lower():
-            async for event in _stream_summary_with_ollama(
-                prompt, model_name, images_b64=video_frames
             ):
                 yield event
         else:

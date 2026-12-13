@@ -330,7 +330,7 @@ def _extract_youtube_song_audio_transcript(
     2. Downloads a size/duration-bounded stream via yt-dlp into a temporary folder
        and runs faster-whisper (in song_mode or standard speech mode).
     3. If the video has no spoken speech or lyrics at all, extracts visual keyframes
-       so multimodal LLMs (Ollama Gemma 4 / Gemini) can visually read the video.
+       so multimodal LLMs (Lemonade Gemma 4 / Gemini) can visually read the video.
     """
     if not _VIDEO_ID_RE.fullmatch(video_id):
         return None

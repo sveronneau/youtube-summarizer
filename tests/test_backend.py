@@ -11,7 +11,6 @@ from PIL import Image
 from app.llm_service import (
     _build_interactions_input,
     _canonical_gemini4_model,
-    _compute_ollama_options,
     _fit_transcript_to_budget,
     _format_gemini_error,
     _is_gemini4_reasoning_model,
@@ -20,7 +19,6 @@ from app.llm_service import (
     _normalize_thinking_level,
     _strip_lemonade_prefix,
     get_lemonade_models,
-    get_ollama_models,
     resolve_model_name,
 )
 from app.transcription_service import (
@@ -68,17 +66,18 @@ def test_extract_video_id() -> None:
 
 
 def test_model_resolution() -> None:
-    """Verify model alias resolution for local Ollama and remote Gemini models."""
-    assert resolve_model_name("gemma4") == "gemma4:latest"
-    assert resolve_model_name("gemma4:12b") == "gemma4:12b"
-    assert resolve_model_name("gemma4:26b") == "gemma4:26b"
+    """Verify model alias resolution for local Lemonade Server and remote Gemini models."""
+    assert resolve_model_name("") == "lemonade:Gemma-4-E4B-it-GGUF"
+    assert resolve_model_name("gemma4") == "lemonade:Gemma-4-E4B-it-GGUF"
+    assert resolve_model_name("gemma") == "lemonade:Gemma-4-E4B-it-GGUF"
+    assert resolve_model_name("local") == "lemonade:Gemma-4-E4B-it-GGUF"
     assert resolve_model_name("lemonade") == "lemonade:Gemma-4-E4B-it-GGUF"
     assert resolve_model_name("lemonade-gemma4") == "lemonade:Gemma-4-E4B-it-GGUF"
     assert resolve_model_name("lemonade:Gemma-4-26B-A4B-it-GGUF") == "lemonade:Gemma-4-26B-A4B-it-GGUF"
     assert resolve_model_name("lemonade:user.Gemma-4-E4B-IT") == "lemonade:user.Gemma-4-E4B-IT"
     assert _is_lemonade_model("lemonade")
     assert _is_lemonade_model("lemonade:Gemma-4-E4B-it-GGUF")
-    assert not _is_lemonade_model("gemma4:latest")
+    assert not _is_lemonade_model("gemini-4-neon")
     assert _strip_lemonade_prefix("lemonade:Gemma-4-E4B-it-GGUF") == "Gemma-4-E4B-it-GGUF"
     assert _strip_lemonade_prefix("user.Gemma-4-E4B-IT") == "user.Gemma-4-E4B-IT"
     assert resolve_model_name("flash") == "gemini-3.8-flash"
@@ -125,16 +124,12 @@ def test_model_resolution() -> None:
 
 
 def test_context_budget_and_gemini_error_classification() -> None:
-    """Verify long transcript fitting, Ollama num_ctx scaling, and HTTP 400 vs Auth classification."""
+    """Verify long transcript fitting and HTTP 400 vs Auth classification."""
     long_text = "\n".join(f"Line {i}: conference content segment" for i in range(6000))
     fitted = _fit_transcript_to_budget(long_text, max_chars=4000)
     assert len(fitted) <= 4500
     assert "Line 0:" in fitted
     assert "Line 5999:" in fitted
-
-    assert _compute_ollama_options("short prompt", "gemma4:latest") is None
-    opts = _compute_ollama_options("x" * 30000, "gemma4:latest")
-    assert opts is not None and opts["num_ctx"] >= 10240
 
     # Non-auth HTTP 400 must NOT claim the API key is invalid
     req_err = _format_gemini_error(
@@ -193,7 +188,7 @@ def test_visual_video_frame_extraction() -> None:
 
 
 async def test_loaded_only_model_discovery() -> None:
-    """Verify Ollama (/api/ps) and Lemonade (/api/v1/health) return only currently loaded LLM models."""
+    """Verify Lemonade (/api/v1/health) returns only currently loaded LLM models."""
 
     class _FakeResp:
         def __init__(self, status_code: int, payload: dict) -> None:
@@ -215,18 +210,6 @@ async def test_loaded_only_model_discovery() -> None:
                     return _FakeResp(200, payload)
             return _FakeResp(404, {})
 
-    ollama_payload = {
-        "models": [
-            {
-                "name": "gemma4:12b",
-                "model": "gemma4:12b",
-                "size": 9 * 1024 ** 3,
-                "size_vram": 8 * 1024 ** 3,
-                "context_length": 32768,
-                "details": {"parameter_size": "11.9B", "family": "gemma"},
-            }
-        ]
-    }
     lemonade_payload = {
         "status": "ok",
         "all_models_loaded": [
@@ -246,14 +229,8 @@ async def test_loaded_only_model_discovery() -> None:
         ],
     }
 
-    fake_client = _FakeClient({"/api/ps": ollama_payload, "/api/v1/health": lemonade_payload})
+    fake_client = _FakeClient({"/api/v1/health": lemonade_payload})
     with patch("app.llm_service.get_llm_http_client", return_value=fake_client):
-        ol_res = await get_ollama_models()
-        assert ol_res["success"] is True and ol_res["loaded_only"] is True
-        assert ol_res["count"] == 1
-        assert ol_res["models"][0]["name"] == "gemma4:12b"
-        assert ol_res["models"][0]["loaded"] is True
-
         lem_res = await get_lemonade_models(api_key_override="lemonade-test-token")
         assert lem_res["success"] is True and lem_res["loaded_only"] is True
         assert lem_res["count"] == 1
@@ -271,7 +248,6 @@ async def test_loaded_only_model_discovery() -> None:
 
     fallback_client = _FakeClient(
         {
-            "/api/ps": {"models": []},
             "/api/v1/health": {"status": "ok", "all_models_loaded": [], "model_loaded": "Gemma-4-E4B-it-GGUF"},
         }
     )
@@ -281,15 +257,13 @@ async def test_loaded_only_model_discovery() -> None:
         assert lem_fb["models"][0]["name"] == "Gemma-4-E4B-it-GGUF"
 
     empty_client = _FakeClient(
-        {"/api/ps": {"models": []}, "/api/v1/health": {"status": "ok", "all_models_loaded": []}}
+        {"/api/v1/health": {"status": "ok", "all_models_loaded": []}}
     )
     with patch("app.llm_service.get_llm_http_client", return_value=empty_client):
-        ol_empty = await get_ollama_models()
-        assert ol_empty["success"] is True and ol_empty["count"] == 0
         lem_empty = await get_lemonade_models()
         assert lem_empty["success"] is True and lem_empty["count"] == 0
 
-    print("✅ Loaded-only model discovery tests (Ollama /api/ps & Lemonade /api/v1/health) passed.")
+    print("✅ Loaded-only model discovery tests (Lemonade /api/v1/health) passed.")
 
 
 async def test_youtube_metadata_and_transcript() -> None:
