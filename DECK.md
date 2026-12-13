@@ -233,7 +233,7 @@ Before you code, show me your plan.
 
 *Code dans Antigravity, modèle chez Google* / *Code in Antigravity, model at Google*
 
-**Pipeline :** `YouTube · clip.mp4 (URL ou fichier · URL or file)` → `Transcription (CC → Whisper → images)` → `Gemini API (Hydrogen · Neon · Argon · Carbon)` → `Résumé · Summary (Machine)`
+**Pipeline :** `YouTube · clip.mp4 (URL ou fichier · URL or file)` → `Transcription (CC → Whisper → images)` → `Gemini API (4 modèles · 4 models)` → `Résumé · Summary (Machine)`
 
 | Volet | Français | English |
 |---|---|---|
@@ -320,7 +320,7 @@ Rangées 1 et 2 remplies; rangées 3 à 5 grisées. / *Rows 1–2 filled in; row
 
 | Volet | Français | English |
 |---|---|---|
-| **EN BREF / THE PITCH** | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine. | Same app, Upload tab: `faster-whisper` transcribes the audio, Gemma 4 summarizes via Lemonade. Nothing leaves the machine. |
+| **EN BREF / THE PITCH** | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine. | Same app, Upload tab: `faster-whisper` transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine. |
 | **IDÉAL POUR / GREAT FOR** | La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche. | Privacy, zero cost per request, and the demo that still works when the Wi-Fi dies. |
 | **LE HIC / THE CATCH** | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (processeur Ryzen AI 9 HX 470). Comptez 16 Go de RAM, ~10 Go de disque. | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: this is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk. |
 
