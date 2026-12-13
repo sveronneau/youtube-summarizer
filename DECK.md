@@ -8,7 +8,6 @@
 > - **Version :** Release 22 (`2026-12-12 19:30`) — version *Story Arc* (question d'ouverture, tableau de pointage progressif, sondages / opening question, running scorecard, polls)
 > - **Code (Façons 2 & 3 / Ways 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23 / one diagram per way, under slides 9, 13, 16, 20 and 23
-> - **Annexe / Backup :** diapositives 30 à 32, cachées en mode présentation / slides 30–32, hidden in presenter mode
 
 ---
 
@@ -642,43 +641,3 @@ flowchart LR
 **Merci au GDG Ottawa! / Thanks, GDG Ottawa! ❄️**
 *Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Est du Canada · Eastern Canada)*
 
----
-
-## Slide 30 — ANNEXE. / BACKUP. *(cachée / hidden)*
-
-- **FR :** Pour les questions. Cachées en mode présentation.
-- **EN :** For Q&A. Hidden in presenter mode.
-
----
-
-## Slide 31 — Le codelab en 6 étapes / The codelab in 6 steps (`Ship@GDG`) *(cachée / hidden)*
-
-*Du projet vide à l'URL publique.* / *From empty project to public URL.*
-
-| # | Étape (FR) | Step (EN) | Commande / Fichier |
-|---|---|---|---|
-| **1** | **Préparer le projet** — Projet avec facturation, puis 4 API : Agent Platform, Cloud Run, Cloud Build, Resource Manager. | **Set up the project** — A project with billing, then 4 APIs: Agent Platform, Cloud Run, Cloud Build, Resource Manager. | `gcloud services enable …` |
-| **2** | **Échafauder l'app** — Cloud Shell Editor → Cloud Code → Nouvelle application → gabarit Python Flask. | **Scaffold the app** — Cloud Shell Editor → Cloud Code → New Application → Python Flask template. | `amazing-gemini-app/` |
-| **3** | **Le front-end** — Un seul formulaire : lien YouTube, choix du modèle, prompt additionnel, bouton. | **The front-end** — One form: YouTube link, model picker, extra prompt, and a button. | `templates/index.html` |
-| **4** | **Le back-end** — Client `google-genai` sur Agent Platform. L'URL YouTube devient une `Part` vidéo pour Gemini. | **The back-end** — `google-genai` client on Agent Platform. The YouTube URL becomes a video `Part` for Gemini. | `app.py` · `/summarize` |
-| **5** | **Déployer** — Une commande. Cloud Build bâtit le conteneur (sans Dockerfile), Cloud Run donne l'URL. | **Deploy** — One command. Cloud Build builds the container (no Dockerfile), Cloud Run hands you a URL. | `gcloud run deploy --source .` |
-| **6** | **Défi + ménage** — Bonus : téléverser une vidéo locale au lieu d'un lien. Puis on supprime tout. | **Challenge + cleanup** — Bonus: upload a local video instead of a link. Then delete everything. | `gcloud run services delete …` |
-
-> **FR :** Tout le code est dans le codelab. Aujourd'hui, on part de la version terminée : Façon 1.
-> **EN :** All the code is in the codelab. Today, we start from the finished version: Way 1.
-
----
-
-## Slide 32 — Sous le capot / Under the hood *(cachée / hidden)*
-
-*Ce qui roule dans chaque façon.* / *What runs in each way.*
-
-| # | Approche / Way | Interface · UI | App | Entrée · Input | Modèle · Model | Appel · Call | Hébergé · Hosted |
-|---|---|---|---|---|---|---|---|
-| **1** | Google Cloud | Formulaire · Form | Flask | URL YouTube | `gemini-4-hydrogen` | `google-genai` | Cloud Run |
-| **2** | Antigravity + API | HTML + JS | FastAPI | CC → Whisper → images | Hydrogen · Neon · Argon · Carbon | `google-genai` | `localhost:8000` |
-| **3** | Antigravity + Gemma 4 | HTML + JS | FastAPI | MP4 → Whisper | `gemma4` | Lemonade | Machine |
-| **4** | AI Studio | Générée · Generated | Généré · Generated | URL YouTube | `gemini-4-hydrogen` | Gemini API | Cloud Run |
-| **5** | Gemini Notebook | `notebook.google` | — | Source YouTube | Gemini | — | SaaS Google |
-
-- **Code des façons 2 et 3 / Code for ways 2 and 3 :** <https://github.com/sveronneau/youtube-summarizer>
