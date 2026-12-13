@@ -7,7 +7,7 @@
 > - **Format / Format :** Show & Tell · Follow-Along Session / Démo à suivre en direct
 > - **Audience / Public cible :** Builders / Bâtisseurs
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 27 (`2026-12-13 09:05`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
+> - **Version :** Release 28 (`2026-12-13 16:15`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -22,7 +22,7 @@
 - **Format · Audience / Public cible :** Show & Tell · Follow-Along (Builders) / Démo à suivre en direct (Bâtisseurs)
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 27 (`2026-12-13 09:05`)
+- **Version :** Release 28 (`2026-12-13 16:15`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
