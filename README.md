@@ -160,6 +160,7 @@ By default the server listens on `0.0.0.0`, so devices on your local network can
 .venv/bin/python -m tests.test_backend
 .venv/bin/python -m tests.test_errors
 .venv/bin/python -m tests.test_api_endpoints
+.venv/bin/python -m tests.test_deck_sync
 ```
 
 **Windows (PowerShell):**
@@ -167,4 +168,5 @@ By default the server listens on `0.0.0.0`, so devices on your local network can
 .\.venv\Scripts\python.exe -X utf8 -m tests.test_backend
 .\.venv\Scripts\python.exe -X utf8 -m tests.test_errors
 .\.venv\Scripts\python.exe -X utf8 -m tests.test_api_endpoints
+.\.venv\Scripts\python.exe -X utf8 -m tests.test_deck_sync
 ```
