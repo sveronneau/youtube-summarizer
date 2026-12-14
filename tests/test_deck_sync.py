@@ -239,6 +239,24 @@ class DeckSyncRegressionTests(unittest.TestCase):
         github_url = "https://github.com/sveronneau/youtube-summarizer"
         gdg_url = "https://gdg.community.dev/gdg-montreal/"
 
+        # deck-site Slide 8 (inline 3 edits, no ../README.md link)
+        s08_match = re.search(
+            r'<section\b[^>]*\bid="s08"[^>]*>(.*?)</section>',
+            self.index_html,
+            flags=re.DOTALL,
+        )
+        self.assertIsNotNone(s08_match, "Missing Slide 8 (#s08) in deck-site/index.html")
+        s08_html = s08_match.group(1)
+        self.assertNotIn("../README.md", s08_html)
+        for token in (
+            "REPLACE_WITH_YOUR_PROJECT_ID",
+            "us-central1",
+            'id="s08-newloc"',
+            "gemini-2.0-flash-001",
+            'id="s08-newmodel"',
+        ):
+            self.assertIn(token, s08_html)
+
         # deck-site Slide 27
         s27_match = re.search(
             r'<section\b[^>]*\bid="s27"[^>]*>(.*?)</section>',

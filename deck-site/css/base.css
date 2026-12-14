@@ -376,7 +376,8 @@ html[data-lang="both"] .site-footer span[lang="fr"]::before { content: none !imp
 
 /* ---------- Presenter mode ---------- */
 .presenter-hud {
-  position: fixed; inset-block-end: var(--space-3); inset-inline-start: 50%; translate: -50% 0; z-index: 60;
+  position: fixed; inset-block-start: max(var(--space-3), env(safe-area-inset-top)); inset-inline-start: 50%; translate: -50% 0; z-index: 60;
+  max-inline-size: calc(100vw - 1.5rem);
   display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
   border-radius: 999px; background: rgb(30 30 30 / 0.9); color: #E8EAED; color-scheme: dark;
   font-family: var(--font-mono); font-size: var(--step--1); font-variant-numeric: tabular-nums;
@@ -412,10 +413,10 @@ html.is-presenting main > .slide:not(.is-current) { display: none; }
 html.is-presenting main > .slide.is-current {
   block-size: 100dvh; min-block-size: 0; border: 0;
   overflow-y: auto; overscroll-behavior: contain;
-  /* reserve room for the HUD (≈2.5rem tall + 0.75rem offset) so the end of long slides is never covered */
+  /* reserve room for the top-center HUD (≈2.5rem tall + 0.75rem offset) so top slide content is never covered */
   --hud-space: 4.5rem;
-  padding-block-end: calc(var(--pad) + var(--hud-space));
-  scroll-padding-block-end: var(--hud-space);
+  padding-block-start: calc(var(--pad) + var(--hud-space));
+  scroll-padding-block-start: var(--hud-space);
   view-transition-name: slide;
 }
 
