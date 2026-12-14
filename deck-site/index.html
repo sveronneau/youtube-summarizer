@@ -63,7 +63,7 @@
   <ol class="rail__list" data-rail></ol>
 </nav>
 <div class="presenter-hud" data-presenter-hud hidden>
-  <span class="presenter-hud__count" data-hud-count>1 / 28</span>
+  <span class="presenter-hud__count" data-hud-count>1 / 27</span>
   <span class="presenter-hud__timer" data-hud-timer title="Elapsed / Écoulé">0:00</span>
   <span class="presenter-hud__plan" data-hud-plan>plan 0:00</span>
   <span class="presenter-hud__delta" data-hud-delta>±0:00</span>
@@ -685,22 +685,59 @@
       </ul>
     </div>
 
-    <!-- Change one line -->
+    <!-- Three edits needed for the codelab to work -->
     <aside class="w12-diff" aria-labelledby="s08-diff-title">
       <p class="w12-diff__title" id="s08-diff-title">
         <span aria-hidden="true">⚠️</span>
-        <span lang="en">Change one line</span>
-        <span lang="fr">Changez une ligne</span>
+        <span lang="en">Three edits needed for the codelab to work</span>
+        <span lang="fr">Trois ajustements requis pour que le codelab fonctionne</span>
       </p>
-      <div class="code-block w12-diff__code">
-        <pre><code><del class="w12-del"><span aria-hidden="true">- </span>gemini-2.0-flash-001</del>
+      <ol class="w12-diffs" role="list">
+        <li class="card w12-diff-item">
+          <div class="w12-diff__item-head">
+            <span class="w12-diff__num" aria-hidden="true">1</span>
+            <code class="w12-diff__file">app.py</code>
+          </div>
+          <div class="code-block w12-diff__code">
+            <pre><code><del class="w12-del"><span aria-hidden="true">- </span>PROJECT_ID = "REPLACE_WITH_YOUR_PROJECT_ID"</del>
+<ins class="w12-add"><span aria-hidden="true">+ </span>PROJECT_ID = "&lt;your-gcp-project-id&gt;"</ins></code></pre>
+          </div>
+          <p class="w12-diff__why">
+            <span lang="en">Your own Google Cloud project ID (expected, easy to miss).</span>
+            <span lang="fr">Votre propre ID de projet Google Cloud (attendu, facile à oublier).</span>
+          </p>
+        </li>
+        <li class="card w12-diff-item">
+          <div class="w12-diff__item-head">
+            <span class="w12-diff__num" aria-hidden="true">2</span>
+            <code class="w12-diff__file">app.py</code>
+          </div>
+          <div class="code-block w12-diff__code w12-diff__code--copy">
+            <pre><code><del class="w12-del"><span aria-hidden="true">- </span>location="us-central1"</del>
+<ins class="w12-add"><span aria-hidden="true">+ </span>location="<span id="s08-newloc">global</span>"</ins></code></pre>
+            <button type="button" class="copy-btn" data-copy-target="s08-newloc"></button>
+          </div>
+          <p class="w12-diff__why">
+            <span lang="en">Not in the codelab — model API location, not your Cloud Run region.</span>
+            <span lang="fr">Absent du codelab — région d’appel du modèle, pas votre région Cloud Run.</span>
+          </p>
+        </li>
+        <li class="card w12-diff-item">
+          <div class="w12-diff__item-head">
+            <span class="w12-diff__num" aria-hidden="true">3</span>
+            <code class="w12-diff__file">templates/index.html</code>
+          </div>
+          <div class="code-block w12-diff__code w12-diff__code--copy">
+            <pre><code><del class="w12-del"><span aria-hidden="true">- </span>gemini-2.0-flash-001</del>
 <ins class="w12-add"><span aria-hidden="true">+ </span><span id="s08-newmodel">gemini-4-hydrogen</span></ins></code></pre>
-        <button type="button" class="copy-btn" data-copy-target="s08-newmodel"></button>
-      </div>
-      <p class="w12-diff__note">
-        <span lang="en">See the <a href="../README.md#way-1--all-in-on-google-cloud-the-codelab-finished">README</a> for all 3 required edits.</span>
-        <span lang="fr">Voir aussi le <a href="../README.md#way-1--all-in-on-google-cloud-the-codelab-finished">README</a> pour les 3 ajustements complets.</span>
-      </p>
+            <button type="button" class="copy-btn" data-copy-target="s08-newmodel"></button>
+          </div>
+          <p class="w12-diff__why">
+            <span lang="en">Not in the codelab — replaces the retired Gemini 2.0 Flash model.</span>
+            <span lang="fr">Absent du codelab — remplace le modèle retiré Gemini 2.0 Flash.</span>
+          </p>
+        </li>
+      </ol>
       <p class="w12-diff__link">
         <a href="https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer" rel="noopener noreferrer">
           <span lang="en">Codelab: build-youtube-summarizer</span>
@@ -2077,9 +2114,6 @@
       <li class="res res--yellow"><span class="res__icon" aria-hidden="true">🍋</span><span class="res__name">Gemma 4 · Lemonade</span><a href="https://lemonade-server.ai/models.html">lemonade-server.ai/models.html</a></li>
       <li class="res res--green"><span class="res__icon" aria-hidden="true">✨</span><span class="res__name">AI Studio</span><a href="https://aistudio.google.com">aistudio.google.com</a></li>
       <li class="res res--blue"><span class="res__icon" aria-hidden="true">📓</span><span class="res__name">Gemini Notebook</span><a href="https://notebook.google">notebook.google</a></li>
-      <li class="res res--neutral"><span class="res__icon" aria-hidden="true">🐙</span><span class="res__name">Code · GitHub</span><a href="https://github.com/sveronneau/youtube-summarizer" rel="noopener noreferrer">github.com/sveronneau/youtube-summarizer</a></li>
-      <li class="res res--blue"><span class="res__icon" aria-hidden="true">🔗</span><span class="res__name">LinkedIn</span><a href="https://www.linkedin.com/in/stacyveronneau/" rel="noopener noreferrer">linkedin.com/in/stacyveronneau</a></li>
-      <li class="res res--green"><span class="res__icon" aria-hidden="true">🤝</span><span class="res__name">GDG Montréal</span><a href="https://gdg.community.dev/gdg-montreal/" rel="noopener noreferrer">gdg.community.dev/gdg-montreal</a></li>
     </ul>
 
     <div class="thanks-qrs">
