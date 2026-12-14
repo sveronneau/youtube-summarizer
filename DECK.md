@@ -124,8 +124,11 @@
 | **A live URL at the end** — On Cloud Run, ready to share with colleagues | **Une URL en ligne à la fin** — Sur Cloud Run, à partager avec vos collègues |
 
 - **Codelab :** <https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer>
-- **Visual / Visuel :** `YouTube` icon (`logo-youtube.png`) in app title · QR code (English codelab / codelab en anglais)
-- ⚠️ **Change one line / Changez une ligne :** `gemini-2.0-flash-001` → `gemini-4-hydrogen` *(see [README.md](./README.md#way-1--all-in-on-google-cloud-the-codelab-finished) for all 3 required edits / voir aussi le README pour les 3 ajustements complets).*
+- **Visual / Visuel :** `YouTube` icon (`logo-youtube.png`) in app title · QR codes (English & French codelabs / codelabs en anglais et en français)
+- ⚠️ **Three edits needed for the codelab to work / Trois ajustements requis pour que le codelab fonctionne** *(Google Slides highlights #3; `deck-site` & `README.md` show all 3)*:
+  1. `app.py`: `PROJECT_ID = "REPLACE_WITH_YOUR_PROJECT_ID"` → your own Google Cloud project ID *(expected, easy to miss)*
+  2. `app.py`: `location="us-central1"` → `location="global"` *(model API location, not your Cloud Run region)*
+  3. `templates/index.html`: `gemini-2.0-flash-001` → `gemini-4-hydrogen` *(replaces retired Gemini 2.0 Flash)*
 
 ---
 
@@ -641,4 +644,4 @@ flowchart LR
 - **Codes QR (FR) :** La diapositive 27 de Google Slides et `deck-site/` affichent tous deux les trois codes QR : **LinkedIn** (`deck-site/img/qr-linkedin.png`), **GitHub** (`deck-site/img/qr-github.png`) et **GDG Montréal** (`deck-site/img/qr-gdg-montreal.png`) avec les liens ressources.
 
 **Thanks, GDG Ottawa! / Merci au GDG Ottawa! ❄️**
-*Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Eastern Canada · Est du Canada)*
+*Stacy Véronneau — TELUS Digital · GDE (Cloud) · President & Org., GDG Montréal · Mentor GDG (Eastern Canada · Est du Canada)*

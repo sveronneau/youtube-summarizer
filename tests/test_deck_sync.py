@@ -78,6 +78,7 @@ class DeckSyncRegressionTests(unittest.TestCase):
         targets = [DECK_MD, README_MD, *_iter_deck_site_text_files()]
         forbidden_patterns = [
             ("GDG Cloud Montréal / Montreal", re.compile(r"GDG\s+Cloud\s+Montr[eé]al", re.IGNORECASE)),
+            ("Duplicate GDG Montréal role", re.compile(r"Org\.,\s*GDG\s+Montr[eé]al.*President,\s*GDG\s+Montr[eé]al", re.IGNORECASE)),
             ("Release 28", re.compile(r"Release\s+28\b")),
             ("Workshop", re.compile(r"\bWorkshop\b", re.IGNORECASE)),
             ("Atelier", re.compile(r"\bAtelier\b", re.IGNORECASE)),
@@ -271,6 +272,7 @@ class DeckSyncRegressionTests(unittest.TestCase):
         self.assertIn("img/qr-linkedin.png", s27_html)
         self.assertIn("img/qr-github.png", s27_html)
         self.assertIn("img/qr-gdg-montreal.png", s27_html)
+        self.assertIn("President &amp; Org., GDG Montréal", s27_html)
 
         # DECK.md Slide 27
         deck_s27_match = re.search(r"## Slide 27 —.*", self.deck_md, flags=re.DOTALL)
@@ -282,6 +284,7 @@ class DeckSyncRegressionTests(unittest.TestCase):
         self.assertIn("qr-linkedin.png", deck_s27)
         self.assertIn("qr-github.png", deck_s27)
         self.assertIn("qr-gdg-montreal.png", deck_s27)
+        self.assertIn("President & Org., GDG Montréal", deck_s27)
 
 
 if __name__ == "__main__":
