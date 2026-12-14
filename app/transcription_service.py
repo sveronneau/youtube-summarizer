@@ -4,8 +4,15 @@ import base64
 import io
 import logging
 import os
+import tempfile
 import threading
+import time
 from typing import Any, Dict, List, Optional
+import wave
+
+import httpx
+
+from app.llm_service import _lemonade_api_base, _lemonade_headers
 
 logger = logging.getLogger(__name__)
 
@@ -160,11 +167,316 @@ def _extract_segments(
     return text_parts, formatted_segments
 
 
+_NON_ASR_TYPES = frozenset(
+    {
+        "llm",
+        "vision",
+        "embedding",
+        "embeddings",
+        "reranking",
+        "tts",
+        "image",
+        "classification",
+    }
+)
+_ASR_TYPES = frozenset({"transcription", "asr", "audio"})
+_WHISPER_SIZE_RANK = (
+    "large-v3-turbo",
+    "v3-turbo",
+    "large-v3",
+    "large",
+    "medium",
+    "small",
+    "base",
+    "tiny",
+)
+
+
+def _asr_candidate_sort_key(item: Dict[str, str]) -> tuple[int, int, str]:
+    """Rank loaded Lemonade ASR models so FLM NPU Whisper beats Turbo Whisper."""
+    name_low = item["model_name"].lower()
+    recipe_low = item["recipe"].lower()
+    device_low = item["device"].lower()
+
+    if name_low == "whisper-v3-turbo-flm" or (
+        recipe_low == "flm" and ("npu" in device_low or "turbo" in name_low)
+    ):
+        tier = 0
+    elif name_low == "whisper-large-v3-turbo":
+        tier = 1
+    elif recipe_low == "flm" or "npu" in device_low:
+        tier = 2
+    elif "whisper" in name_low or recipe_low == "whispercpp":
+        tier = 3
+    else:
+        tier = 4
+
+    size_rank = len(_WHISPER_SIZE_RANK)
+    for idx, tok in enumerate(_WHISPER_SIZE_RANK):
+        if tok in name_low:
+            size_rank = idx
+            break
+
+    return (tier, size_rank, name_low)
+
+
+def detect_loaded_lemonade_asr_model() -> Optional[Dict[str, str]]:
+    """
+    Query Lemonade Server `/api/v1/health` and pick the best currently loaded
+    ASR/transcription model, preferring `whisper-v3-turbo-FLM` (NPU) first,
+    then `Whisper-Large-v3-Turbo`. Returns None if disabled or none loaded.
+    """
+    if os.getenv("LEMONADE_ASR_ENABLED", "1").strip().lower() in (
+        "0",
+        "false",
+        "no",
+        "off",
+    ):
+        return None
+
+    url = f"{_lemonade_api_base()}/health"
+    headers = _lemonade_headers()
+    try:
+        with httpx.Client(timeout=2.0) as client:
+            res = client.get(url, headers=headers)
+        if res.status_code != 200:
+            return None
+        data = res.json()
+    except Exception as exc:
+        logger.debug("Lemonade ASR health probe skipped: %s", exc)
+        return None
+
+    raw_loaded = data.get("all_models_loaded")
+    if not isinstance(raw_loaded, list) or len(raw_loaded) == 0:
+        fallback_name = str(data.get("model_loaded") or "").strip()
+        raw_loaded = (
+            [{"model_name": fallback_name, "type": "transcription"}]
+            if fallback_name and "whisper" in fallback_name.lower()
+            else []
+        )
+
+    candidates: List[Dict[str, str]] = []
+    for entry in raw_loaded:
+        if not isinstance(entry, dict):
+            continue
+        name = str(
+            entry.get("model_name") or entry.get("id") or entry.get("name") or ""
+        ).strip()
+        if not name:
+            continue
+        model_type = str(entry.get("type") or "").strip().lower()
+        if model_type in _NON_ASR_TYPES:
+            continue
+        if model_type in _ASR_TYPES or (not model_type and "whisper" in name.lower()):
+            candidates.append(
+                {
+                    "model_name": name,
+                    "recipe": str(entry.get("recipe") or "").strip(),
+                    "device": str(entry.get("device") or "").strip(),
+                }
+            )
+
+    if not candidates:
+        return None
+    candidates.sort(key=_asr_candidate_sort_key)
+    return candidates[0]
+
+
+def _extract_wav_16k_mono(file_path: str, wav_path: str) -> bool:
+    """Decode and resample an audio stream via PyAV to a 16 kHz mono 16-bit PCM WAV file."""
+    _ensure_pyav_compat()
+    bytes_written = 0
+    try:
+        import av
+
+        with av.open(file_path, mode="r") as container:
+            if not container.streams.audio:
+                return False
+            audio_stream = container.streams.audio[0]
+            resampler = av.AudioResampler(format="s16", layout="mono", rate=16000)
+
+            with wave.open(wav_path, "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(16000)
+
+                for frame in container.decode(audio_stream):
+                    for out_frame in resampler.resample(frame):
+                        pcm = bytes(out_frame.planes[0])[: out_frame.samples * 2]
+                        if pcm:
+                            wf.writeframes(pcm)
+                            bytes_written += len(pcm)
+
+                for out_frame in resampler.resample(None):
+                    pcm = bytes(out_frame.planes[0])[: out_frame.samples * 2]
+                    if pcm:
+                        wf.writeframes(pcm)
+                        bytes_written += len(pcm)
+        return bytes_written > 0
+    except Exception as exc:
+        logger.warning("Could not extract 16 kHz mono WAV from %s: %s", file_path, exc)
+        return False
+
+
+def _format_lemonade_asr_result(
+    payload: Any,
+    asr_info: Dict[str, str],
+    song_mode: bool,
+) -> Optional[Dict[str, Any]]:
+    """Normalize a Lemonade `/audio/transcriptions` response into the shared transcript dict."""
+    if isinstance(payload, str):
+        raw_text = payload.strip()
+        raw_segments: List[Dict[str, Any]] = []
+        lang_code = "en"
+        duration = 0
+    elif isinstance(payload, dict):
+        raw_text = str(payload.get("text") or "").strip()
+        raw_segments = (
+            payload.get("segments")
+            if isinstance(payload.get("segments"), list)
+            else []
+        )
+        lang_code = str(payload.get("language") or "en").strip() or "en"
+        duration = payload.get("duration") or 0
+    else:
+        return None
+
+    text_parts: List[str] = []
+    formatted_segments: List[Dict[str, Any]] = []
+
+    for seg in raw_segments:
+        if not isinstance(seg, dict):
+            continue
+        seg_text = str(seg.get("text") or "").strip()
+        if not seg_text:
+            continue
+        start_sec = max(0, int(float(seg.get("start") or 0)))
+        timestamp = f"{start_sec // 60:02d}:{start_sec % 60:02d}"
+        text_parts.append(seg_text)
+        formatted_segments.append(
+            {"timestamp": timestamp, "seconds": start_sec, "text": seg_text}
+        )
+
+    if not text_parts and raw_text:
+        for line in raw_text.splitlines():
+            clean = line.strip()
+            if clean:
+                text_parts.append(clean)
+                formatted_segments.append(
+                    {"timestamp": "00:00", "seconds": 0, "text": clean}
+                )
+
+    full_text = "\n".join(text_parts).strip()
+    if not full_text:
+        return None
+
+    model_name = asr_info["model_name"]
+    recipe_low = asr_info.get("recipe", "").lower()
+    device_low = asr_info.get("device", "").lower()
+    is_npu = recipe_low == "flm" or "npu" in device_low
+
+    badge_parts = [model_name]
+    if is_npu:
+        badge_parts.append("NPU")
+    if song_mode:
+        badge_parts.append("🎵 Song")
+    lang_name = f"{lang_code.upper()} (🍋 {' · '.join(badge_parts)})"
+
+    return {
+        "success": True,
+        "reason": "ok",
+        "has_audio_stream": True,
+        "transcript_text": full_text,
+        "formatted_segments": formatted_segments,
+        "language_code": lang_code,
+        "language_name": lang_name,
+        "duration": duration,
+        "segment_count": len(formatted_segments),
+        "pass_used": 1,
+        "backend": "lemonade",
+        "asr_model": model_name,
+    }
+
+
+def _transcribe_with_lemonade_asr(
+    file_path: str,
+    asr_info: Dict[str, str],
+    song_mode: bool = False,
+) -> Optional[Dict[str, Any]]:
+    """Extract 16 kHz mono WAV and transcribe via Lemonade Server `/api/v1/audio/transcriptions`."""
+    model_name = asr_info["model_name"]
+    t0 = time.monotonic()
+    url = f"{_lemonade_api_base()}/audio/transcriptions"
+    headers = _lemonade_headers()
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="lemonade_asr_") as tmp_dir:
+            wav_path = os.path.join(tmp_dir, "audio.wav")
+            if not _extract_wav_16k_mono(file_path, wav_path):
+                return None
+
+            res: Optional[httpx.Response] = None
+            with httpx.Client(timeout=180.0) as client:
+                for fmt in ("verbose_json", "json"):
+                    with open(wav_path, "rb") as audio_fh:
+                        res = client.post(
+                            url,
+                            headers=headers,
+                            data={"model": model_name, "response_format": fmt},
+                            files={"file": ("audio.wav", audio_fh, "audio/wav")},
+                        )
+                    if res.status_code not in (400, 422):
+                        break
+
+            if res is None or res.status_code != 200:
+                status = res.status_code if res is not None else "none"
+                logger.warning(
+                    "Lemonade ASR '%s' returned HTTP %s; falling back to faster-whisper.",
+                    model_name,
+                    status,
+                )
+                return None
+
+            try:
+                parsed: Any = res.json()
+            except ValueError:
+                parsed = res.text
+
+            result = _format_lemonade_asr_result(parsed, asr_info, song_mode)
+            if not result:
+                logger.info(
+                    "Lemonade ASR '%s' returned empty text; falling back to faster-whisper.",
+                    model_name,
+                )
+                return None
+
+            elapsed = time.monotonic() - t0
+            logger.info(
+                "Transcribed %s via Lemonade ASR '%s' (%s/%s) in %.2fs (%d segments).",
+                os.path.basename(file_path),
+                model_name,
+                asr_info.get("recipe") or "auto",
+                asr_info.get("device") or "auto",
+                elapsed,
+                result["segment_count"],
+            )
+            return result
+    except Exception as exc:
+        logger.warning(
+            "Lemonade ASR '%s' failed (%s); falling back to faster-whisper.",
+            model_name,
+            exc,
+        )
+        return None
+
+
 def transcribe_local_video(
     file_path: str, song_mode: bool = False
 ) -> Dict[str, Any]:
     """
-    Transcribe a local video or audio file using faster-whisper.
+    Transcribe a local video or audio file. Prefers an already-loaded Lemonade
+    Server ASR model (`whisper-v3-turbo-FLM` on NPU, then `Whisper-Large-v3-Turbo`),
+    and falls back seamlessly to local `faster-whisper` when none is loaded or on error.
     When song_mode=True, uses music-tuned vocal detection (low VAD threshold=0.25,
     chorus anti-repetition penalty, no_repeat_ngram_size=3) and falls back to
     unfiltered audio if needed.
@@ -185,6 +497,14 @@ def transcribe_local_video(
         }
 
     with _transcription_semaphore:
+        lemonade_asr = detect_loaded_lemonade_asr_model()
+        if lemonade_asr is not None:
+            lemonade_res = _transcribe_with_lemonade_asr(
+                file_path, lemonade_asr, song_mode=song_mode
+            )
+            if lemonade_res is not None:
+                return lemonade_res
+
         try:
             model = get_whisper_model()
 

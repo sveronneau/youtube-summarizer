@@ -1,4 +1,4 @@
-"""Stdlib-only black-box regression tests for Release 29 deck synchronization and deck-site invariants."""
+"""Stdlib-only black-box regression tests for Release 30 deck synchronization and deck-site invariants."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -63,7 +63,7 @@ def _extract_figure_svg(html_text: str, figure_id: str) -> str:
 
 
 class DeckSyncRegressionTests(unittest.TestCase):
-    """Black-box acceptance & regression suite for Release 29 talk artifacts."""
+    """Black-box acceptance & regression suite for Release 30 talk artifacts."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -74,12 +74,13 @@ class DeckSyncRegressionTests(unittest.TestCase):
         cls.collector.feed(cls.index_html)
 
     def test_forbidden_strings_and_paths_absent(self) -> None:
-        """Verify zero stale merger names, Release 28, Workshop/Atelier, Slide 26 wizard text, or local paths."""
+        """Verify zero stale merger names, Release 28/29, Workshop/Atelier, Slide 26 wizard text, or local paths."""
         targets = [DECK_MD, README_MD, *_iter_deck_site_text_files()]
         forbidden_patterns = [
             ("GDG Cloud Montréal / Montreal", re.compile(r"GDG\s+Cloud\s+Montr[eé]al", re.IGNORECASE)),
             ("Duplicate GDG Montréal role", re.compile(r"Org\.,\s*GDG\s+Montr[eé]al.*President,\s*GDG\s+Montr[eé]al", re.IGNORECASE)),
             ("Release 28", re.compile(r"Release\s+28\b")),
+            ("Release 29", re.compile(r"Release\s+29\b")),
             ("Workshop", re.compile(r"\bWorkshop\b", re.IGNORECASE)),
             ("Atelier", re.compile(r"\bAtelier\b", re.IGNORECASE)),
             ("Your turn: three questions, one way", re.compile(r"Your turn:\s*three questions,\s*one way", re.IGNORECASE)),
@@ -99,30 +100,40 @@ class DeckSyncRegressionTests(unittest.TestCase):
 
         self.assertEqual(hits, [], f"Forbidden terms/paths found:\n" + "\n".join(hits))
 
-    def test_release_29_synchronized(self) -> None:
-        """Verify Release 29 (and timestamp 2026-12-14 08:30 where applicable) across all active artifacts."""
-        expected_ts = "2026-12-14 08:30"
+    def test_release_30_synchronized(self) -> None:
+        """Verify Release 30 (and timestamp 2026-12-14 15:30) plus whisper-v3-turbo-FLM across active artifacts."""
+        expected_ts = "2026-12-14 15:30"
 
-        self.assertIn("Release 29", self.deck_md)
+        self.assertIn("Release 30", self.deck_md)
         self.assertIn(expected_ts, self.deck_md)
+        self.assertIn("whisper-v3-turbo-FLM", self.deck_md)
 
-        self.assertIn("Release 29", self.readme_md)
+        self.assertIn("Release 30", self.readme_md)
+        self.assertIn("whisper-v3-turbo-FLM", self.readme_md)
 
         title_html = (DECK_SITE / "src" / "sections" / "01-title.html").read_text(encoding="utf-8")
-        self.assertIn("Release 29", title_html)
+        self.assertIn("Release 30", title_html)
         self.assertIn(expected_ts, title_html)
 
         foot_html = (DECK_SITE / "src" / "_foot.html").read_text(encoding="utf-8")
-        self.assertEqual(foot_html.count("Release 29"), 2, "Expected Release 29 in both EN and FR footer spans")
+        self.assertEqual(foot_html.count("Release 30"), 2, "Expected Release 30 in both EN and FR footer spans")
 
         deck_site_readme = (DECK_SITE / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Release 29", deck_site_readme)
+        self.assertIn("Release 30", deck_site_readme)
 
         deck_site_contract = (DECK_SITE / "CONTRACT.md").read_text(encoding="utf-8")
-        self.assertIn("Release 29", deck_site_contract)
+        self.assertIn("Release 30", deck_site_contract)
 
-        self.assertIn("Release 29", self.index_html)
+        self.assertIn("Release 30", self.index_html)
         self.assertIn(expected_ts, self.index_html)
+
+        s16_match = re.search(
+            r'<section\b[^>]*\bid="s16"[^>]*>(.*?)</section>',
+            self.index_html,
+            flags=re.DOTALL,
+        )
+        self.assertIsNotNone(s16_match, "Missing Slide 16 (#s16) in deck-site/index.html")
+        self.assertIn("whisper-v3-turbo-FLM", s16_match.group(1))
 
     def test_images_and_strict_zero_network_csp(self) -> None:
         """Verify all <img> tags resolve locally with explicit dimensions/alt, and strict zero-network CSP."""

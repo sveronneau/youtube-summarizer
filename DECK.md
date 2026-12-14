@@ -7,7 +7,7 @@
 > - **Format / Format :** Show & Tell · Follow-Along Session / Démo à suivre en direct
 > - **Audience / Public cible :** Builders / Bâtisseurs
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 29 (`2026-12-14 08:30`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
+> - **Version :** Release 30 (`2026-12-14 15:30`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -22,7 +22,7 @@
 - **Format · Audience / Public cible :** Show & Tell · Follow-Along (Builders) / Démo à suivre en direct (Bâtisseurs)
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 29 (`2026-12-14 08:30`)
+- **Version :** Release 30 (`2026-12-14 15:30`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -219,7 +219,7 @@ Running scorecard: only row 1 is filled in; rows 2–5 are grayed out. The full 
 ```text
 Build a local Python web app (FastAPI) that summarizes a video.
 
-1. Two inputs: a YouTube link (fetch the captions) OR an MP4 file (transcribe the audio on this machine with faster-whisper).
+1. Two inputs: YouTube link (captions) OR MP4 file (whisper-v3-turbo-FLM on NPU, or faster-whisper).
 2. Pick the model: Gemini 4 (Hydrogen, Neon, Argon or Carbon) OR Gemma 4 running locally through Lemonade.
 3. Output: executive summary, key points, plus an optional "context" field.
 4. A button to view the transcript sent to the model.
@@ -233,7 +233,7 @@ Before you code, show me your plan.
 ```text
 Bâtis une app web locale en Python (FastAPI) qui résume une vidéo.
 
-1. Deux entrées : un lien YouTube (récupère les sous-titres) OU un fichier MP4 (transcris l'audio sur la machine avec faster-whisper).
+1. Deux entrées : lien YouTube (sous-titres) OU fichier MP4 (whisper-v3-turbo-FLM sur NPU, ou faster-whisper).
 2. Modèle au choix : Gemini 4 (Hydrogen, Neon, Argon ou Carbon) OU Gemma 4 en local via Lemonade.
 3. Sortie : sommaire exécutif, points clés, plus un champ « contexte » optionnel.
 4. Un bouton pour voir la transcription envoyée au modèle.
@@ -277,7 +277,7 @@ flowchart LR
     MP4["clip.mp4<br/>local file · fichier local"]
     subgraph API["FastAPI + uvicorn · python run.py"]
       YS["youtube_service<br/>youtube-transcript-api · yt-dlp"]
-      TS["transcription_service<br/>faster-whisper · PyAV + Pillow"]
+      TS["transcription_service<br/>whisper-v3-turbo-FLM (NPU) · faster-whisper · PyAV + Pillow"]
       LS["llm_service<br/>structured prompt · prompt structuré<br/>google-genai"]
       ENV[".env → GEMINI_API_KEY"]
     end
@@ -310,7 +310,7 @@ flowchart LR
 |---|---|---|
 | **1** | A YouTube link or a file goes to the app (`/api/summarize/stream`). | Un lien YouTube ou un fichier part vers l'app (`/api/summarize/stream`). |
 | **2** | The app fetches the title and captions; failing that, the audio. | L'app récupère le titre et les sous-titres; sinon, l'audio. |
-| **3** | No captions: Whisper transcribes. No speech: 8 keyframes. | Sans sous-titres : Whisper transcrit. Sans paroles : 8 images clés. |
+| **3** | No captions: Whisper transcribes (`whisper-v3-turbo-FLM` on NPU, or `faster-whisper` on CPU). No speech: 8 keyframes. | Sans sous-titres : Whisper transcrit (`whisper-v3-turbo-FLM` sur NPU, ou `faster-whisper` sur CPU). Sans paroles : 8 images clés. |
 | **4** | The transcript goes into one structured prompt. | La transcription entre dans un prompt structuré. |
 | **5** | Call to Gemini 4, with the key from the `.env` file. | Appel à Gemini 4, avec la clé du fichier `.env`. |
 | **6** | The answer streams back. | La réponse revient en streaming. |
@@ -337,13 +337,13 @@ Rows 1–2 filled in; rows 3–5 grayed out. / *Rangées 1 et 2 remplies; rangé
 
 *The model runs on your machine* / *Le modèle roule sur votre machine*
 
-**Pipeline :** `clip.mp4 (local file · fichier local)` → `faster-whisper (CPU)` → `Gemma 4 (Lemonade Server)` → `Summary · Résumé (on device · sur la machine)`
+**Pipeline :** `clip.mp4 (local file · fichier local)` → `whisper-v3-turbo-FLM (NPU · Lemonade)` → `Gemma 4 (Lemonade Server)` → `Summary · Résumé (on device · sur la machine)`
 
 **Logos :** Stage 3 `Gemma 4` (`logo-gemma4.jpg`) · `Antigravity` (`logo-antigravity.png`)
 
 | Section / Volet | English | Français |
 |---|---|---|
-| **THE PITCH / EN BREF** | Same app, Upload tab: `faster-whisper` transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine. | Même app, onglet Upload : `faster-whisper` transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine. |
+| **THE PITCH / EN BREF** | Same app, Upload tab: `whisper-v3-turbo-FLM` (NPU) transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine. | Même app, onglet Upload : `whisper-v3-turbo-FLM` (NPU) transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine. |
 | **GREAT FOR / IDÉAL POUR** | Privacy, zero cost per request, and the demo that still works when the Wi-Fi dies. | La confidentialité, zéro coût par requête, et la démo qui marche quand le Wi-Fi lâche. |
 | **THE CATCH / LE HIC** | You need the file, not a link. Gemma reads the transcript; the screen only if the video is silent. Slower: this is an AI Desktop (Ryzen AI 9 HX 470 processor). Plan for 16 GB RAM, ~10 GB disk. | Il faut le fichier, pas un lien. Gemma lit la transcription; l'écran, seulement si la vidéo est muette. Plus lent : ici, AI Desktop (processeur Ryzen AI 9 HX 470). Comptez 16 Go de RAM, ~10 Go de disque. |
 
@@ -353,7 +353,7 @@ lemonade-server serve  ·  pip install -r requirements.txt
 
 > *Demo / Démo :* Wi-Fi stays on (the same machine streams the event); the proof that the model runs locally is the Lemonade Server log shown next to the app. / *Le Wi-Fi reste allumé (la machine diffuse aussi l'événement); la preuve que le modèle roule en local, ce sont les journaux de Lemonade Server affichés à côté de l'app.*
 >
-> *Repo implementation note / Note d'implémentation :* The app lists only models currently loaded in **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`). / *L'app ne liste que les modèles chargés en mémoire dans **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`).*
+> *Repo implementation note / Note d'implémentation :* The app lists only loaded LLMs in **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`) and auto-detects loaded Lemonade ASR (`whisper-v3-turbo-FLM` on NPU via `/api/v1/audio/transcriptions`, falling back seamlessly to `faster-whisper` on CPU). / *L'app ne liste que les LLM chargés dans **Lemonade Server** (`127.0.0.1:13305`, `/api/v1/health`) et détecte automatiquement l'ASR Lemonade chargé (`whisper-v3-turbo-FLM` sur NPU via `/api/v1/audio/transcriptions`, avec repli automatique sur `faster-whisper` CPU).*
 
 ### 🧭 Architecture *(not on the slide / hors diapositive)*
 
@@ -364,12 +364,12 @@ flowchart LR
     MP4["clip.mp4<br/>local file · fichier local"]
     subgraph API["FastAPI + uvicorn"]
       TMP["temp file · fichier temporaire"]
-      TS["transcription_service<br/>faster-whisper (cache) · CPU"]
+      TS["transcription_service<br/>PyAV 16kHz WAV · faster-whisper fallback"]
       LS["llm_service<br/>prompt · httpx"]
     end
     subgraph LOC["Lemonade Server (loaded-only)"]
-      LM["127.0.0.1:13305<br/>/api/v1/health + /chat/completions"]
-      GM["Local Model · Modèle local<br/>Gemma 4"]
+      LM["127.0.0.1:13305<br/>/health · /audio/transcriptions + /chat/completions"]
+      GM["Local Models · Modèles locaux<br/>whisper-v3-turbo-FLM (NPU) · Gemma 4"]
     end
   end
   subgraph NET["Internet — not needed · non requis"]
@@ -378,7 +378,8 @@ flowchart LR
   MP4 --> UI
   UI -->|"1"| TMP
   TMP -->|"2"| TS
-  TS -->|"3"| LS
+  TS -->|"3a"| LM
+  TS -->|"3b"| LS
   LS -->|"4"| LM
   LM -->|"5"| GM
   GM -->|"6"| LS
@@ -398,7 +399,7 @@ flowchart LR
 |---|---|---|
 | **1** | The file goes to the app (`/api/summarize-upload/stream`). | Le fichier part vers l'app (`/api/summarize-upload/stream`). |
 | **2** | It is saved for the duration of the job. | Il est sauvegardé le temps du traitement. |
-| **3** | Whisper transcribes on the machine (keyframes if silent), then the prompt. | Whisper transcrit sur la machine (images clés si muet), puis le prompt. |
+| **3** | PyAV extracts a 16 kHz mono WAV; `whisper-v3-turbo-FLM` transcribes on NPU via Lemonade (`faster-whisper` CPU fallback; keyframes if silent), then the prompt. | PyAV extrait un WAV 16 kHz mono; `whisper-v3-turbo-FLM` transcrit sur NPU via Lemonade (repli CPU `faster-whisper`; images clés si muet), puis le prompt. |
 | **4** | Local HTTP call to Lemonade Server. | Appel HTTP local à Lemonade Server. |
 | **5** | The loaded model (Gemma 4) generates the summary. | Le modèle chargé (Gemma 4) génère le résumé. |
 | **6** | The words stream back. | Les mots reviennent en streaming. |
