@@ -196,6 +196,17 @@ class DeckSyncRegressionTests(unittest.TestCase):
             href = link.get("href") or ""
             self.assertFalse(href.startswith(("http://", "https://", "//")), f"External <link>: {link}")
 
+        icon_hrefs = {
+            link.get("href") or ""
+            for link in self.collector.links
+            if "icon" in (link.get("rel") or "").lower().split()
+        }
+        for icon in ("favicon.ico", "favicon.svg"):
+            icon_path = DECK_SITE / icon
+            self.assertTrue(icon_path.is_file(), f"Missing favicon file: {icon_path}")
+            self.assertGreater(icon_path.stat().st_size, 0, f"Empty favicon file: {icon_path}")
+            self.assertIn(icon, icon_hrefs, f"Favicon {icon!r} not linked in deck-site/index.html")
+
     def test_architecture_diagrams_bilingual_and_css_rules(self) -> None:
         """Verify all 5 architecture SVGs are bilingual without textLength on bilingual nodes, plus CSS hiding rules."""
         diagram_ids = ["s09-arch", "s13-arch", "s16-arch", "s20-arch", "s23-arch"]
