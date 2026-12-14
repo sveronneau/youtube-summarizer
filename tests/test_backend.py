@@ -1,9 +1,12 @@
 """Unit tests for YouTube URL parsing, model resolution, context budgeting, and frame extraction."""
 
 import asyncio
+import math
 import os
+import struct
 import tempfile
 from unittest.mock import patch
+import wave
 
 import av
 from PIL import Image
@@ -23,6 +26,8 @@ from app.llm_service import (
     resolve_model_name,
 )
 from app.transcription_service import (
+    _extract_wav_16k_mono,
+    detect_loaded_lemonade_asr_model,
     extract_video_frames_base64,
     has_audio_stream,
     transcribe_local_video,
@@ -282,6 +287,166 @@ async def test_loaded_only_model_discovery() -> None:
     print("✅ Loaded-only model discovery tests (Lemonade /api/v1/health) passed.")
 
 
+def test_lemonade_asr_autodetect_and_fallback() -> None:
+    """Verify Lemonade ASR auto-detection (FLM NPU > Turbo > faster-whisper fallback)."""
+
+    class _FakeResp:
+        def __init__(self, status_code: int, payload: dict) -> None:
+            self.status_code = status_code
+            self._payload = payload
+            self.text = str(payload)
+
+        def json(self) -> dict:
+            return self._payload
+
+    def _run_with_client(fake_client_cls):
+        with patch("app.transcription_service.httpx.Client", fake_client_cls):
+            return detect_loaded_lemonade_asr_model()
+
+    # 1a. Prefers whisper-v3-turbo-FLM (NPU) over Whisper-Large-v3-Turbo and ignores LLM
+    class _BothAsrClient:
+        def __init__(self, **_kwargs) -> None:
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def get(self, _url: str, headers=None):
+            return _FakeResp(
+                200,
+                {
+                    "status": "ok",
+                    "all_models_loaded": [
+                        {"model_name": "Gemma-4-E4B-it-GGUF", "type": "llm", "recipe": "llamacpp", "device": "gpu"},
+                        {"model_name": "Whisper-Large-v3-Turbo", "type": "transcription", "recipe": "whispercpp", "device": "gpu"},
+                        {"model_name": "whisper-v3-turbo-FLM", "type": "transcription", "recipe": "flm", "device": "npu"},
+                    ],
+                },
+            )
+
+    picked = _run_with_client(_BothAsrClient)
+    assert picked is not None and picked["model_name"] == "whisper-v3-turbo-FLM"
+
+    # 1b. Picks Whisper-Large-v3-Turbo when FLM is absent
+    class _TurboOnlyClient(_BothAsrClient):
+        def get(self, _url: str, headers=None):
+            return _FakeResp(
+                200,
+                {
+                    "status": "ok",
+                    "all_models_loaded": [
+                        {"model_name": "Gemma-4-E4B-it-GGUF", "type": "llm", "recipe": "llamacpp", "device": "gpu"},
+                        {"model_name": "Whisper-Large-v3-Turbo", "type": "transcription", "recipe": "whispercpp", "device": "gpu"},
+                    ],
+                },
+            )
+
+    picked_turbo = _run_with_client(_TurboOnlyClient)
+    assert picked_turbo is not None and picked_turbo["model_name"] == "Whisper-Large-v3-Turbo"
+
+    # 1c. Returns None when only LLMs (no ASR) are loaded
+    class _NoAsrClient(_BothAsrClient):
+        def get(self, _url: str, headers=None):
+            return _FakeResp(
+                200,
+                {
+                    "status": "ok",
+                    "all_models_loaded": [
+                        {"model_name": "Gemma-4-E4B-it-GGUF", "type": "llm", "recipe": "llamacpp", "device": "gpu"},
+                    ],
+                },
+            )
+
+    assert _run_with_client(_NoAsrClient) is None
+
+    # 2. Real WAV extraction + Lemonade ASR verbose_json transcription (no Whisper load)
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        src_wav = os.path.join(tmp_dir, "sample_44k.wav")
+        out_wav = os.path.join(tmp_dir, "resampled_16k.wav")
+        sample_rate = 44100
+        num_samples = sample_rate // 2
+        with wave.open(src_wav, "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            frames = bytearray()
+            for i in range(num_samples):
+                val = int(12000 * math.sin(2 * math.pi * 440 * i / sample_rate))
+                frames.extend(struct.pack("<hh", val, val))
+            wf.writeframes(bytes(frames))
+
+        assert _extract_wav_16k_mono(src_wav, out_wav) is True
+        with wave.open(out_wav, "rb") as rf:
+            assert rf.getnchannels() == 1
+            assert rf.getframerate() == 16000
+            assert rf.getnframes() > 0
+
+        posted = {}
+
+        class _TranscribeSuccessClient(_BothAsrClient):
+            def post(self, url: str, headers=None, data=None, files=None):
+                posted["url"] = url
+                posted["model"] = (data or {}).get("model")
+                posted["wav_bytes"] = files["file"][1].read()
+                return _FakeResp(
+                    200,
+                    {
+                        "text": "Hello from NPU Whisper.",
+                        "language": "en",
+                        "duration": 0.5,
+                        "segments": [{"start": 0.0, "end": 0.5, "text": "Hello from NPU Whisper."}],
+                    },
+                )
+
+        def _fail_whisper():
+            raise AssertionError("faster-whisper should not initialize when Lemonade ASR succeeds!")
+
+        with (
+            patch("app.transcription_service.httpx.Client", _TranscribeSuccessClient),
+            patch("app.transcription_service.get_whisper_model", side_effect=_fail_whisper),
+        ):
+            res = transcribe_local_video(src_wav)
+            assert res["success"] is True
+            assert res["backend"] == "lemonade"
+            assert res["asr_model"] == "whisper-v3-turbo-FLM"
+            assert res["transcript_text"] == "Hello from NPU Whisper."
+            assert "whisper-v3-turbo-FLM" in res["language_name"]
+            assert posted["url"].endswith("/api/v1/audio/transcriptions")
+            assert posted["model"] == "whisper-v3-turbo-FLM"
+            assert posted["wav_bytes"].startswith(b"RIFF")
+
+        # 3. Falls back cleanly to faster-whisper when Lemonade ASR returns HTTP 500
+        class _TranscribeFailClient(_BothAsrClient):
+            def post(self, url: str, headers=None, data=None, files=None):
+                return _FakeResp(500, {"error": "backend failure"})
+
+        class _FakeSegment:
+            def __init__(self, start: float, text: str) -> None:
+                self.start = start
+                self.text = text
+
+        class _FakeInfo:
+            language = "en"
+            duration = 1.0
+
+        class _FakeWhisper:
+            def transcribe(self, *_args, **_kwargs):
+                return [_FakeSegment(0.0, "Fallback Whisper line.")], _FakeInfo()
+
+        with (
+            patch("app.transcription_service.httpx.Client", _TranscribeFailClient),
+            patch("app.transcription_service.get_whisper_model", return_value=_FakeWhisper()),
+        ):
+            fb_res = transcribe_local_video(src_wav)
+            assert fb_res["success"] is True
+            assert fb_res["transcript_text"] == "Fallback Whisper line."
+
+    print("✅ Lemonade ASR auto-detect & faster-whisper fallback tests passed.")
+
+
 async def test_youtube_metadata_and_transcript() -> None:
     """Verify metadata structure and fallback transcript handling."""
     test_id = "dQw4w9WgXcQ"
@@ -303,5 +468,6 @@ if __name__ == "__main__":
     test_context_budget_and_gemini_error_classification()
     test_song_lyrics_detection()
     test_visual_video_frame_extraction()
+    test_lemonade_asr_autodetect_and_fallback()
     asyncio.run(test_loaded_only_model_discovery())
     asyncio.run(test_youtube_metadata_and_transcript())

@@ -66,7 +66,11 @@ def get_lan_ip() -> str:
 
 
 if __name__ == "__main__":
-    from app.transcription_service import get_whisper_model, is_whisper_model_cached
+    from app.transcription_service import (
+        detect_loaded_lemonade_asr_model,
+        get_whisper_model,
+        is_whisper_model_cached,
+    )
 
     whisper_size = os.getenv("WHISPER_MODEL_SIZE", "base")
     if "--warmup" in sys.argv:
@@ -81,6 +85,7 @@ if __name__ == "__main__":
     reload_enabled = os.getenv("DEV_RELOAD", "true").lower() in ("1", "true", "yes")
     app_dir = str(Path(__file__).resolve().parent / "app")
     whisper_ready = is_whisper_model_cached(whisper_size)
+    lemonade_asr = detect_loaded_lemonade_asr_model()
 
     print("=" * 64)
     print(" 🎄✨  Video Summarizer • GDG Ottawa")
@@ -91,8 +96,16 @@ if __name__ == "__main__":
         print(f" > Network (LAN): http://{lan_ip}:{port}")
     print(f" > Listening on:  {host}:{port} (reload={'on' if reload_enabled else 'off'})")
     print(f" > Python:        {sys.version.split()[0]} ({sys.executable})")
+    if lemonade_asr:
+        asr_meta = " / ".join(
+            p for p in (lemonade_asr.get("recipe"), lemonade_asr.get("device")) if p
+        )
+        asr_suffix = f" ({asr_meta})" if asr_meta else ""
+        print(f" > Lemonade ASR:  ✅ {lemonade_asr['model_name']}{asr_suffix}")
+    else:
+        print(" > Lemonade ASR:  ℹ️  None loaded (auto-fallback to faster-whisper CPU)")
     print(
-        f" > Whisper ASR:   "
+        f" > Whisper CPU:   "
         f"{'✅ Cached offline (' + whisper_size + ')' if whisper_ready else '⚠️  Not cached yet — run `python run.py --warmup` while online'}"
     )
     print(" Models: 🍋 Lemonade (Local) | ⚛️ Gemini 4 Hydrogen | ✨ Gemini 4 Neon | 🧠 Gemini 4 Argon | 💎 Gemini 4 Carbon")

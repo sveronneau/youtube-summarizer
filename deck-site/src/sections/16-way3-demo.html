@@ -31,8 +31,8 @@
       </li>
       <li class="pipeline__stage">
         <span class="pipeline__icon" aria-hidden="true"><svg class="w345-ico" viewBox="0 0 24 24" focusable="false"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></span>
-        <strong class="pipeline__name">faster-whisper</strong>
-        <code class="pipeline__meta">CPU</code>
+        <strong class="pipeline__name">whisper-v3-turbo-FLM</strong>
+        <code class="pipeline__meta">NPU · Lemonade</code>
       </li>
       <li class="pipeline__stage pipeline__stage--accent">
         <span class="pipeline__icon pipeline__icon--tile" aria-hidden="true"><img class="pipeline__logo" src="img/logo-gemma4.jpg" width="380" height="380" alt="" decoding="async" loading="lazy"></span>
@@ -50,8 +50,8 @@
       <div class="w345-volet card reveal">
         <dt><span lang="en">THE PITCH</span><span lang="fr">EN BREF</span></dt>
         <dd>
-          <p lang="en">Same app, Upload tab: <code>faster-whisper</code> transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine.</p>
-          <p lang="fr">Même app, onglet Upload : <code>faster-whisper</code> transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine.</p>
+          <p lang="en">Same app, Upload tab: <code>whisper-v3-turbo-FLM</code> (NPU) transcribes, Gemma 4 summarizes via Lemonade. Nothing leaves the machine.</p>
+          <p lang="fr">Même app, onglet Upload : <code>whisper-v3-turbo-FLM</code> (NPU) transcrit l'audio, Gemma 4 résume via Lemonade. Rien ne sort de la machine.</p>
         </dd>
       </div>
       <div class="w345-volet card reveal">
@@ -78,9 +78,9 @@
         </div>
         <aside class="w345-note card">
           <p lang="en"><strong>Demo:</strong> Wi-Fi stays on (the same machine streams the event); the proof that the model runs locally is the Lemonade Server log shown next to the app.</p>
-          <p class="w345-note__impl" lang="en"><strong>Repo implementation note:</strong> the app lists only models currently loaded in <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, <code>/api/v1/health</code>).</p>
+          <p class="w345-note__impl" lang="en"><strong>Repo implementation note:</strong> the app lists only loaded LLMs in <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, <code>/api/v1/health</code>) and auto-detects loaded ASR (<code>whisper-v3-turbo-FLM</code> on NPU via <code>/api/v1/audio/transcriptions</code>, falling back to <code>faster-whisper</code> CPU).</p>
           <p lang="fr"><strong>Démo :</strong> le Wi-Fi reste allumé (la machine diffuse aussi l'événement); la preuve que le modèle roule en local, ce sont les journaux de Lemonade Server affichés à côté de l'app.</p>
-          <p class="w345-note__impl" lang="fr"><strong>Note d'implémentation :</strong> l'app ne liste que les modèles chargés en mémoire dans <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, <code>/api/v1/health</code>).</p>
+          <p class="w345-note__impl" lang="fr"><strong>Note d'implémentation :</strong> l'app ne liste que les LLM chargés dans <strong>Lemonade Server</strong> (<code>127.0.0.1:13305</code>, <code>/api/v1/health</code>) et détecte automatiquement l'ASR chargé (<code>whisper-v3-turbo-FLM</code> sur NPU via <code>/api/v1/audio/transcriptions</code>, avec repli CPU <code>faster-whisper</code>).</p>
         </aside>
       </div>
 
@@ -99,7 +99,8 @@
         <ol class="w345-log__lines">
           <li><span class="w345-log__prompt" aria-hidden="true">$</span> lemonade-server serve</li>
           <li><span class="w345-log__lvl">INFO</span> listening on http://127.0.0.1:13305</li>
-          <li><span class="w345-log__lvl">INFO</span> GET /api/v1/health → 200 · loaded: Gemma 4</li>
+          <li><span class="w345-log__lvl">INFO</span> GET /api/v1/health → 200 · loaded: whisper-v3-turbo-FLM, Gemma 4</li>
+          <li><span class="w345-log__lvl">INFO</span> POST /api/v1/audio/transcriptions → 200 (NPU · FLM)</li>
           <li><span class="w345-log__lvl">INFO</span> POST /api/v1/chat/completions → 200 (stream)</li>
           <li><span class="w345-log__lvl">INFO</span> Gemma 4 · tokens ▸▸▸▸▸▸▸▸</li>
           <li><span class="w345-log__lvl w345-log__lvl--ok">DONE</span> <span lang="en">summary sent to localhost:8000</span><span lang="fr">résumé envoyé à localhost:8000</span></li>
@@ -119,14 +120,14 @@
       <ol class="diagram__steps">
         <li data-step="1" data-nodes="UI TMP"><span lang="en">The file goes to the app (<code>/api/summarize-upload/stream</code>).</span><span lang="fr">Le fichier part vers l'app (<code>/api/summarize-upload/stream</code>).</span></li>
         <li data-step="2" data-nodes="TMP"><span lang="en">It is saved for the duration of the job.</span><span lang="fr">Il est sauvegardé le temps du traitement.</span></li>
-        <li data-step="3" data-nodes="TS LS"><span lang="en">Whisper transcribes on the machine (keyframes if silent), then the prompt.</span><span lang="fr">Whisper transcrit sur la machine (images clés si muet), puis le prompt.</span></li>
+        <li data-step="3" data-nodes="TS LM LS"><span lang="en">PyAV extracts a 16 kHz WAV; <code>whisper-v3-turbo-FLM</code> transcribes on NPU via Lemonade (<code>faster-whisper</code> CPU fallback; keyframes if silent), then the prompt.</span><span lang="fr">PyAV extrait un WAV 16 kHz; <code>whisper-v3-turbo-FLM</code> transcrit sur NPU via Lemonade (repli CPU <code>faster-whisper</code>; images clés si muet), puis le prompt.</span></li>
         <li data-step="4" data-nodes="LS LM"><span lang="en">Local HTTP call to Lemonade Server.</span><span lang="fr">Appel HTTP local à Lemonade Server.</span></li>
         <li data-step="5" data-nodes="LM GM"><span lang="en">The loaded model (Gemma 4) generates the summary.</span><span lang="fr">Le modèle chargé (Gemma 4) génère le résumé.</span></li>
         <li data-step="6" data-nodes="GM LS"><span lang="en">The words stream back.</span><span lang="fr">Les mots reviennent en streaming.</span></li>
         <li data-step="7" data-nodes="LS UI"><span lang="en">The browser renders the summary; the temp file is deleted.</span><span lang="fr">Le navigateur affiche le résumé; le fichier temporaire est supprimé.</span></li>
       </ol>
       <svg class="diagram__svg" viewBox="0 0 1000 450" role="img" aria-labelledby="s16-arch-t">
-        <title id="s16-arch-t">Way 3 architecture: everything on the machine (browser, FastAPI, faster-whisper, Lemonade Server, Gemma 4); Internet not needed. · Architecture façon 3 : tout sur la machine (navigateur, FastAPI, faster-whisper, Lemonade Server, Gemma 4); Internet non requis.</title>
+        <title id="s16-arch-t">Way 3 architecture: everything on the machine (browser, FastAPI, whisper-v3-turbo-FLM on NPU with faster-whisper fallback, Lemonade Server, Gemma 4); Internet not needed. · Architecture façon 3 : tout sur la machine (navigateur, FastAPI, whisper-v3-turbo-FLM sur NPU avec repli faster-whisper, Lemonade Server, Gemma 4); Internet non requis.</title>
         <g class="dg-zone dg-zone--yellow"><rect x="8" y="8" width="752" height="434" rx="14"/><text class="dg-zone__title" x="22" y="30">Machine — 100% local</text></g>
         <g class="dg-zone dg-zone--plain"><rect x="236" y="48" width="232" height="364" rx="14"/><text class="dg-zone__title" x="250" y="70">FastAPI + uvicorn</text></g>
         <g class="dg-zone dg-zone--plain"><rect x="492" y="48" width="250" height="364" rx="14"/><text class="dg-zone__title" x="506" y="70">Lemonade Server (loaded-only)</text></g>
@@ -143,10 +144,10 @@
         <g class="dg-node" data-node="UI"><rect x="24" y="170" width="184" height="60" rx="10"/><text class="dg-t" x="116" y="194.5" text-anchor="middle"><tspan lang="en">Browser</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">Navigateur</tspan></text><text class="dg-s" x="116" y="213.5" text-anchor="middle" textLength="168" lengthAdjust="spacingAndGlyphs">HTML + JS · localhost:8000</text></g>
         <g class="dg-node" data-node="MP4"><rect x="14" y="330" width="204" height="60" rx="10"/><text class="dg-t" x="116" y="354.5" text-anchor="middle">clip.mp4</text><text class="dg-s" x="116" y="373.5" text-anchor="middle"><tspan lang="en">local file</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">fichier local</tspan></text></g>
         <g class="dg-node" data-node="TMP"><rect x="252" y="86" width="200" height="60" rx="10"/><text class="dg-t" lang="en" x="352" y="110.5" text-anchor="middle">temp file</text><text class="dg-s" lang="fr" x="352" y="129.5" text-anchor="middle">fichier temporaire</text></g>
-        <g class="dg-node" data-node="TS"><rect x="252" y="196" width="200" height="60" rx="10"/><text class="dg-t" x="352" y="220.5" text-anchor="middle">transcription_service</text><text class="dg-s" x="352" y="239.5" text-anchor="middle" textLength="184" lengthAdjust="spacingAndGlyphs">faster-whisper (cache) · CPU</text></g>
+        <g class="dg-node" data-node="TS"><rect x="252" y="196" width="200" height="60" rx="10"/><text class="dg-t" x="352" y="220.5" text-anchor="middle">transcription_service</text><text class="dg-s" x="352" y="239.5" text-anchor="middle" textLength="184" lengthAdjust="spacingAndGlyphs">PyAV WAV · faster-whisper</text></g>
         <g class="dg-node" data-node="LS"><rect x="252" y="316" width="200" height="60" rx="10"/><text class="dg-t" x="352" y="340.5" text-anchor="middle">llm_service</text><text class="dg-s" x="352" y="359.5" text-anchor="middle">prompt · httpx</text></g>
-        <g class="dg-node" data-node="LM"><rect x="510" y="128" width="214" height="76" rx="10"/><text class="dg-t" x="617" y="152" text-anchor="middle">127.0.0.1:13305</text><text class="dg-s" x="617" y="171" text-anchor="middle">/api/v1/health</text><text class="dg-s" x="617" y="188" text-anchor="middle">+ /chat/completions</text></g>
-        <g class="dg-node w345-node--accent" data-node="GM"><rect x="510" y="300" width="214" height="60" rx="10"/><text class="dg-t" x="617" y="324.5" text-anchor="middle">Gemma 4</text><text class="dg-s" x="617" y="343.5" text-anchor="middle"><tspan lang="en">Local Model</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">Modèle local</tspan></text></g>
+        <g class="dg-node" data-node="LM"><rect x="510" y="128" width="214" height="76" rx="10"/><text class="dg-t" x="617" y="152" text-anchor="middle">127.0.0.1:13305</text><text class="dg-s" x="617" y="171" text-anchor="middle">/health · /audio</text><text class="dg-s" x="617" y="188" text-anchor="middle">+ /chat/completions</text></g>
+        <g class="dg-node w345-node--accent" data-node="GM"><rect x="510" y="294" width="214" height="76" rx="10"/><text class="dg-t" x="617" y="313" text-anchor="middle">whisper-v3-turbo-FLM</text><text class="dg-t" x="617" y="330" text-anchor="middle">+ Gemma 4</text><text class="dg-s" lang="en" x="617" y="347" text-anchor="middle">NPU ASR + Local LLM</text><text class="dg-s" lang="fr" x="617" y="362" text-anchor="middle">ASR NPU + LLM local</text></g>
         <g class="dg-node dg-node--off" data-node="X"><rect x="798" y="184" width="174" height="60" rx="10"/><text class="dg-t" x="885" y="208.5" text-anchor="middle" textLength="158" lengthAdjust="spacingAndGlyphs">YouTube · Gemini API</text><text class="dg-s" x="885" y="227.5" text-anchor="middle">✕</text></g>
       </svg>
       <div class="diagram__controls"></div>
