@@ -1,7 +1,7 @@
 # Prompt. Build. Ship. — the deck as a website
 
 A **static, zero-dependency, bilingual (EN/FR)** website version of the *Story Arc* talk
-“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle — Show & Tell · Follow-Along for Builders, 2026-12-15, Release 28, 27 slides).
+“Prompt. Build. Ship.” (GDG Ottawa · Learn, Build & Jingle — Show & Tell · Follow-Along for Builders, 2026-12-15, Release 29, 27 slides).
 Content comes from [`../DECK.md`](../DECK.md).
 
 ## Build
@@ -30,6 +30,7 @@ deck-site/
   src/_head.html       <head> (CSP, all css/js), header toolbar, slide rail, presenter HUD, <main>
   src/_foot.html       </main>, footer, keyboard-shortcuts <dialog>
   src/sections/NN-*.html   one <section class="slide"> per slide (01–27)
+  img/                 speaker portrait, 7 brand logos, LinkedIn, GitHub & GDG Montréal QR PNGs
   css/  base.css (tokens, layout, chrome, presenter) · intro · diagram · ways12 · ways345 · scorecard · finale
   js/   app.js (shell behaviour) · intro · diagram · ways12 · ways345 · scorecard · finale
 ```
@@ -38,7 +39,7 @@ See [`CONTRACT.md`](CONTRACT.md) for the markup conventions and file ownership.
 
 ## Features
 
-- **Bilingual**: every string exists as `<span lang="en">` + `<span lang="fr">` siblings.
+- **Bilingual**: every string (including architecture diagram labels) exists as `<span lang="en">` / `<tspan lang="en">` + `<span lang="fr">` / `<tspan lang="fr">` siblings.
   Toolbar toggle **EN+FR / EN / FR** (`html[data-lang]`); default is both on wide screens,
   otherwise the browser language. Persisted in `localStorage` (`pbs.lang`).
 - **Light / dark**: `color-scheme: light dark` + `light-dark()` tokens; the theme button
@@ -59,6 +60,11 @@ See [`CONTRACT.md`](CONTRACT.md) for the markup conventions and file ownership.
   “if it works without code…” question with a hint, a wobbly menu road, an interactive
   *Why listen to me?* 3-act arc (scrubber, speaker portrait), the one-task fan-out
   divider, and the five-ways map with a **lane filter**.
+- Slides 07–24 (Ways 1–5): interactive codelab mock, copyable prompts, Gemini 4 model picker,
+  step-through language-aware SVG architecture diagrams, Lemonade log replay, Audio Overview
+  waveform, and official brand logos from `img/`.
+- Slides 25–27 (Finale): interactive scorecard, 3-question decision summary (`Prompt → Build → Ship`),
+  and Thank-you slide with LinkedIn, GitHub & GDG Montréal links and QR codes (`img/qr-linkedin.png`, `img/qr-github.png`, `img/qr-gdg-montreal.png`).
 
 ## Keyboard shortcuts
 

@@ -17,12 +17,12 @@
 
     <ol class="pipeline" aria-label="Pipeline">
       <li class="pipeline__stage">
-        <span class="pipeline__icon" aria-hidden="true">▶</span>
+        <span class="pipeline__icon pipeline__icon--logo" aria-hidden="true"><img class="pipeline__logo" src="img/logo-youtube.png" width="1024" height="717" alt="" decoding="async" loading="lazy"></span>
         <strong class="pipeline__name">YouTube</strong>
         <code class="pipeline__meta">watch?v=…</code>
       </li>
       <li class="pipeline__stage">
-        <span class="pipeline__icon" aria-hidden="true">☁</span>
+        <span class="pipeline__icon pipeline__icon--logo" aria-hidden="true"><img class="pipeline__logo" src="img/logo-cloud-run-icon.png" width="512" height="512" alt="" decoding="async" loading="lazy"></span>
         <strong class="pipeline__name">Cloud Run</strong>
         <code class="pipeline__meta">Flask · Python</code>
       </li>
@@ -71,13 +71,13 @@
         <title id="s09-arch-t">Architecture · Way 1 / Façon 1</title>
         <desc id="s09-arch-d">Browser → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run. Navigateur → Cloud Run (Flask) → Agent Platform (gemini-4-hydrogen) → YouTube; Cloud Shell Editor → Cloud Build → Cloud Run.</desc>
 
-        <g class="dg-zone dg-zone--neutral"><rect x="8" y="50" width="194" height="170" rx="14"/><text class="dg-zone__title" x="20" y="72">Browser · Navigateur</text></g>
+        <g class="dg-zone dg-zone--neutral"><rect x="8" y="50" width="194" height="170" rx="14"/><text class="dg-zone__title" x="20" y="72"><tspan lang="en">Browser</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">Navigateur</tspan></text></g>
         <g class="dg-zone dg-zone--blue"><rect x="240" y="10" width="545" height="430" rx="16"/><text class="dg-zone__title" x="256" y="34">Google Cloud</text></g>
         <g class="dg-zone dg-zone--neutral"><rect x="822" y="50" width="170" height="170" rx="14"/><text class="dg-zone__title" x="834" y="72">Internet</text></g>
 
         <g class="dg-node" data-node="f"><rect x="20" y="95" width="170" height="95" rx="10"/>
-          <text class="dg-t" x="105" y="120">Web form</text><text class="dg-t" x="105" y="138">Formulaire web</text>
-          <text class="dg-s" x="105" y="166">YouTube link + prompt</text></g>
+          <text class="dg-t" lang="en" x="105" y="120">Web form</text><text class="dg-t" lang="fr" x="105" y="138">Formulaire web</text>
+          <text class="dg-s" lang="en" x="105" y="160">YouTube link + prompt</text><text class="dg-s" lang="fr" x="105" y="177">lien YouTube + prompt</text></g>
         <g class="dg-node" data-node="cr"><rect x="270" y="80" width="210" height="110" rx="10"/>
           <text class="dg-t" x="375" y="110">Cloud Run</text>
           <text class="dg-s" x="375" y="135">Flask · app.py · /summarize</text>
@@ -88,7 +88,7 @@
           <text class="dg-s" x="660" y="156">location: global</text></g>
         <g class="dg-node" data-node="yt"><rect x="840" y="95" width="135" height="95" rx="10"/>
           <text class="dg-t" x="907" y="130">YouTube</text>
-          <text class="dg-s" x="907" y="155">video · vidéo</text></g>
+          <text class="dg-s" x="907" y="155"><tspan lang="en">video</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">vidéo</tspan></text></g>
         <g class="dg-node" data-node="cs"><rect x="270" y="310" width="210" height="100" rx="10"/>
           <text class="dg-t" x="375" y="338">Cloud Shell Editor</text>
           <text class="dg-s" x="375" y="362">gcloud run deploy</text>
@@ -96,7 +96,7 @@
         <g class="dg-node" data-node="cb"><rect x="560" y="310" width="200" height="100" rx="10"/>
           <text class="dg-t" x="660" y="338">Cloud Build</text>
           <text class="dg-s" x="660" y="362">buildpacks</text>
-          <text class="dg-s" x="660" y="381">no / sans Dockerfile</text></g>
+          <text class="dg-s" lang="en" x="660" y="381">no Dockerfile</text><text class="dg-s" lang="fr" x="660" y="398">sans Dockerfile</text></g>
 
         <g class="dg-edge" data-edge="1"><path class="dg-line" d="M190 120H260"/><path class="dg-head" d="M270 120l-10 -5v10z"/>
           <g class="dg-badge"><circle cx="230" cy="120" r="9"/><text x="230" y="120">1</text></g></g>

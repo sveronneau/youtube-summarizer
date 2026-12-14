@@ -7,7 +7,7 @@
 > - **Format / Format :** Show & Tell · Follow-Along Session / Démo à suivre en direct
 > - **Audience / Public cible :** Builders / Bâtisseurs
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 28 (`2026-12-13 16:15`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
+> - **Version :** Release 29 (`2026-12-14 08:30`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -22,7 +22,7 @@
 - **Format · Audience / Public cible :** Show & Tell · Follow-Along (Builders) / Démo à suivre en direct (Bâtisseurs)
 - **Speaker / Conférencier :** Stacy Véronneau
 - **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 28 (`2026-12-13 16:15`)
+- **Version :** Release 29 (`2026-12-14 08:30`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -59,12 +59,12 @@
 **Stacy Véronneau**
 - **EN :** Senior Technical Solutions Advisor & Google Cloud Ambassador (Infra · Security) @ TELUS Digital
 - **FR :** Conseiller principal en solutions techniques et ambassadeur Google Cloud (Infra · Sécurité) @ TELUS Numérique
-- **Badges :** `GDE · Cloud (2026)` · `GDG Mentor · Eastern Canada` · `GDG Cloud Montréal` · `30 yrs Infra & Security`
+- **Badges :** `GDE · Cloud (2026)` · `GDG Mentor · Eastern Canada` · `GDG Montréal` · `30 yrs Infra & Security`
 
 | Act / Acte | Era / Période | EN | FR |
 |---|---|---|---|
 | **Act 1** | **💾 1995 · Infra & Security** | **30 years keeping systems up & locked down.** Dot-com Bubble, Great Cloud Migration & 20+ floppy-disk OS installs — Infra, Security & DevOps. | **30 ans à bâtir et sécuriser des systèmes.** Bulle Dot-com, Grande Migration cloud et OS sur 20+ disquettes — Infra, sécurité et DevOps. |
-| **Act 2** | **☁️ 2006 → 2026 · Cloud & Community** | **S3 + EC2 pioneer → Cloud & GDG leader.** Early cloud (2006), Google Cloud Advocate (2018), GDG Cloud Montréal (2020), GDE & Mentor (2026). | **Pionnier S3 + EC2 → Leader Cloud et GDG.** Débuts cloud (2006), Évangéliste Google Cloud (2018), GDG Cloud Montréal (2020), GDE et mentor (2026). |
+| **Act 2** | **☁️ 2006 → 2026 · Cloud & Community** | **S3 + EC2 pioneer → Cloud & GDG leader.** Early cloud (2006), Google Cloud Advocate (2018), GDG Montréal (2020), GDE & Mentor (2026). | **Pionnier S3 + EC2 → Leader Cloud et GDG.** Débuts cloud (2006), Évangéliste Google Cloud (2018), GDG Montréal (2020), GDE et mentor (2026). |
 | **Act 3** | **✨ 2022 → Today · The Plot Twist** | **GenAI addict — not a full-time dev.** Today, an agent writes the code — and helped me build & ship all 5 demos you're about to see. | **Accro à l'IA — pas dev à temps plein.** Aujourd'hui, un agent écrit le code — et m'a aidé à bâtir et livrer les 5 démos qui suivent. |
 
 > **EN :** **My lens tonight:** speed vs. cost vs. security — what actually ships, and the catch, no hype.
@@ -103,6 +103,8 @@
 ### 1 · All-in on Google Cloud / Tout dans Google Cloud
 *The codelab, finished* / *Le codelab, version terminée*
 
+**Visual / Visuel :** `Google Cloud` · `Cloud Run` (`logo-cloud-run-text.png`, white pill / pastille blanche) · `YouTube` (`logo-youtube.png`)
+
 ---
 
 ## Slide 8 — The codelab · TL;DR / Le codelab en bref
@@ -122,6 +124,7 @@
 | **A live URL at the end** — On Cloud Run, ready to share with colleagues | **Une URL en ligne à la fin** — Sur Cloud Run, à partager avec vos collègues |
 
 - **Codelab :** <https://codelabs.developers.google.com/devsite/codelabs/build-youtube-summarizer>
+- **Visual / Visuel :** `YouTube` icon (`logo-youtube.png`) in app title · QR code (English codelab / codelab en anglais)
 - ⚠️ **Change one line / Changez une ligne :** `gemini-2.0-flash-001` → `gemini-4-hydrogen` *(see [README.md](./README.md#way-1--all-in-on-google-cloud-the-codelab-finished) for all 3 required edits / voir aussi le README pour les 3 ajustements complets).*
 
 ---
@@ -131,6 +134,8 @@
 *The codelab, finished* / *Le codelab, version terminée*
 
 **Pipeline :** `YouTube (watch?v=…)` → `Cloud Run (Flask · Python)` → `Gemini (gemini-4-hydrogen)` → `Summary · Résumé (*.run.app)`
+
+**Logos :** Stage 1 `YouTube` (`logo-youtube.png`) · Stage 2 `Cloud Run` (`logo-cloud-run-icon.png`)
 
 | Section / Volet | English | Français |
 |---|---|---|
@@ -147,12 +152,12 @@ gcloud run deploy --source .
 ```mermaid
 flowchart LR
   subgraph B["Browser · Navigateur"]
-    F["Web form · Formulaire web<br/>YouTube link + prompt · lien YouTube + prompt"]
+    F["Web form · Formulaire web<br/>YouTube link + prompt / lien YouTube + prompt"]
   end
   subgraph GC["Google Cloud"]
     CR["Cloud Run<br/>Flask · app.py · /summarize<br/>google-genai SDK"]
     AP["Agent Platform<br/>gemini-4-hydrogen<br/>location: global"]
-    CB["Cloud Build<br/>buildpacks · no / sans Dockerfile"]
+    CB["Cloud Build<br/>buildpacks · no Dockerfile / sans Dockerfile"]
     CS["Cloud Shell Editor<br/>gcloud run deploy --source ."]
   end
   subgraph NET["Internet"]
@@ -199,6 +204,8 @@ Running scorecard: only row 1 is filled in; rows 2–5 are grayed out. The full 
 ### 2 · Local + Gemini API / En local + API Gemini
 *Code in Antigravity, model at Google* / *Code dans Antigravity, modèle chez Google*
 
+**Visual / Visuel :** `Google Antigravity` (`logo-antigravity.png`) · `PY` · `Gemini API`
+
 ---
 
 ## Slide 12 — The prompt is the code / Le prompt, c'est le code (`Build@GDG`)
@@ -243,6 +250,8 @@ Avant de coder, montre-moi ton plan.
 *Code in Antigravity, model at Google* / *Code dans Antigravity, modèle chez Google*
 
 **Pipeline :** `YouTube · clip.mp4 (URL or file · URL ou fichier)` → `Transcription (CC → Whisper → images)` → `Gemini API (4 models · 4 modèles)` → `Summary · Résumé (Machine)`
+
+**Logos :** Stage 1 `YouTube` (`logo-youtube.png`) · `Antigravity` (`logo-antigravity.png`)
 
 | Section / Volet | English | Français |
 |---|---|---|
@@ -317,7 +326,7 @@ Rows 1–2 filled in; rows 3–5 grayed out. / *Rangées 1 et 2 remplies; rangé
 ### 3 · Fully local + Gemma 4 / Tout en local + Gemma 4
 *The model runs on your machine* / *Le modèle roule sur votre machine*
 
-**Visual / Visuel :** `Google Antigravity` → `PY` → `Lemonade` → `Gemma`
+**Visual / Visuel :** `Google Antigravity` (`logo-antigravity.png`) → `PY` → `Lemonade` → `Gemma 4` (`logo-gemma4.jpg`)
 
 ---
 
@@ -326,6 +335,8 @@ Rows 1–2 filled in; rows 3–5 grayed out. / *Rangées 1 et 2 remplies; rangé
 *The model runs on your machine* / *Le modèle roule sur votre machine*
 
 **Pipeline :** `clip.mp4 (local file · fichier local)` → `faster-whisper (CPU)` → `Gemma 4 (Lemonade Server)` → `Summary · Résumé (on device · sur la machine)`
+
+**Logos :** Stage 3 `Gemma 4` (`logo-gemma4.jpg`) · `Antigravity` (`logo-antigravity.png`)
 
 | Section / Volet | English | Français |
 |---|---|---|
@@ -403,6 +414,8 @@ Rows 1–3 filled in (the green cell: Wi-Fi needed = No); rows 4–5 grayed out.
 ### 4 · Full SaaS. Let's go! / SaaS à fond. Let's go!
 *AI Studio Build: one prompt, one app, one URL* / *AI Studio Build : un prompt, une app, une URL*
 
+**Visual / Visuel :** `Google AI Studio` (`logo-ai-studio.png`) · `Cloud Run`
+
 ---
 
 ## Slide 19 — One prompt, one app / Un prompt, une app (`Prompt@GDG`)
@@ -417,6 +430,8 @@ Rows 1–3 filled in (the green cell: Wi-Fi needed = No); rows 4–5 grayed out.
 > 💡 **Tip:** one sentence is enough to start. Refine by chatting, then hit *Publish*.
 > 💡 **Astuce :** une phrase suffit pour démarrer. Le reste se règle en conversant, puis on clique sur *Publish*.
 
+- **Visual / Visuel :** Generated app mock-up with `YouTube` link field (`logo-youtube.png`)
+
 ---
 
 ## Slide 20 — 4 · Full SaaS. Let's go! / SaaS à fond. Let's go! (`Prompt@GDG · Ship@GDG` · `LIVE DEMO · DÉMO LIVE`)
@@ -424,6 +439,8 @@ Rows 1–3 filled in (the green cell: Wi-Fi needed = No); rows 4–5 grayed out.
 *AI Studio Build: one prompt, one app, one URL* / *AI Studio Build : un prompt, une app, une URL*
 
 **Pipeline :** `Prompt (Build mode · mode Build)` → `AI Studio (generated code · code généré)` → `Gemini API (gemini-4-hydrogen)` → `Publish (Cloud Run)`
+
+**Logos :** Stage 1 `YouTube` (`logo-youtube.png`) · Stage 2 `Google AI Studio` (`logo-ai-studio.png`) · Stage 4 `Cloud Run` (`logo-cloud-run-icon.png`)
 
 | Section / Volet | English | Français |
 |---|---|---|
@@ -487,6 +504,8 @@ Rows 1–4 filled in; row 5 grayed out. / *Rangées 1 à 4 remplies; rangée 5 g
 ### 5 · Why build it at all? / Pourquoi coder, au fond?
 *Gemini Notebook (formerly NotebookLM)* / *Gemini Notebook (anciennement NotebookLM)*
 
+**Visual / Visuel :** `YouTube` (`logo-youtube.png`) → `Gemini Notebook` (`logo-gemini-notebook.png`) → `Audio Overview`
+
 ---
 
 ## Slide 23 — 5 · Why build it at all? / Pourquoi coder, au fond? (`Prompt@GDG` · `LIVE DEMO · DÉMO LIVE`)
@@ -494,6 +513,8 @@ Rows 1–4 filled in; row 5 grayed out. / *Rangées 1 à 4 remplies; rangée 5 g
 *Gemini Notebook (formerly NotebookLM)* / *Gemini Notebook (anciennement NotebookLM)*
 
 **Pipeline :** `YouTube (+ Source)` → `Gemini Notebook (notebook.google)` → `Summary · Résumé (cited · avec sources)` → `Audio Overview (podcast · balado)`
+
+**Logos :** Stage 1 `YouTube` (`logo-youtube.png`) · `Gemini Notebook` banner (`logo-gemini-notebook.png`)
 
 | Section / Volet | English | Français |
 |---|---|---|
@@ -613,6 +634,11 @@ flowchart LR
 | **AI Studio** | <https://aistudio.google.com> |
 | **Gemini Notebook** | <https://notebook.google> |
 | **Code · GitHub** | <https://github.com/sveronneau/youtube-summarizer> |
+| **LinkedIn** | <https://www.linkedin.com/in/stacyveronneau/> |
+| **GDG Montréal** | <https://gdg.community.dev/gdg-montreal/> |
+
+- **QR Codes (EN) :** Google Slides Slide 27 and `deck-site/` both display all three QR codes: **LinkedIn** (`deck-site/img/qr-linkedin.png`), **GitHub** (`deck-site/img/qr-github.png`), and **GDG Montréal** (`deck-site/img/qr-gdg-montreal.png`) alongside the resource links.
+- **Codes QR (FR) :** La diapositive 27 de Google Slides et `deck-site/` affichent tous deux les trois codes QR : **LinkedIn** (`deck-site/img/qr-linkedin.png`), **GitHub** (`deck-site/img/qr-github.png`) et **GDG Montréal** (`deck-site/img/qr-gdg-montreal.png`) avec les liens ressources.
 
 **Thanks, GDG Ottawa! / Merci au GDG Ottawa! ❄️**
 *Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Eastern Canada · Est du Canada)*

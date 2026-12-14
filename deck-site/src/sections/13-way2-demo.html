@@ -8,6 +8,10 @@
           Wi-Fi ON
         </span>
         <span class="badge badge--demo"><span lang="en">LIVE DEMO</span><span lang="fr">DÉMO LIVE</span></span>
+        <span class="w12-brand-chip">
+          <img class="w12-brand-chip__img" src="img/logo-antigravity.png" width="400" height="400" alt="" decoding="async" loading="lazy">
+          Antigravity
+        </span>
       </p>
       <h2 id="s13-title">
         <span class="w12-num-chip" aria-hidden="true">2</span>
@@ -21,7 +25,7 @@
 
     <ol class="pipeline" aria-label="Pipeline">
       <li class="pipeline__stage">
-        <span class="pipeline__icon" aria-hidden="true">🎞</span>
+        <span class="pipeline__icon pipeline__icon--logo" aria-hidden="true"><img class="pipeline__logo" src="img/logo-youtube.png" width="1024" height="717" alt="" decoding="async" loading="lazy"></span>
         <strong class="pipeline__name">YouTube · clip.mp4</strong>
         <span class="pipeline__meta"><span lang="en">URL or file</span><span lang="fr">URL ou fichier</span></span>
       </li>
@@ -125,11 +129,11 @@
         <g class="dg-zone dg-zone--neutral"><rect x="680" y="260" width="305" height="170" rx="14"/><text class="dg-zone__title" x="694" y="282">Google</text></g>
 
         <g class="dg-node" data-node="ui"><rect x="30" y="60" width="200" height="85" rx="10"/>
-          <text class="dg-t" x="130" y="92">Browser · Navigateur</text>
+          <text class="dg-t" x="130" y="92"><tspan lang="en">Browser</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">Navigateur</tspan></text>
           <text class="dg-s" x="130" y="118">HTML + JS · localhost:8000</text></g>
         <g class="dg-node" data-node="mp4"><rect x="30" y="390" width="200" height="80" rx="10"/>
           <text class="dg-t" x="130" y="422">clip.mp4</text>
-          <text class="dg-s" x="130" y="446">local file · fichier local</text></g>
+          <text class="dg-s" x="130" y="446"><tspan lang="en">local file</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">fichier local</tspan></text></g>
         <g class="dg-node" data-node="ys"><rect x="285" y="85" width="300" height="78" rx="10"/>
           <text class="dg-t" x="435" y="115">youtube_service</text>
           <text class="dg-s" x="435" y="140">youtube-transcript-api · yt-dlp</text></g>
@@ -138,14 +142,14 @@
           <text class="dg-s" x="435" y="250">faster-whisper · PyAV + Pillow</text></g>
         <g class="dg-node" data-node="ls"><rect x="285" y="305" width="300" height="100" rx="10"/>
           <text class="dg-t" x="435" y="333">llm_service</text>
-          <text class="dg-s" x="435" y="358">structured prompt · prompt structuré</text>
+          <text class="dg-s" x="435" y="358"><tspan lang="en">structured prompt</tspan><tspan class="dg-sep" aria-hidden="true"> · </tspan><tspan lang="fr">prompt structuré</tspan></text>
           <text class="dg-s" x="435" y="380">google-genai</text></g>
         <g class="dg-node" data-node="env"><rect x="285" y="432" width="300" height="46" rx="10"/>
           <text class="dg-s" x="435" y="460">.env → GEMINI_API_KEY</text></g>
         <g class="dg-node" data-node="yt"><rect x="700" y="78" width="265" height="100" rx="10"/>
           <text class="dg-t" x="832" y="106">YouTube</text>
-          <text class="dg-s" x="832" y="132">title · captions · audio</text>
-          <text class="dg-s" x="832" y="153">titre · sous-titres · audio</text></g>
+          <text class="dg-s" lang="en" x="832" y="132">title · captions · audio</text>
+          <text class="dg-s" lang="fr" x="832" y="153">titre · sous-titres · audio</text></g>
         <g class="dg-node" data-node="ga"><rect x="700" y="300" width="265" height="100" rx="10"/>
           <text class="dg-t" x="832" y="330">Gemini API</text>
           <text class="dg-s" x="832" y="355">Gemini 4 Hydrogen · Neon</text>
