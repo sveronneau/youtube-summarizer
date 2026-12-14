@@ -136,6 +136,7 @@ class DeckSyncRegressionTests(unittest.TestCase):
             "img/logo-gemini-notebook.png",
             "img/qr-linkedin.png",
             "img/qr-github.png",
+            "img/qr-gdg-montreal.png",
         }
 
         self.assertGreater(len(self.collector.imgs), 0)
@@ -236,6 +237,7 @@ class DeckSyncRegressionTests(unittest.TestCase):
 
         linkedin_url = "https://www.linkedin.com/in/stacyveronneau/"
         github_url = "https://github.com/sveronneau/youtube-summarizer"
+        gdg_url = "https://gdg.community.dev/gdg-montreal/"
 
         # deck-site Slide 27
         s27_match = re.search(
@@ -247,8 +249,10 @@ class DeckSyncRegressionTests(unittest.TestCase):
         s27_html = s27_match.group(1)
         self.assertIn(linkedin_url, s27_html)
         self.assertIn(github_url, s27_html)
+        self.assertIn(gdg_url, s27_html)
         self.assertIn("img/qr-linkedin.png", s27_html)
         self.assertIn("img/qr-github.png", s27_html)
+        self.assertIn("img/qr-gdg-montreal.png", s27_html)
 
         # DECK.md Slide 27
         deck_s27_match = re.search(r"## Slide 27 —.*", self.deck_md, flags=re.DOTALL)
@@ -256,8 +260,10 @@ class DeckSyncRegressionTests(unittest.TestCase):
         deck_s27 = deck_s27_match.group(0)
         self.assertIn(linkedin_url, deck_s27)
         self.assertIn(github_url, deck_s27)
+        self.assertIn(gdg_url, deck_s27)
         self.assertIn("qr-linkedin.png", deck_s27)
         self.assertIn("qr-github.png", deck_s27)
+        self.assertIn("qr-gdg-montreal.png", deck_s27)
 
 
 if __name__ == "__main__":

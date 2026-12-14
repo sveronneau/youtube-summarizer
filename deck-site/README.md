@@ -30,7 +30,7 @@ deck-site/
   src/_head.html       <head> (CSP, all css/js), header toolbar, slide rail, presenter HUD, <main>
   src/_foot.html       </main>, footer, keyboard-shortcuts <dialog>
   src/sections/NN-*.html   one <section class="slide"> per slide (01–27)
-  img/                 speaker portrait, 7 brand logos, LinkedIn & GitHub QR PNGs
+  img/                 speaker portrait, 7 brand logos, LinkedIn, GitHub & GDG Montréal QR PNGs
   css/  base.css (tokens, layout, chrome, presenter) · intro · diagram · ways12 · ways345 · scorecard · finale
   js/   app.js (shell behaviour) · intro · diagram · ways12 · ways345 · scorecard · finale
 ```
@@ -64,7 +64,7 @@ See [`CONTRACT.md`](CONTRACT.md) for the markup conventions and file ownership.
   step-through language-aware SVG architecture diagrams, Lemonade log replay, Audio Overview
   waveform, and official brand logos from `img/`.
 - Slides 25–27 (Finale): interactive scorecard, 3-question decision summary (`Prompt → Build → Ship`),
-  and Thank-you slide with LinkedIn + GitHub links and QR codes (`img/qr-linkedin.png`, `img/qr-github.png`).
+  and Thank-you slide with LinkedIn, GitHub & GDG Montréal links and QR codes (`img/qr-linkedin.png`, `img/qr-github.png`, `img/qr-gdg-montreal.png`).
 
 ## Keyboard shortcuts
 

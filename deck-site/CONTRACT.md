@@ -5,7 +5,7 @@ Goal: turn the **Story Arc** talk deck ("Prompt. Build. Ship." — GDG Ottawa ·
 Source of truth for all slide content: [`../DECK.md`](../DECK.md) (27 slides, already bilingual). Do not invent facts; reuse its wording. Event theme: Google colours (blue `#4285F4`, red `#EA4335`, yellow `#FBBC04`, green `#34A853`), dark `#1E1E1E` panels, light `#F1F3F4`, festive touches (❄ snowflakes, ornaments) used sparingly. Fonts: system stack + `"Google Sans", "Google Sans Text", Roboto` if available (no web-font downloads), monospace `"Google Sans Code", ui-monospace`.
 
 ## Hard rules
-1. **Static, zero dependencies, zero network.** No CDNs, no npm runtime deps, no web fonts, no external images. Visuals = local assets in `img/` (speaker portrait, 7 brand logos, LinkedIn & GitHub QR PNGs) + inline SVG + CSS. Must work when opened straight from disk (`file://`) — so **classic `<script defer>` only (no ES modules, no `fetch`)**.
+1. **Static, zero dependencies, zero network.** No CDNs, no npm runtime deps, no web fonts, no external images. Visuals = local assets in `img/` (speaker portrait, 7 brand logos, LinkedIn, GitHub & GDG Montréal QR PNGs) + inline SVG + CSS. Must work when opened straight from disk (`file://`) — so **classic `<script defer>` only (no ES modules, no `fetch`)**.
 2. **MWG first.** Before writing HTML/CSS/JS, run `npx -y modern-web-guidance@latest search "<2–5 word query>"` then `retrieve "<id>"` for each pattern you build (it needs network: if the sandbox blocks it, re-run the same command with BypassSandbox). Relevant topics: dark mode, respect OS text scale, scroll-driven animations, view transitions, reduced motion, tabs, dialog, copy button, accessible tables, popover/tooltips, container queries, accessibility, forms, security. Follow Baseline-widely-available features; use the guide's fallbacks for newer ones.
 3. **Security:** never use `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`. Build DOM with `createElement`/`textContent`/`<template>` cloning. A strict CSP `<meta>` lives in `_head.html` (owned by `shell`): `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'` → **no inline `<script>`, no inline `style=""` attributes, no `on*=` handlers.** Use classes and CSS custom properties set from JS via `el.style.setProperty` (allowed) only when needed.
 4. **Accessibility:** semantic landmarks, one `<h1>` (title slide), `<h2>` per section, keyboard-operable everything, visible focus, `prefers-reduced-motion` respected (all animation off/reduced), colour contrast AA in both themes, `rem`-based sizing (respect OS text scale), native `<dialog>` without `role="dialog"`/`aria-modal`, real `<button>`s.
@@ -21,7 +21,7 @@ deck-site/
   CONTRACT.md                coordinator
   src/_head.html             shell   – <!doctype>, <head> (CSP, meta, all <link rel=stylesheet> + <script defer> tags for EVERY css/js file below), header/nav/toolbar, <main> open
   src/_foot.html             shell   – </main>, footer
-  img/                       local raster assets (stacy-profile.jpg, 7 brand logos, qr-linkedin.png, qr-github.png)
+  img/                       local raster assets (stacy-profile.jpg, 7 brand logos, qr-linkedin.png, qr-github.png, qr-gdg-montreal.png)
   src/sections/01-title.html … 06-five-ways.html     shell
   src/sections/07-*.html … 14-*.html                  ways12
   src/sections/15-*.html … 24-*.html                  ways345
@@ -80,7 +80,7 @@ Each slide = one top-level `<section class="slide" id="sNN" data-slide="NN" data
 | 24 | which-one | ways345 | FIVE WAYS. WHICH ONE? | 37:20 | 5 |
 | 25 | scorecard | finale | full interactive scorecard | 37:25 | 120 |
 | 26 | build-or-not | finale | Prompt. Build. Ship. decision — 3 questions + closing quote | 39:25 | 180 |
-| 27 | thanks | finale | Thank you! / Merci! links + LinkedIn & GitHub QR codes | 42:25 | 60 |
+| 27 | thanks | finale | Thank you! / Merci! links + LinkedIn, GitHub & GDG Montréal QR codes | 42:25 | 60 |
 
 ## Done means
 - `node deck-site/build.mjs` succeeds and `deck-site/index.html` opens from disk with no console errors and no CSP violations.

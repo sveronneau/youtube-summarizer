@@ -637,8 +637,8 @@ flowchart LR
 | **LinkedIn** | <https://www.linkedin.com/in/stacyveronneau/> |
 | **GDG Montréal** | <https://gdg.community.dev/gdg-montreal/> |
 
-- **QR Codes (EN) :** Google Slides Slide 27 displays the **LinkedIn**, **GitHub**, and **GDG Montréal** QR codes; `deck-site/` displays the **LinkedIn** (`deck-site/img/qr-linkedin.png`) and **GitHub** (`deck-site/img/qr-github.png`) QR codes alongside the resource links.
-- **Codes QR (FR) :** La diapositive 27 de Google Slides affiche les codes QR **LinkedIn**, **GitHub** et **GDG Montréal**; `deck-site/` affiche les codes QR **LinkedIn** (`deck-site/img/qr-linkedin.png`) et **GitHub** (`deck-site/img/qr-github.png`) avec les liens ressources.
+- **QR Codes (EN) :** Google Slides Slide 27 and `deck-site/` both display all three QR codes: **LinkedIn** (`deck-site/img/qr-linkedin.png`), **GitHub** (`deck-site/img/qr-github.png`), and **GDG Montréal** (`deck-site/img/qr-gdg-montreal.png`) alongside the resource links.
+- **Codes QR (FR) :** La diapositive 27 de Google Slides et `deck-site/` affichent tous deux les trois codes QR : **LinkedIn** (`deck-site/img/qr-linkedin.png`), **GitHub** (`deck-site/img/qr-github.png`) et **GDG Montréal** (`deck-site/img/qr-gdg-montreal.png`) avec les liens ressources.
 
 **Thanks, GDG Ottawa! / Merci au GDG Ottawa! ❄️**
 *Stacy Véronneau — TELUS Digital · GDE (Cloud) · Org., GDG Montréal · President, GDG Montréal · Mentor GDG (Eastern Canada · Est du Canada)*
