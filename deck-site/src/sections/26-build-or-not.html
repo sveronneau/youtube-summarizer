@@ -5,7 +5,7 @@
       <p class="fin-sub"><span lang="en">Three questions. Only move on when you have a reason.</span> <span lang="fr">Trois questions. On avance seulement avec une raison.</span></p>
     </header>
 
-    <!-- Static three-question summary (always visible; the no-JS version of the wizard) -->
+    <!-- Three-question decision summary -->
     <ol class="bon-steps">
       <li class="bon-step bon-step--prompt reveal">
         <p class="bon-step__head"><span class="lane lane--prompt">PROMPT</span> <span class="bon-step__ways"><span lang="en">Ways 5, 4</span> <span lang="fr">Façons 5, 4</span></span></p>
@@ -29,118 +29,6 @@
         <p class="bon-step__next"><span lang="en">→ And don’t forget: keys out of Git, a budget alert, cleanup.</span> <span lang="fr">→ Sans oublier : clé API hors de Git, alerte de budget, ménage.</span></p>
       </li>
     </ol>
-
-    <!-- Interactive wizard (revealed by finale.js) -->
-    <div class="wiz" data-wizard hidden>
-      <div class="wiz__top">
-        <h3 class="wiz__title"><span class="wiz__spark" aria-hidden="true">✨</span> <span lang="en">Your turn: three questions, one way</span> <span lang="fr">À vous : trois questions, une façon</span></h3>
-        <ol class="wiz__track" aria-hidden="true">
-          <li class="wiz__stop wiz__stop--prompt" data-stop="1"><span>PROMPT</span></li>
-          <li class="wiz__stop wiz__stop--build" data-stop="2"><span>BUILD</span></li>
-          <li class="wiz__stop wiz__stop--ship" data-stop="3"><span>SHIP</span></li>
-          <li class="wiz__stop wiz__stop--done" data-stop="4"><span>★</span></li>
-        </ol>
-      </div>
-
-      <div class="wiz__step" data-step="1" role="group" aria-labelledby="s26-q1">
-        <p class="wiz__q" id="s26-q1" tabindex="-1">
-          <span class="lane lane--prompt">PROMPT</span>
-          <span class="wiz__count"><span lang="en">Question 1 of 3</span> <span lang="fr">Question 1 sur 3</span></span>
-          <strong class="wiz__qtext"><span lang="en">Can the model do the job?</span> <span lang="fr">Le modèle fait-il la job?</span></strong>
-        </p>
-        <div class="wiz__answers">
-          <button type="button" class="wiz__ans" data-way="5" data-choice-fr="Pour moi, une fois" data-choice-en="Just for me, once"><span lang="en">Yes, and it’s just for me, once</span> <span lang="fr">Oui, et c’est pour moi, une fois</span></button>
-          <button type="button" class="wiz__ans" data-go="2" data-choice-fr="Pour d’autres ou à répéter" data-choice-en="Others need it, or recurring"><span lang="en">Yes, but others need it, or it’s recurring</span> <span lang="fr">Oui, mais c’est pour d’autres ou à répéter</span></button>
-          <button type="button" class="wiz__ans" data-way="5" data-choice-fr="Pas encore validé" data-choice-en="Not validated yet"><span lang="en">I don’t know yet</span> <span lang="fr">Je ne sais pas encore</span></button>
-        </div>
-      </div>
-
-      <div class="wiz__step" data-step="2" role="group" aria-labelledby="s26-q2" hidden>
-        <p class="wiz__q" id="s26-q2" tabindex="-1">
-          <span class="lane lane--build">BUILD</span>
-          <span class="wiz__count"><span lang="en">Question 2 of 3</span> <span lang="fr">Question 2 sur 3</span></span>
-          <strong class="wiz__qtext"><span lang="en">What does it see, and where does it run?</span> <span lang="fr">Que voit le modèle, et où roule-t-il?</span></strong>
-        </p>
-        <div class="wiz__answers">
-          <button type="button" class="wiz__ans" data-way="2" data-choice-fr="Pour moi, le cloud est OK" data-choice-en="For me, cloud is fine"><span lang="en">For me, and cloud is fine</span> <span lang="fr">Pour moi, et le cloud est OK</span></button>
-          <button type="button" class="wiz__ans" data-way="3" data-choice-fr="Pour moi, aucune donnée ne sort" data-choice-en="For me, no data leaves"><span lang="en">For me, but no data can leave</span> <span lang="fr">Pour moi, mais aucune donnée ne sort</span></button>
-          <button type="button" class="wiz__ans" data-go="3" data-choice-fr="Quelqu’un d’autre doit l’utiliser" data-choice-en="Someone else has to use it"><span lang="en">Someone else has to use it</span> <span lang="fr">Quelqu’un d’autre doit l’utiliser</span></button>
-        </div>
-      </div>
-
-      <div class="wiz__step" data-step="3" role="group" aria-labelledby="s26-q3" hidden>
-        <p class="wiz__q" id="s26-q3" tabindex="-1">
-          <span class="lane lane--ship">SHIP</span>
-          <span class="wiz__count"><span lang="en">Question 3 of 3</span> <span lang="fr">Question 3 sur 3</span></span>
-          <strong class="wiz__qtext"><span lang="en">Where does it live, and who pays?</span> <span lang="fr">Où ça vit, et qui paie?</span></strong>
-        </p>
-        <div class="wiz__answers">
-          <button type="button" class="wiz__ans" data-way="1" data-choice-fr="Cloud Run : partager, réduire à zéro" data-choice-en="Cloud Run: share, scale to zero"><span lang="en">Cloud Run: share and scale to zero</span> <span lang="fr">Cloud Run : partager et réduire à zéro instance</span></button>
-          <button type="button" class="wiz__ans" data-way="4" data-choice-fr="AI Studio : publier vite" data-choice-en="AI Studio: publish fast"><span lang="en">AI Studio: publish fast</span> <span lang="fr">AI Studio : publier vite</span></button>
-          <button type="button" class="wiz__ans" data-way="3" data-choice-fr="La machine locale" data-choice-en="The local machine"><span lang="en">The local machine: nothing can leave</span> <span lang="fr">La machine locale : rien ne doit sortir</span></button>
-        </div>
-      </div>
-
-      <div class="wiz__result" data-wiz-result hidden>
-        <p class="wiz__path" data-wiz-path></p>
-        <h4 class="wiz__rhead" tabindex="-1" data-wiz-rhead><span lang="en">Our pick</span> <span lang="fr">Notre recommandation</span></h4>
-
-        <div class="wiz__card fin-way1" data-result="1" hidden>
-          <span class="fin-num fin-num--xl" aria-hidden="true">1</span>
-          <div>
-            <p class="wiz__name"><span lang="en">Way 1 · All-in on Google Cloud</span> <span lang="fr">Façon 1 · Tout dans Google Cloud</span></p>
-            <p class="wiz__lanes"><span class="lane lane--ship">SHIP</span> <code>Cloud Shell Editor · Cloud Run · Gemini</code></p>
-            <p lang="en">Cloud Run to share and scale to zero.</p>
-            <p lang="fr">Cloud Run pour partager et réduire à zéro instance.</p>
-            <p class="wiz__todo"><span lang="en">And don’t forget: keys out of Git, a budget alert, cleanup.</span> <span lang="fr">Sans oublier : clé API hors de Git, alerte de budget, ménage.</span></p>
-          </div>
-        </div>
-        <div class="wiz__card fin-way2" data-result="2" hidden>
-          <span class="fin-num fin-num--xl" aria-hidden="true">2</span>
-          <div>
-            <p class="wiz__name"><span lang="en">Way 2 · Local + Gemini API</span> <span lang="fr">Façon 2 · En local + API Gemini</span></p>
-            <p class="wiz__lanes"><span class="lane lane--build">BUILD</span> <code>Antigravity · FastAPI · Gemini API</code></p>
-            <p lang="en">The agent writes the code, you make the calls. Best for iterating.</p>
-            <p lang="fr">L’agent écrit le code, vous prenez les décisions. Idéal pour itérer.</p>
-          </div>
-        </div>
-        <div class="wiz__card fin-way3" data-result="3" hidden>
-          <span class="fin-num fin-num--xl" aria-hidden="true">3</span>
-          <div>
-            <p class="wiz__name"><span lang="en">Way 3 · Fully local + Gemma 4</span> <span lang="fr">Façon 3 · Tout en local + Gemma 4</span></p>
-            <p class="wiz__lanes"><span class="lane lane--build">BUILD</span> <code>Antigravity · FastAPI · Lemonade · Gemma 4</code></p>
-            <p lang="en">The local machine when nothing can leave. No Wi-Fi needed; best for privacy.</p>
-            <p lang="fr">La machine locale quand rien ne doit sortir. Pas de Wi-Fi requis; idéal pour la confidentialité.</p>
-          </div>
-        </div>
-        <div class="wiz__card fin-way4" data-result="4" hidden>
-          <span class="fin-num fin-num--xl" aria-hidden="true">4</span>
-          <div>
-            <p class="wiz__name"><span lang="en">Way 4 · Full SaaS. Let’s go!</span> <span lang="fr">Façon 4 · SaaS à fond. Let’s go!</span></p>
-            <p class="wiz__lanes"><span class="lane lane--prompt">PROMPT</span> <span class="lane lane--ship">SHIP</span> <code>AI Studio · Build · Publish</code></p>
-            <p lang="en">AI Studio to publish fast. Best for prototyping.</p>
-            <p lang="fr">AI Studio pour publier vite. Idéal pour prototyper.</p>
-            <p class="wiz__todo"><span lang="en">And don’t forget: keys out of Git, a budget alert, cleanup.</span> <span lang="fr">Sans oublier : clé API hors de Git, alerte de budget, ménage.</span></p>
-          </div>
-        </div>
-        <div class="wiz__card fin-way5" data-result="5" hidden>
-          <span class="fin-num fin-num--xl" aria-hidden="true">5</span>
-          <div>
-            <p class="wiz__name"><span lang="en">Way 5 · Why build it at all?</span> <span lang="fr">Façon 5 · Pourquoi coder, au fond?</span></p>
-            <p class="wiz__lanes"><span class="lane lane--prompt">PROMPT</span> <code>Gemini Notebook</code></p>
-            <p lang="en">Validate in Notebook or AI Studio before writing a line. For you, just once? You’re done.</p>
-            <p lang="fr">Validez avec Notebook ou AI Studio avant d’écrire une ligne. Pour vous, une fois? C’est réglé.</p>
-          </div>
-        </div>
-        <p class="wiz__see"><a href="#s25"><span lang="en">Compare in the scorecard</span> <span lang="fr">Comparer dans le pointage</span></a></p>
-      </div>
-
-      <div class="wiz__nav">
-        <button type="button" class="wiz__btn" data-wiz-back disabled><span aria-hidden="true">◀</span> <span lang="en">Back</span> <span lang="fr">Retour</span></button>
-        <button type="button" class="wiz__btn" data-wiz-restart><span aria-hidden="true">⟲</span> <span lang="en">Start over</span> <span lang="fr">Recommencer</span></button>
-      </div>
-      <p class="visually-hidden" role="status" data-wiz-status></p>
-    </div>
 
     <blockquote class="bon-quote" data-bon-quote>
       <p lang="en">Today, only one way in five had us writing code ourselves. The job is shifting: less typing, more deciding.</p>

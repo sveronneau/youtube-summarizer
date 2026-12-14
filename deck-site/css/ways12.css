@@ -77,6 +77,61 @@
 
 .w12-tagline { font-size: var(--step-1); font-style: italic; color: var(--muted); }
 
+.w12-brands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+@container (width > 48rem) {
+  .w12-brands { justify-content: start; }
+}
+
+.w12-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.w12-brand-pill__img {
+  display: block;
+  inline-size: 9.5rem;
+  block-size: auto;
+}
+
+.w12-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.85rem 0.25rem 0.35rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--text);
+}
+.w12-brand-chip--lg {
+  padding: 0.35rem 1rem 0.35rem 0.4rem;
+  font-size: var(--step-0);
+}
+.w12-brand-chip__img {
+  display: block;
+  inline-size: 1.45rem;
+  block-size: auto;
+  border-radius: 0.35rem;
+  flex: none;
+}
+.w12-brand-chip--lg .w12-brand-chip__img {
+  inline-size: 2.1rem;
+  border-radius: 0.45rem;
+}
+
 .w12-art {
   inline-size: min(100%, 24rem);
   block-size: auto;
@@ -223,9 +278,7 @@
   font-size: var(--step-2);
   font-weight: 700;
 }
-.w12-yt { inline-size: 2rem; block-size: auto; }
-.w12-yt rect { fill: #ff0000; }
-.w12-yt path { fill: #ffffff; }
+.w12-yt-logo { display: block; inline-size: 2rem; block-size: auto; flex: none; }
 
 .w12-field { display: grid; gap: 0.25rem; }
 .w12-field__label { font-size: var(--step--1); font-weight: 700; color: #3c4043; }
