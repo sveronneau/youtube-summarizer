@@ -132,7 +132,7 @@ def test_model_resolution() -> None:
 def test_bilingual_prompt_english_first() -> None:
     """Verify bilingual prompt defaults to English first, then French."""
     prompt, _, _, _ = _build_summary_prompt(
-        video_metadata={"title": "Demo", "author_name": "GDG Ottawa", "url": "https://youtu.be/dQw4w9WgXcQ"},
+        video_metadata={"title": "Demo", "author_name": "Google Developer Groups", "url": "https://youtu.be/dQw4w9WgXcQ"},
         transcript_text="Sample transcript content.",
         custom_context="",
         lang="bi",

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="text-scale" content="scale">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>AI Video Summarizer | GDG Ottawa — Learn, Build &amp; Jingle</title>
+    <title>AI Video Summarizer | Google Developer Groups</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
     <!-- Google Fonts & FontAwesome (pinned with SRI, anonymous CORS, and no-referrer) -->
@@ -26,37 +26,17 @@
     <!-- Locally vendored Marked.js & DOMPurify for 100% offline local Markdown rendering -->
     <script src="/static/vendor/marked.min.js?v=15.0.7"></script>
     <script src="/static/vendor/purify.min.js?v=3.2.4"></script>
-    <link rel="stylesheet" href="/static/style.css?v=3.4">
+    <link rel="stylesheet" href="/static/style.css?v=4.0">
 </head>
 
 <body>
 
-    <!-- Festive Winter Snowy Hills, Evergreens & Twinkling Stars SVG Art -->
-    <div class="townships-backdrop" aria-hidden="true">
-        <svg class="mountain-silhouette" viewBox="0 0 1440 220" fill="none" xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="none" aria-hidden="true">
-            <!-- Subtle Twinkling Winter Stars / Snowflakes -->
-            <circle cx="140" cy="42" r="2.2" fill="rgba(217, 119, 6, 0.28)"></circle>
-            <circle cx="320" cy="28" r="1.8" fill="rgba(26, 115, 232, 0.22)"></circle>
-            <circle cx="590" cy="36" r="2.4" fill="rgba(198, 40, 40, 0.22)"></circle>
-            <circle cx="840" cy="24" r="2" fill="rgba(217, 119, 6, 0.26)"></circle>
-            <circle cx="1110" cy="40" r="2.3" fill="rgba(26, 115, 232, 0.22)"></circle>
-            <circle cx="1310" cy="30" r="1.8" fill="rgba(198, 40, 40, 0.20)"></circle>
-            <!-- Frosty Winter Sky Drift -->
-            <path d="M0,128 Q220,70 460,115 T920,82 T1440,104 L1440,220 L0,220 Z"
-                fill="rgba(26, 115, 232, 0.06)"></path>
-            <!-- Warm Crimson & Snow Holiday Ridge -->
-            <path d="M0,154 Q260,104 540,145 T1040,114 T1440,136 L1440,220 L0,220 Z"
-                fill="rgba(198, 40, 40, 0.05)"></path>
-            <!-- Foreground Evergreen Pine Horizon -->
-            <path d="M0,185 Q120,164 240,180 T480,164 T720,180 T960,164 T1200,180 T1440,168 L1440,220 L0,220 Z"
-                fill="rgba(15, 123, 71, 0.10)"></path>
-        </svg>
-    </div>
+    <!-- Google / GDG 4-Color Developer Accent Bar -->
+    <div class="gdg-accent-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
     <div class="app-container">
 
-        <!-- GDG Ottawa Header -->
+        <!-- Google Developer Groups Header -->
         <header class="devfest-header">
             <div class="lang-bar-container">
                 <div class="lang-pill-group" role="group" aria-labelledby="lang-group-label">
@@ -70,23 +50,22 @@
 
             <div class="header-badges-row">
                 <div class="devfest-badge">
-                    <span class="pine-icon" aria-hidden="true">🎄</span>
-                    <span class="badge-title">GDG Ottawa</span>
+                    <span class="gdg-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <span class="badge-title">{ GDG }</span>
                     <span class="badge-sep" aria-hidden="true">•</span>
-                    <span class="badge-sub">Learn, Build &amp; Jingle</span>
-                    <span class="mountain-icon" aria-hidden="true">✨</span>
+                    <span class="badge-sub">Prompt. Build. Ship.</span>
                 </div>
             </div>
 
             <h1 class="main-title" id="main-title">
                 <span data-i18n="titlePrefix">AI Video Summarizer</span>
-                <span class="accent-text">Learn, Build &amp; Jingle</span>
+                <span class="accent-text">Prompt. Build. Ship.</span>
             </h1>
             <p class="subtitle" id="header-subtitle" data-i18n="subtitle">
-                Show &amp; Tell · Follow-Along for Builders / Démo à suivre en direct (Bâtisseurs) • GDG Ottawa
+                Show &amp; Tell · Follow-Along for Builders / Démo à suivre en direct (Bâtisseurs) • Google Developer Groups
             </p>
             <p class="event-meta-pill" data-i18n="eventMeta">
-                🎄 Live Show &amp; Tell · Follow-Along (Builders) / En direct (Bâtisseurs) • Dec 15 / 15 déc. 2026 • 5:00–7:00 PM EST ☕
+                Live Show &amp; Tell · Follow-Along (Builders) / En direct (Bâtisseurs) • Gemini 4 &amp; Local Gemma 4
             </p>
         </header>
 
@@ -364,11 +343,11 @@
             <!-- Loading / Progress State with Cancel Control -->
             <div id="loading-container" class="loading-card hidden">
                 <div class="loading-spinner" aria-hidden="true">
-                    <span class="pine-spin">🎄</span>
+                    <span class="pine-spin">⚡</span>
                 </div>
                 <h2 id="loading-status" class="loading-heading" role="status" aria-live="polite" data-i18n="loadingTitle">Extracting transcript and generating summary... / Extraction de la transcription...</h2>
                 <progress class="loading-progress" aria-labelledby="loading-status"></progress>
-                <p class="loading-sub" data-i18n="loadingSub">Brewing with GDG Ottawa holiday cheer / Magie des Fêtes GDG Ottawa ☕🎄</p>
+                <p class="loading-sub" data-i18n="loadingSub">Generating your summary / Traitement en cours...</p>
                 <button type="button" id="btn-cancel" class="btn-cancel">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                     <span data-i18n="btnCancel">Cancel / Annuler</span>
@@ -435,7 +414,7 @@
             </div>
         </main>
 
-        <!-- GDG Ottawa Holiday Footer -->
+        <!-- Google Developer Groups Footer -->
         <footer class="devfest-footer">
             <div class="footer-speaker">
                 <img src="/static/stacy-profile.jpg" alt="Stacy Véronneau" class="footer-speaker-avatar" width="320" height="320" loading="lazy" decoding="async">
@@ -445,19 +424,19 @@
                 </div>
             </div>
             <div class="footer-badges">
-                <span class="footer-badge">🎄 Learn, Build &amp; Jingle</span>
-                <span class="footer-badge">⚡ GDG Ottawa</span>
-                <span class="footer-badge">📅 Dec 15, 2026 • 5:00–7:00 PM EST</span>
-                <span class="footer-badge">🛠️ Builders Show &amp; Tell · Follow-Along</span>
+                <span class="footer-badge">Prompt. Build. Ship.</span>
+                <span class="footer-badge">{ GDG } Google Developer Groups</span>
+                <span class="footer-badge">Gemini 4 &amp; Gemma 4 (Lemonade)</span>
+                <span class="footer-badge">Builders Show &amp; Tell · Follow-Along</span>
             </div>
             <p class="footer-copy">
-                <span data-i18n="footerText">Built for / Conçu pour <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • Builders Show &amp; Tell (Dec 15 / 15 déc. 2026) • <strong>Tokens &amp; Hot Cocoa</strong></span>
+                <span data-i18n="footerText">Built for / Conçu pour <strong>Google Developer Groups — Prompt. Build. Ship.</strong> • Builders Show &amp; Tell</span>
             </p>
         </footer>
 
     </div>
 
-    <script src="/static/app.js?v=3.6"></script>
+    <script src="/static/app.js?v=4.0"></script>
 </body>
 
 </html>

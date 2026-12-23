@@ -1,5 +1,5 @@
 /**
- * Video Summarizer - GDG Ottawa (Learn, Build & Jingle) Frontend Controller
+ * Video Summarizer - Google Developer Groups (Prompt. Build. Ship.) Frontend Controller
  * Full Bilingual Interface (EN / EN-FR / FR) with Live NDJSON Streaming & Accessibility
  */
 
@@ -54,12 +54,12 @@
 
     const translations = {
         fr: {
-            pageTitle: "Sommaire Vidéo IA | GDG Ottawa — Learn, Build & Jingle",
+            pageTitle: "Sommaire Vidéo IA | Google Developer Groups",
             langLabel: "Langue :",
             tablistLabel: "Mode de source média",
             titlePrefix: "Sommaire Vidéo",
-            subtitle: "Démo Show & Tell à suivre en direct pour bâtisseurs • Propulsé par GDG Ottawa",
-            eventMeta: "🎄 Show & Tell en direct (Bâtisseurs) • 15 déc. 2026 • 17 h à 19 h HNE • Suivez avec votre boisson chaude ☕",
+            subtitle: "Démo Show & Tell à suivre en direct pour bâtisseurs • Google Developer Groups",
+            eventMeta: "Show & Tell en direct (Bâtisseurs) • Gemini 4 & Gemma 4 en local",
             tabYoutube: "Lien YouTube",
             tabUpload: "Fichier Vidéo ou Audio",
             labelYoutube: "Lien de la vidéo YouTube",
@@ -114,7 +114,7 @@
             stageTranscript: "Étape 1/2 : Extraction des sous-titres ou de l'audio...",
             stageFrames: "Étape 1/2 : Extraction d'images clés visuelles de la vidéo...",
             stageLlm: "Étape 2/2 : Rédaction du sommaire en direct...",
-            loadingSub: "Traitement en cours avec la magie des Fêtes de GDG Ottawa ☕🎄",
+            loadingSub: "Traitement en cours...",
             errorTitleDefault: "Impossible de générer le sommaire",
             btnCopy: "Copier le résumé",
             btnCopied: "Copié !",
@@ -122,17 +122,17 @@
             btnViewTranscript: "Voir la transcription",
             btnHideTranscript: "Masquer la transcription",
             titleTranscript: "Transcription complète",
-            footerText: "Conçu pour <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • Show &amp; Tell à suivre en direct — Bâtisseurs (15 déc. 2026) • Propulsé par <strong>Tokens &amp; Chocolat Chaud</strong>",
+            footerText: "Conçu pour <strong>Google Developer Groups — Prompt. Build. Ship.</strong> • Show &amp; Tell à suivre en direct — Bâtisseurs",
             transcriptLines: "lignes",
             ytPlaceholder: "https://www.youtube.com/watch?v=..."
         },
         en: {
-            pageTitle: "AI Video Summarizer | GDG Ottawa — Learn, Build & Jingle",
+            pageTitle: "AI Video Summarizer | Google Developer Groups",
             langLabel: "Language:",
             tablistLabel: "Media source mode",
             titlePrefix: "AI Video Summarizer",
-            subtitle: "Builders Show & Tell • Live Follow-Along Session • Powered by GDG Ottawa",
-            eventMeta: "🎄 Live Show & Tell · Follow-Along (Builders) • Dec 15, 2026 • 5:00–7:00 PM EST • Bring your cozy beverage ☕",
+            subtitle: "Builders Show & Tell • Live Follow-Along Session • Google Developer Groups",
+            eventMeta: "Live Show & Tell · Follow-Along (Builders) • Gemini 4 & Local Gemma 4",
             tabYoutube: "YouTube Link",
             tabUpload: "Upload Video or Audio",
             labelYoutube: "YouTube Video Link",
@@ -187,7 +187,7 @@
             stageTranscript: "Step 1/2: Extracting captions or audio track...",
             stageFrames: "Step 1/2: Extracting visual keyframes from video...",
             stageLlm: "Step 2/2: Streaming summary live...",
-            loadingSub: "Brewing your summary with GDG Ottawa holiday cheer & cozy vibes ☕🎄",
+            loadingSub: "Generating your summary...",
             errorTitleDefault: "Unable to generate summary",
             btnCopy: "Copy Summary",
             btnCopied: "Copied!",
@@ -195,17 +195,17 @@
             btnViewTranscript: "View Transcript",
             btnHideTranscript: "Hide Transcript",
             titleTranscript: "Full Transcript",
-            footerText: "Built for <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • Builders Show &amp; Tell · Follow-Along (Dec 15, 2026) • Powered by <strong>Tokens &amp; Hot Cocoa</strong>",
+            footerText: "Built for <strong>Google Developer Groups — Prompt. Build. Ship.</strong> • Builders Show &amp; Tell · Follow-Along",
             transcriptLines: "lines",
             ytPlaceholder: "https://www.youtube.com/watch?v=..."
         },
         bi: {
-            pageTitle: "AI Video Summarizer • Sommaire Vidéo IA | GDG Ottawa — Learn, Build & Jingle",
+            pageTitle: "AI Video Summarizer • Sommaire Vidéo IA | Google Developer Groups",
             langLabel: "Language / Langue:",
             tablistLabel: "Media source / Source média",
             titlePrefix: "AI Video Summarizer",
-            subtitle: "Show &amp; Tell · Follow-Along for Builders / Démo à suivre en direct (Bâtisseurs) • GDG Ottawa",
-            eventMeta: "🎄 Live Show &amp; Tell · Follow-Along (Builders) / En direct (Bâtisseurs) • Dec 15 / 15 déc. 2026 • 5:00–7:00 PM / 17h–19h EST ☕",
+            subtitle: "Show &amp; Tell · Follow-Along for Builders / Démo à suivre en direct (Bâtisseurs) • Google Developer Groups",
+            eventMeta: "Live Show &amp; Tell · Follow-Along (Builders) / En direct (Bâtisseurs) • Gemini 4 &amp; Local Gemma 4",
             tabYoutube: "YouTube Link / Lien YouTube",
             tabUpload: "Upload Media / Fichier Vidéo ou Audio",
             labelYoutube: "YouTube Video Link / Lien de la vidéo YouTube",
@@ -260,7 +260,7 @@
             stageTranscript: "Step 1/2: Extracting transcript... / Étape 1/2 : Extraction transcription...",
             stageFrames: "Step 1/2: Extracting video keyframes... / Étape 1/2 : Lecture visuelle...",
             stageLlm: "Step 2/2: Streaming summary... / Étape 2/2 : Génération en direct...",
-            loadingSub: "Brewing with GDG Ottawa holiday cheer / Magie des Fêtes GDG Ottawa ☕🎄",
+            loadingSub: "Generating your summary / Traitement en cours...",
             errorTitleDefault: "Unable to generate summary / Impossible de générer le sommaire",
             btnCopy: "Copy / Copier",
             btnCopied: "Copied! / Copié !",
@@ -268,7 +268,7 @@
             btnViewTranscript: "View Transcript / Voir la transcription",
             btnHideTranscript: "Hide Transcript / Masquer la transcription",
             titleTranscript: "Full Transcript / Transcription complète",
-            footerText: "Built for / Conçu pour <strong>GDG Ottawa — Learn, Build &amp; Jingle</strong> 🎄✨ • Builders Show &amp; Tell (Dec 15 / 15 déc. 2026) • <strong>Tokens &amp; Hot Cocoa</strong>",
+            footerText: "Built for / Conçu pour <strong>Google Developer Groups — Prompt. Build. Ship.</strong> • Builders Show &amp; Tell",
             transcriptLines: "lines / lignes",
             ytPlaceholder: "https://www.youtube.com/watch?v=..."
         }
@@ -1126,7 +1126,7 @@
             ? state.currentVideoData.metadata.title
             : 'summary';
         const cleanTitle = title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-        const filename = `${cleanTitle}_gdg_ottawa_summary.md`;
+        const filename = `${cleanTitle}_gdg_summary.md`;
 
         const blob = new Blob([state.currentSummaryMarkdown], { type: 'text/markdown;charset=utf-8;' });
         const url = URL.createObjectURL(blob);

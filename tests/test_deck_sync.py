@@ -1,4 +1,4 @@
-"""Stdlib-only black-box regression tests for Release 30 deck synchronization and deck-site invariants."""
+"""Stdlib-only black-box regression tests for Release 31 deck synchronization and deck-site invariants."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -63,7 +63,7 @@ def _extract_figure_svg(html_text: str, figure_id: str) -> str:
 
 
 class DeckSyncRegressionTests(unittest.TestCase):
-    """Black-box acceptance & regression suite for Release 30 talk artifacts."""
+    """Black-box acceptance & regression suite for Release 31 talk artifacts."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -74,13 +74,26 @@ class DeckSyncRegressionTests(unittest.TestCase):
         cls.collector.feed(cls.index_html)
 
     def test_forbidden_strings_and_paths_absent(self) -> None:
-        """Verify zero stale merger names, Release 28/29, Workshop/Atelier, Slide 26 wizard text, or local paths."""
-        targets = [DECK_MD, README_MD, *_iter_deck_site_text_files()]
+        """Verify zero stale merger names, chapter/event branding, old releases, Workshop/Atelier, Slide 26 wizard text, or local paths."""
+        app_targets = [
+            REPO_ROOT / "run.py",
+            REPO_ROOT / "app" / "main.py",
+            REPO_ROOT / "app" / "static" / "index.html",
+            REPO_ROOT / "app" / "static" / "style.css",
+            REPO_ROOT / "app" / "static" / "app.js",
+        ]
+        targets = [DECK_MD, README_MD, *_iter_deck_site_text_files(), *app_targets]
         forbidden_patterns = [
             ("GDG Cloud Montréal / Montreal", re.compile(r"GDG\s+Cloud\s+Montr[eé]al", re.IGNORECASE)),
             ("Duplicate GDG Montréal role", re.compile(r"Org\.,\s*GDG\s+Montr[eé]al.*President,\s*GDG\s+Montr[eé]al", re.IGNORECASE)),
+            ("GDG Ottawa", re.compile(r"GDG\s+Ottawa", re.IGNORECASE)),
+            ("Learn, Build & Jingle", re.compile(r"Learn,\s*Build\s*(?:&|&amp;)\s*Jingle", re.IGNORECASE)),
+            ("2026-12-15 date", re.compile(r"2026-12-15")),
+            ("December 15, 2026", re.compile(r"December\s+15,\s*2026", re.IGNORECASE)),
+            ("15 décembre 2026", re.compile(r"15\s+d[eé]cembre\s+2026", re.IGNORECASE)),
             ("Release 28", re.compile(r"Release\s+28\b")),
             ("Release 29", re.compile(r"Release\s+29\b")),
+            ("Release 30", re.compile(r"Release\s+30\b")),
             ("Workshop", re.compile(r"\bWorkshop\b", re.IGNORECASE)),
             ("Atelier", re.compile(r"\bAtelier\b", re.IGNORECASE)),
             ("Your turn: three questions, one way", re.compile(r"Your turn:\s*three questions,\s*one way", re.IGNORECASE)),
@@ -100,31 +113,31 @@ class DeckSyncRegressionTests(unittest.TestCase):
 
         self.assertEqual(hits, [], f"Forbidden terms/paths found:\n" + "\n".join(hits))
 
-    def test_release_30_synchronized(self) -> None:
-        """Verify Release 30 (and timestamp 2026-12-14 15:30) plus whisper-v3-turbo-FLM across active artifacts."""
-        expected_ts = "2026-12-14 15:30"
+    def test_release_31_synchronized(self) -> None:
+        """Verify Release 31 (and timestamp 2026-12-23 12:30) plus whisper-v3-turbo-FLM across active artifacts."""
+        expected_ts = "2026-12-23 12:30"
 
-        self.assertIn("Release 30", self.deck_md)
+        self.assertIn("Release 31", self.deck_md)
         self.assertIn(expected_ts, self.deck_md)
         self.assertIn("whisper-v3-turbo-FLM", self.deck_md)
 
-        self.assertIn("Release 30", self.readme_md)
+        self.assertIn("Release 31", self.readme_md)
         self.assertIn("whisper-v3-turbo-FLM", self.readme_md)
 
         title_html = (DECK_SITE / "src" / "sections" / "01-title.html").read_text(encoding="utf-8")
-        self.assertIn("Release 30", title_html)
+        self.assertIn("Release 31", title_html)
         self.assertIn(expected_ts, title_html)
 
         foot_html = (DECK_SITE / "src" / "_foot.html").read_text(encoding="utf-8")
-        self.assertEqual(foot_html.count("Release 30"), 2, "Expected Release 30 in both EN and FR footer spans")
+        self.assertEqual(foot_html.count("Release 31"), 2, "Expected Release 31 in both EN and FR footer spans")
 
         deck_site_readme = (DECK_SITE / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Release 30", deck_site_readme)
+        self.assertIn("Release 31", deck_site_readme)
 
         deck_site_contract = (DECK_SITE / "CONTRACT.md").read_text(encoding="utf-8")
-        self.assertIn("Release 30", deck_site_contract)
+        self.assertIn("Release 31", deck_site_contract)
 
-        self.assertIn("Release 30", self.index_html)
+        self.assertIn("Release 31", self.index_html)
         self.assertIn(expected_ts, self.index_html)
 
         s16_match = re.search(

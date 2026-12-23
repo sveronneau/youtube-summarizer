@@ -25,7 +25,7 @@ youtube-summarizer/
 │   └── static/                     # Zero-build summarizer web UI
 │       ├── index.html              # Single-page app HTML with bilingual data-i18n hooks
 │       ├── app.js                  # Frontend controller, NDJSON stream reader, safeSetHTML Markdown renderer
-│       ├── style.css               # GDG Ottawa holiday theme styles
+│       ├── style.css               # Google/GDG 4-color developer theme styles
 │       ├── favicon.ico             # Root favicon served at /favicon.ico
 │       ├── favicon.svg             # Vector favicon
 │       ├── stacy-profile.jpg       # Speaker avatar in footer

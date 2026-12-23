@@ -1,10 +1,10 @@
-# 🎄✨ GDG Ottawa — Learn, Build & Jingle • AI Video & Song Summarizer
+# Google Developer Groups — Prompt. Build. Ship. • AI Video & Song Summarizer
 
-Bilingual (**EN / FR**) AI-powered YouTube and local media (video/audio) summarizer, updated for **"Prompt. Build. Ship."** at **GDG Ottawa — Learn, Build & Jingle** (**Dec 15, 2026 • 5:00–7:00 PM EST • Online Show & Tell · Follow-Along Session for Builders**).
+Bilingual (**EN / FR**) AI-powered YouTube and local media (video/audio) summarizer built for **"Prompt. Build. Ship."** (**Google Developer Groups — Show & Tell · Follow-Along Session for Builders**).
 
 The session takes one task—summarizing a video—and shows five ways builders can tackle it, ready to follow along live or afterward. **This repository is the app behind Ways 2 and 3.** Ways 1, 4, and 5 live elsewhere and are summarized below so you can reproduce the entire set.
 
-📊 **Talk slides / Diapositives de la conférence :** [DECK.md](./DECK.md) (`Release 30`, 27 slides) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
+📊 **Talk slides / Diapositives :** [DECK.md](./DECK.md) (`Release 31`, 27 slides) · [Google Slides](https://docs.google.com/presentation/d/1i-ieLYZEYNI8sJBeOQ2NtxfSNQqWbFaN4cOuw8AxfA4/edit) · 🌐 **Interactive website / Site interactif :** [deck-site/](./deck-site/README.md) (open `deck-site/index.html`)
 
 ---
 
@@ -134,18 +134,18 @@ Edit `.env` as needed (already gitignored):
 - `LEMONADE_API_KEY` — Optional Bearer token if your Lemonade Server enables auth
 - `LEMONADE_DEFAULT_MODEL` — Fallback Lemonade model ID when none is selected (default `Gemma-4-E4B-it-GGUF`)
 - `LEMONADE_ASR_ENABLED` — Auto-detect loaded Lemonade ASR models via `/api/v1/health` (`1` default; set `0` to force CPU `faster-whisper`)
-- `HOST` / `PORT` / `DEV_RELOAD` / `MAX_CONCURRENT_TRANSCRIPTIONS` — server bind (`0.0.0.0:8000` by default), reload, and Whisper concurrency cap (`2`)
+- `HOST` / `PORT` / `DEV_RELOAD` / `LOG_LEVEL` / `MAX_CONCURRENT_TRANSCRIPTIONS` — server bind (`0.0.0.0:8000` by default), reload, log verbosity (`info` default; `debug` / `trace` supported), and Whisper concurrency cap (`2`)
 
 **macOS / Linux:**
 ```bash
 .venv/bin/python run.py --warmup   # once while online: caches Faster-Whisper offline
-.venv/bin/python run.py
+.venv/bin/python run.py            # add --trace or --log-level debug for verbose logs
 ```
 
 **Windows (PowerShell):**
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 run.py --warmup   # once while online
-.\.venv\Scripts\python.exe -X utf8 run.py
+.\.venv\Scripts\python.exe -X utf8 run.py            # add --trace or --log-level debug for verbose logs
 ```
 
 Open `http://localhost:8000`.

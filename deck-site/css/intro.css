@@ -48,20 +48,15 @@ html[data-lang="both"] .hero__lede > [lang="fr"] { font-size: 0.7em; }
 .orbit__ball--green { fill: var(--g-green); }
 .orbit__spin, .orbit__ball { transform-box: view-box; transform-origin: 200px 200px; }
 .play { transform-box: fill-box; transform-origin: center; }
-.snow__flake { font-size: 22px; fill: var(--blue-text); opacity: 0.55; }
 @media (prefers-reduced-motion: no-preference) {
   .orbit__spin { animation: spin 40s linear infinite; }
   .play { animation: beat 2.4s var(--ease-out) infinite; }
-  .snow__flake { animation: drift 6s ease-in-out infinite alternate; }
-  .snow__flake--2 { animation-delay: -2s; }
-  .snow__flake--3 { animation-delay: -4s; }
   .hero__word { animation: word-in 0.7s var(--ease-out) backwards; }
   .hero__word--2 { animation-delay: 0.15s; }
   .hero__word--3 { animation-delay: 0.3s; }
 }
 @keyframes spin { to { rotate: 360deg; } }
 @keyframes beat { 0%, 70%, 100% { scale: 1; } 80% { scale: 1.08; } }
-@keyframes drift { to { translate: 0 12px; rotate: 30deg; } }
 @keyframes word-in { from { opacity: 0; translate: 0 0.4em; } }
 
 /* ---------- 02 Question ---------- */

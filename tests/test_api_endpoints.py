@@ -158,7 +158,7 @@ async def run_endpoint_tests() -> None:
                 "app.main.get_video_transcript",
                 return_value={
                     "success": True,
-                    "transcript_text": "Hello GDG Ottawa Learn, Build & Jingle!",
+                    "transcript_text": "Hello Google Developer Groups Builders!",
                     "language_name": "French",
                     "segment_count": 1,
                 },
@@ -235,7 +235,7 @@ async def run_endpoint_tests() -> None:
                 "app.main.get_video_transcript",
                 return_value={
                     "success": True,
-                    "transcript_text": "Hello GDG Ottawa Builders Show & Tell!",
+                    "transcript_text": "Hello Google Developer Groups Builders Show & Tell!",
                     "language_name": "English",
                     "segment_count": 1,
                 },

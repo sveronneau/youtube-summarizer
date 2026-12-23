@@ -7,12 +7,47 @@ import logging
 import os
 import shutil
 import tempfile
+import time
 from typing import Any, AsyncIterator, Dict, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 
 load_dotenv()
+
+
+def _configure_logging() -> None:
+    """Configure app and safe third-party log verbosity from LOG_LEVEL."""
+    trace_level = 5
+    logging.addLevelName(trace_level, "TRACE")
+    level_map = {
+        "trace": trace_level,
+        "debug": logging.DEBUG,
+        "info": logging.INFO,
+        "warning": logging.WARNING,
+        "error": logging.ERROR,
+        "critical": logging.CRITICAL,
+    }
+    raw_level = os.getenv("LOG_LEVEL", "info").strip().lower()
+    py_level = level_map.get(raw_level, logging.INFO)
+
+    app_logger = logging.getLogger("app")
+    app_logger.setLevel(py_level)
+    if not app_logger.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(
+            logging.Formatter("%(asctime)s %(levelname)-5s [%(name)s] %(message)s")
+        )
+        app_logger.addHandler(handler)
+    app_logger.propagate = False
+
+    if py_level <= logging.DEBUG:
+        logging.getLogger("httpx").setLevel(logging.INFO)
+        # Keep httpcore quiet so raw HTTP headers / API keys are never logged.
+        logging.getLogger("httpcore").setLevel(logging.WARNING)
+
+
+_configure_logging()
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -62,10 +97,10 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Video Summarizer • GDG Ottawa — Learn, Build & Jingle",
+    title="Video Summarizer • Google Developer Groups",
     description=(
         "Summarize YouTube videos & local media files using Lemonade Server & Gemini 4 models "
-        "- GDG Ottawa Learn, Build & Jingle — Show & Tell · Follow-Along Session for Builders (Dec 15, 2026)"
+        "— Prompt. Build. Ship. Show & Tell · Follow-Along Session for Builders"
     ),
     version="2.2.0",
     lifespan=lifespan,
@@ -74,11 +109,21 @@ app = FastAPI(
 
 @app.middleware("http")
 async def add_security_headers(request: Request, call_next: Any) -> Any:
-    """Attach baseline security and referrer-privacy headers to all responses."""
+    """Attach baseline security headers and optionally trace request timings."""
+    started = time.perf_counter()
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    if logger.isEnabledFor(logging.DEBUG):
+        elapsed_ms = (time.perf_counter() - started) * 1000.0
+        logger.debug(
+            "HTTP %s %s -> %s (%.1f ms)",
+            request.method,
+            request.url.path,
+            response.status_code,
+            elapsed_ms,
+        )
     return response
 
 
@@ -162,7 +207,7 @@ async def serve_index() -> Any:
     if os.path.exists(index_path):
         return FileResponse(index_path, headers={"Cache-Control": "no-cache"})
     return {
-        "message": "Welcome to Video Summarizer (GDG Ottawa — Learn, Build & Jingle) API"
+        "message": "Welcome to Video Summarizer (Google Developer Groups — Prompt. Build. Ship.) API"
     }
 
 
