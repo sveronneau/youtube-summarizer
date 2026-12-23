@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entry point for the GDG Ottawa — Learn, Build & Jingle Video Summarizer FastAPI server."""
+"""Entry point for the Google Developer Groups — Prompt. Build. Ship. Video Summarizer FastAPI server."""
 
 import os
 from pathlib import Path
@@ -65,6 +65,20 @@ def get_lan_ip() -> str:
         return "127.0.0.1"
 
 
+def _resolve_log_level(argv: list[str]) -> str:
+    """Resolve the uvicorn/app log level from CLI flags or LOG_LEVEL env var."""
+    valid_levels = {"critical", "error", "warning", "info", "debug", "trace"}
+    raw = os.getenv("LOG_LEVEL", "info").strip().lower()
+    if "--trace" in argv:
+        raw = "trace"
+    for idx, arg in enumerate(argv):
+        if arg == "--log-level" and idx + 1 < len(argv):
+            raw = argv[idx + 1].strip().lower()
+        elif arg.startswith("--log-level="):
+            raw = arg.split("=", 1)[1].strip().lower()
+    return raw if raw in valid_levels else "info"
+
+
 if __name__ == "__main__":
     from app.transcription_service import (
         detect_loaded_lemonade_asr_model,
@@ -83,18 +97,21 @@ if __name__ == "__main__":
     port = int(os.getenv("PORT", "8000"))
     host = os.getenv("HOST", "0.0.0.0")
     reload_enabled = os.getenv("DEV_RELOAD", "true").lower() in ("1", "true", "yes")
+    log_level = _resolve_log_level(sys.argv[1:])
+    os.environ["LOG_LEVEL"] = log_level
     app_dir = str(Path(__file__).resolve().parent / "app")
     whisper_ready = is_whisper_model_cached(whisper_size)
     lemonade_asr = detect_loaded_lemonade_asr_model()
 
     print("=" * 64)
-    print(" 🎄✨  Video Summarizer • GDG Ottawa")
-    print("     Learn, Build & Jingle • Dec 15, 2026 (5:00–7:00 PM EST) • Builders Show & Tell · Follow-Along")
+    print(" Video Summarizer • Google Developer Groups")
+    print(" Prompt. Build. Ship. • Builders Show & Tell · Follow-Along")
     print("=" * 64)
     print(f" > Local URL:     http://localhost:{port}")
     if lan_ip and lan_ip != "127.0.0.1" and host == "0.0.0.0":
         print(f" > Network (LAN): http://{lan_ip}:{port}")
     print(f" > Listening on:  {host}:{port} (reload={'on' if reload_enabled else 'off'})")
+    print(f" > Log Level:     {log_level.upper()}")
     print(f" > Python:        {sys.version.split()[0]} ({sys.executable})")
     if lemonade_asr:
         asr_meta = " / ".join(
@@ -115,6 +132,8 @@ if __name__ == "__main__":
         "app.main:app",
         host=host,
         port=port,
+        log_level=log_level,
+        access_log=True,
         reload=reload_enabled,
         reload_dirs=[app_dir] if reload_enabled else None,
     )

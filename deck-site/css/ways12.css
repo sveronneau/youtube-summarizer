@@ -164,12 +164,10 @@
 }
 .w12-art__spark { fill: var(--g-yellow); stroke: var(--text); stroke-width: 1; }
 .w12-art__wifi path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
-.w12-art__snow path { fill: none; stroke: var(--g-blue); stroke-width: 2.5; stroke-linecap: round; opacity: 0.7; }
 
 @media (prefers-reduced-motion: no-preference) {
   .w12-art__flow { animation: w12-dash 1.2s linear infinite; }
   .w12-art__spark { transform-box: fill-box; transform-origin: center; animation: w12-twinkle 2.8s ease-in-out infinite; }
-  .w12-art__snow { animation: w12-spin 14s linear infinite; }
   .w12-art__wifi path { animation: w12-wave 2.4s ease-in-out infinite; }
   .w12-art__wifi path:nth-child(2) { animation-delay: 0.25s; }
   .w12-art__wifi path:nth-child(3) { animation-delay: 0.5s; }
@@ -199,12 +197,8 @@
   }
 }
 
-/* snowflake rotates around its own centre (group is translated) */
-.w12-art__snow { transform-box: fill-box; transform-origin: center; }
-
 @keyframes w12-dash { to { stroke-dashoffset: -26; } }
 @keyframes w12-twinkle { 50% { scale: 0.7; rotate: 20deg; } }
-@keyframes w12-spin { to { rotate: 360deg; } }
 @keyframes w12-wave { 50% { opacity: 0.25; } }
 @keyframes w12-type { 0% { scale: 0 1; } 30%, 100% { scale: 1 1; } }
 @keyframes w12-pop { from { opacity: 0; scale: 0.6; } }

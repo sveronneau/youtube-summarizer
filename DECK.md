@@ -3,11 +3,12 @@
 > **Five Ways to Build a Gemini-Powered YouTube Summarizer and More.**
 > **Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.**
 >
-> - **Event / Conférence :** `{ GDG } Ottawa 2026` — **GDG Ottawa · Learn, Build & Jingle** — December 15, 2026 / 15 décembre 2026 · Online / En ligne
+> - **Community / Communauté :** `{ GDG }` — **Google Developer Groups** · Online / Live Session
 > - **Format / Format :** Show & Tell · Follow-Along Session / Démo à suivre en direct
 > - **Audience / Public cible :** Builders / Bâtisseurs
 > - **Speaker / Conférencier :** Stacy Véronneau
-> - **Version :** Release 30 (`2026-12-14 15:30`) — *Story Arc* (opening question, running scorecard, English-first, Builders Show & Tell / question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
+> - **Google Slides :** <https://docs.google.com/presentation/d/1i-ieLYZEYNI8sJBeOQ2NtxfSNQqWbFaN4cOuw8AxfA4/edit>
+> - **Version :** Release 31 (`2026-12-23 12:30`) — *Story Arc* (neutral Google/GDG branding, opening question, running scorecard, English-first, Builders Show & Tell / image de marque Google/GDG neutre, question d'ouverture, tableau de pointage progressif, anglais d'abord, démo pour bâtisseurs)
 > - **Code (Ways 2 & 3 / Façons 2 & 3) :** [README.md](./README.md)
 > - **Architecture :** one diagram per way, under slides 9, 13, 16, 20 and 23 / un diagramme par façon, sous les diapositives 9, 13, 16, 20 et 23
 
@@ -18,11 +19,10 @@
 **Five Ways to Build a Gemini-Powered YouTube Summarizer and More.**
 *Cinq façons de bâtir un outil de synthèse YouTube avec Gemini et plus.*
 
-- **Date :** December 15, 2026 / 15 décembre 2026 · Online / En ligne
+- **Community / Communauté :** `{ GDG }` · **Google Developer Groups** (`Builders 2026`)
 - **Format · Audience / Public cible :** Show & Tell · Follow-Along (Builders) / Démo à suivre en direct (Bâtisseurs)
 - **Speaker / Conférencier :** Stacy Véronneau
-- **Presented at / Présenté au :** `{ GDG } Ottawa 2026` · **Learn, Build & Jingle**
-- **Version :** Release 30 (`2026-12-14 15:30`)
+- **Version :** Release 31 (`2026-12-23 12:30`)
 - **AI Disclosure:** Claude and Gemini were used to generate this presentation.
 - **Mention d'IA :** Claude et Gemini ont été utilisés pour générer cette présentation.
 
@@ -644,5 +644,5 @@ flowchart LR
 - **QR Codes (EN) :** Google Slides Slide 27 and `deck-site/` both display all three QR codes: **LinkedIn** (`deck-site/img/qr-linkedin.png`), **GitHub** (`deck-site/img/qr-github.png`), and **GDG Montréal** (`deck-site/img/qr-gdg-montreal.png`) alongside the resource links.
 - **Codes QR (FR) :** La diapositive 27 de Google Slides et `deck-site/` affichent tous deux les trois codes QR : **LinkedIn** (`deck-site/img/qr-linkedin.png`), **GitHub** (`deck-site/img/qr-github.png`) et **GDG Montréal** (`deck-site/img/qr-gdg-montreal.png`) avec les liens ressources.
 
-**Thanks, GDG Ottawa! / Merci au GDG Ottawa! ❄️**
+**Thanks for joining! / Merci d'avoir participé!**
 *Stacy Véronneau — TELUS Digital · GDE (Cloud) · President & Org., GDG Montréal · Mentor GDG (Eastern Canada · Est du Canada)*
